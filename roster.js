@@ -401,6 +401,16 @@
         "cohort": "uaic_ig3",
         "group": "IG-3",
         "hash": "b3c7b19589c2937e21cc2ba6318069b13dd73eef2d56d76817071d3797274de6"
+    },
+    "TEST-01": {
+        "cohort": "qa_test",
+        "group": "QA",
+        "hash": "fc51e1a7d7ed3fa8881925868378d95e01d7782b63393138f1ddbb9e195ac96f"
+    },
+    "TEST-02": {
+        "cohort": "qa_test",
+        "group": "QA",
+        "hash": "f87ce41d6ed85353879f70f28434cb53255a56a15f6d16360f64d4e079667de1"
     }
 };
 
