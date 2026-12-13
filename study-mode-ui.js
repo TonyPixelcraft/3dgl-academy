@@ -626,11 +626,7 @@
                             </p>
                             <label class="flex items-start gap-2 cursor-pointer text-slate-200">
                                 <input id="study-consent-lab" type="checkbox" checked class="mt-0.5 accent-emerald-500">
-                                <span>${isRo ? 'Sunt de acord cu prelucrarea pseudonimizată a datelor sesiunii mele pentru evaluarea laboratorului și cercetare educațională.' : 'I consent to the pseudonymized processing of my session metrics for laboratory evaluation and educational research.'}</span>
-                            </label>
-                            <label class="flex items-start gap-2 cursor-pointer text-slate-300">
-                                <input id="study-consent-publish" type="checkbox" checked class="mt-0.5 accent-cyan-500">
-                                <span>${isRo ? '(Opțional) Sunt de acord ca rezultatele mele complet anonimizate să fie incluse în publicații științifice.' : '(Optional) I consent to my fully anonymized metrics being included in scientific publications.'}</span>
+                                <span>${isRo ? 'Sunt de acord cu prelucrarea pseudonimizată a datelor sesiunii mele pentru evaluarea laboratorului și utilizarea lor în formă agregată și anonimizată pentru analiza statistică și publicarea rezultatelor educaționale.' : 'I consent to the pseudonymized processing of my session metrics for laboratory evaluation and their use in aggregated, anonymized form for statistical analysis and educational publication.'}</span>
                             </label>
                         </div>
 
@@ -896,7 +892,6 @@
                 const uVal = (document.getElementById('study-login-user')?.value || '').trim().toUpperCase();
                 const pVal = (document.getElementById('study-login-pass')?.value || '').trim().toUpperCase();
                 const cLab = document.getElementById('study-consent-lab')?.checked;
-                const cPub = document.getElementById('study-consent-publish')?.checked;
 
                 if (!uVal || !pVal) {
                     showErr(isRo ? 'Introdu utilizatorul și parola alocate pentru curs.' : 'Please enter your assigned course username and password.');
@@ -929,7 +924,7 @@
                     pathTaken: 'full_test',
                     seedSalt: auth.credential_hash.slice(0, 16),
                     consentLab: true,
-                    consentPublish: Boolean(cPub),
+                    consentPublish: true,
                     lang: uiState.lang
                 });
                 bind3DInteractions();
