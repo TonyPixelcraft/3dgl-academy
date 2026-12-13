@@ -1,22 +1,25 @@
 /**
- * 3DGLAcademy v4.2.0 Study Mode, Dual-Cohort Gate & Pseudonymous Telemetry Client
+ * 3DGLAcademy v4.3.0 Study Mode, Dual-Cohort Gate & Pseudonymous Telemetry Client
  *
  * Supports:
- *  - Cohort A1: UAIC Inginerie Geologică Anul 2 (`uaic_ig2`, 43 accounts IG2-2601..IG2-2643)
- *  - Cohort A2: UAIC Inginerie Geologică Anul 3 (`uaic_ig3`, 36 accounts IG3-2601..IG3-2636)
+ *  - Cohort A1: UAIC Inginerie Geologică Anul 2 (`uaic_ig2`, IG2-2601..IG2-2643)
+ *  - Cohort A2: UAIC Inginerie Geologică Anul 3 (`uaic_ig3`, IG3-2601..IG3-2636)
  *  - Cohort B : Open / External Participants (`open_guest`, role-tagged, optional full test or fast-track)
  *
- * Features:
- *  - Deterministic per-user seed (FNV-1a 32-bit) so refreshing/clearing cookies serves the exact same isomorphic test
- *  - LocalStorage auto-checkpointing & crash recovery (`3dglacademy_study_session_v2`)
+ * v4.3.0 Upgrades:
+ *  - Q1-grade 18-item isometric Pre-Test & Post-Test (6 constructs C1..C6 × 3 items)
+ *  - Per-construct scores (`c1_pre..c6_pre`, `c1_post..c6_post`, each 0..3) & item-level RTs (`item_responses_json`)
+ *  - 5-step multi-module guided intervention tracking (Erosion, Orthogonal Sections, Atlas, Symbols, 2× 3D Tasks)
+ *  - 3D Task 1 (Fault + Eroded Dipping Strata: `task_dip_error_deg`, `task_depth_error_m`) & Task 2 (Eroded Fold: Anticline vs. Syncline)
  *  - Standard Brooke (1996) SUS calculator + normalized learning gain g = (post - pre) / (max - pre)
- *  - Zero plaintext passwords or real names in frontend or D1 telemetry payload
+ *  - LocalStorage auto-checkpointing & crash recovery (`3dglacademy_study_session_v3`)
  */
 (function (global) {
     'use strict';
 
-    const STORAGE_KEY_GATE = '3dglacademy_study_completed_v2';
-    const STORAGE_KEY_SESSION = '3dglacademy_study_session_v2';
+    const STORAGE_KEY_GATE = '3dglacademy_study_completed_v3';
+    const STORAGE_KEY_SESSION = '3dglacademy_study_session_v3';
+    const CONSTRUCT_IDS = ['C1', 'C2', 'C3', 'C4', 'C5', 'C6'];
 
     function getConfig() {
         const cfg = global.GEOLOGYLAB_CONFIG || {};
@@ -26,9 +29,9 @@
 
         return {
             RESEARCH_GATE_ENABLED: gateFlag,
-            TELEMETRY_ENDPOINT: cfg.TELEMETRY_ENDPOINT || 'https://www.3dgeologylab.com/api/telemetry',
+            TELEMETRY_ENDPOINT: cfg.STUDY_SESSION_ENDPOINT || cfg.TELEMETRY_ENDPOINT || 'https://www.3dgeologylab.com/api/study-session',
             TELEMETRY_LOCAL_FALLBACK: cfg.TELEMETRY_LOCAL_FALLBACK !== false,
-            APP_VERSION: '4.2.0'
+            APP_VERSION: 'v4.3.0'
         };
     }
 
@@ -46,9 +49,6 @@
         };
     }
 
-    /**
-     * Deterministic 32-bit FNV-1a hash & Mulberry32 PRNG for reproducible isomorphic exam variants.
-     */
     function fnv1aHash(str) {
         let h = 0x811c9dc5;
         const s = String(str || '');
@@ -100,6 +100,10 @@
         return Number((sum * 2.5).toFixed(1));
     }
 
+    function emptyConstructScores() {
+        return { C1: null, C2: null, C3: null, C4: null, C5: null, C6: null };
+    }
+
     function createSessionManager() {
         const route = parseUrlRoute();
         let activeMs = 0;
@@ -107,16 +111,16 @@
         let visibilityBound = false;
 
         const defaultState = () => ({
-            schema_version: '2.0',
+            schema_version: '3.0',
             app_name: '3DGLAcademy',
-            app_version: getConfig().APP_VERSION,
+            app_version: 'v4.3.0',
             session_id: (global.crypto && global.crypto.randomUUID)
                 ? global.crypto.randomUUID()
                 : 'sess-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8),
             anonymous_student_id: null,
-            cohort: 'open_guest',        // 'uaic_ig2' | 'uaic_ig3' | 'open_guest'
-            user_role: 'general_user',   // 'uaic_student' | 'geology_student_ext' | 'geology_teacher' | 'other_student' | 'other_teacher' | 'general_user'
-            path_taken: 'full_test',     // 'full_test' | 'fast_track'
+            cohort: 'open_guest',
+            user_role: 'general_user',
+            path_taken: 'full_test',
             variant_seed: null,
             gdpr_consent: {
                 lab_and_research: false,
@@ -129,21 +133,28 @@
             research_gate_enabled: getConfig().RESEARCH_GATE_ENABLED,
             view_switch_2d_3d_count: 0,
             tutorial_steps: {
-                orbit_3d: false,
-                map_view: false,
-                section_slice: false,
-                strike_dip: false
+                step1_erosion: false,
+                step2_sections: false,
+                step3_stratigraphy: false,
+                step4_symbols: false,
+                step5_tasks: false
             },
             pre_test: {
                 score: null,
-                max_score: 5,
-                answers: {}
+                max_score: 18,
+                constructs: emptyConstructScores(),
+                answers: {},
+                items: []
             },
             post_test: {
                 score: null,
-                max_score: 5,
-                answers: {}
+                max_score: 18,
+                constructs: emptyConstructScores(),
+                answers: {},
+                items: []
             },
+            task1: null, // Faulted & Eroded Dipping Strata
+            task2: null, // Eroded Fold (Anticline vs. Syncline)
             challenges: [],
             sus_responses: [],
             sus_score: null,
@@ -185,7 +196,12 @@
                 if (!parsed || !parsed.anonymous_student_id || !parsed.stages || !parsed.stages.onboarding_completed) {
                     return false;
                 }
-                state = Object.assign(defaultState(), parsed);
+                const def = defaultState();
+                state = Object.assign(def, parsed);
+                state.app_version = 'v4.3.0';
+                state.tutorial_steps = Object.assign(def.tutorial_steps, parsed.tutorial_steps || {});
+                state.pre_test = Object.assign(def.pre_test, parsed.pre_test || {});
+                state.post_test = Object.assign(def.post_test, parsed.post_test || {});
                 activeMs = Math.max(0, Number(parsed.saved_active_ms) || 0);
                 state.resume_count = (Number(parsed.resume_count) || 0) + 1;
                 if (route.lang) state.lang = route.lang;
@@ -242,7 +258,7 @@
         }
 
         function logEvent(type, detail) {
-            if (state.clickstream_events.length >= 300) return;
+            if (state.clickstream_events.length >= 400) return;
             state.clickstream_events.push({
                 t: Date.now() - state.started_at,
                 type: String(type || 'event').replace(/[^A-Za-z0-9._-]/g, '_').slice(0, 40),
@@ -260,7 +276,7 @@
                 state.cohort = o.cohort || 'open_guest';
                 state.user_role = o.userRole || (state.cohort === 'open_guest' ? 'general_user' : 'uaic_student');
                 state.path_taken = o.pathTaken || 'full_test';
-                state.variant_seed = fnv1aHash(`${cleanId}:${o.seedSalt || '3dgl-2026'}`);
+                state.variant_seed = fnv1aHash(`${cleanId}:${o.seedSalt || '3dgl-2026-v43'}`);
                 state.gdpr_consent = {
                     lab_and_research: Boolean(o.consentLab),
                     open_science_publish: Boolean(o.consentPublish)
@@ -282,15 +298,26 @@
             persistCheckpoint();
         }
 
-        function recordPreTest(score, maxScore, answers) {
+        function normalizeConstructs(constructScores) {
+            const out = emptyConstructScores();
+            CONSTRUCT_IDS.forEach(cid => {
+                const v = constructScores && constructScores[cid];
+                out[cid] = (typeof v === 'number' && Number.isFinite(v)) ? v : null;
+            });
+            return out;
+        }
+
+        function recordPreTest(score, maxScore, answers, constructScores, itemResponses) {
             state.pre_test = {
                 score: Number(score),
-                max_score: Number(maxScore) || 5,
-                answers: Object.assign({}, answers || {})
+                max_score: Number(maxScore) || 18,
+                constructs: normalizeConstructs(constructScores),
+                answers: Object.assign({}, answers || {}),
+                items: Array.isArray(itemResponses) ? itemResponses.slice() : []
             };
             state.stages.pretest_completed = true;
             state.current_stage = 'lab_hud';
-            logEvent('pretest_complete', `${score}_of_${maxScore}`);
+            logEvent('pretest_complete', `${score}_of_${maxScore || 18}`);
             persistCheckpoint();
         }
 
@@ -320,36 +347,66 @@
         }
 
         function recordChallengeResult(result) {
+            const r = result || {};
             const entry = {
-                challenge_id: String(result && result.challengeId || 'obs-3d-' + (state.challenges.length + 1)),
-                regime_selected: result && result.regimeSelected ? String(result.regimeSelected) : null,
-                regime_correct: Boolean(result && result.regimeCorrect),
-                delta_theta_deg: Number.isFinite(Number(result && result.deltaThetaDeg))
-                    ? Number(Math.abs(Number(result.deltaThetaDeg)).toFixed(2))
+                challenge_id: String(r.challengeId || 'obs-3d-' + (state.challenges.length + 1)),
+                regime_selected: r.regimeSelected ? String(r.regimeSelected) : null,
+                regime_true: r.regimeTrue ? String(r.regimeTrue) : null,
+                regime_correct: Boolean(r.regimeCorrect),
+                dip_entered_deg: Number.isFinite(Number(r.dipEnteredDeg)) ? Number(r.dipEnteredDeg) : null,
+                dip_true_deg: Number.isFinite(Number(r.dipTrueDeg)) ? Number(r.dipTrueDeg) : null,
+                delta_theta_deg: Number.isFinite(Number(r.deltaThetaDeg))
+                    ? Number(Math.abs(Number(r.deltaThetaDeg)).toFixed(2))
                     : null,
-                delta_z_m: Number.isFinite(Number(result && result.deltaZM))
-                    ? Number(Math.abs(Number(result.deltaZM)).toFixed(2))
+                depth_entered_m: Number.isFinite(Number(r.depthEnteredM)) ? Number(r.depthEnteredM) : null,
+                depth_true_m: Number.isFinite(Number(r.depthTrueM)) ? Number(r.depthTrueM) : null,
+                delta_z_m: Number.isFinite(Number(r.deltaZM))
+                    ? Number(Math.abs(Number(r.deltaZM)).toFixed(2))
                     : null,
-                passed: Boolean(result && result.passed),
-                attempts: Math.max(1, Math.round(Number(result && result.attempts) || 1))
+                fold_selected: r.foldSelected ? String(r.foldSelected) : null,
+                fold_true: r.foldTrue ? String(r.foldTrue) : null,
+                fold_correct: typeof r.foldCorrect === 'boolean' ? r.foldCorrect : null,
+                fold_side: r.foldSide ? String(r.foldSide) : null,
+                passed: Boolean(r.passed),
+                attempts: Math.max(1, Math.round(Number(r.attempts) || 1))
+            };
+            state.task1 = {
+                regime_selected: entry.regime_selected,
+                regime_true: entry.regime_true,
+                regime_correct: entry.regime_correct,
+                dip_entered_deg: entry.dip_entered_deg,
+                dip_true_deg: entry.dip_true_deg,
+                task_dip_error_deg: entry.delta_theta_deg,
+                depth_entered_m: entry.depth_entered_m,
+                depth_true_m: entry.depth_true_m,
+                task_depth_error_m: entry.delta_z_m
+            };
+            state.task2 = {
+                fold_selected: entry.fold_selected,
+                fold_true: entry.fold_true,
+                fold_correct: entry.fold_correct,
+                fold_side: entry.fold_side
             };
             state.challenges.push(entry);
+            state.tutorial_steps.step5_tasks = true;
             state.stages.challenge_completed = true;
             state.current_stage = (state.path_taken === 'fast_track') ? 'sus' : 'posttest';
-            logEvent('challenge_submit', `${entry.challenge_id}_dT${entry.delta_theta_deg}_dZ${entry.delta_z_m}`);
+            logEvent('challenge_submit', `${entry.challenge_id}_dT${entry.delta_theta_deg}_dZ${entry.delta_z_m}_fold_${entry.fold_correct}`);
             persistCheckpoint();
             return entry;
         }
 
-        function recordPostTest(score, maxScore, answers) {
+        function recordPostTest(score, maxScore, answers, constructScores, itemResponses) {
             state.post_test = {
                 score: Number(score),
-                max_score: Number(maxScore) || 5,
-                answers: Object.assign({}, answers || {})
+                max_score: Number(maxScore) || 18,
+                constructs: normalizeConstructs(constructScores),
+                answers: Object.assign({}, answers || {}),
+                items: Array.isArray(itemResponses) ? itemResponses.slice() : []
             };
             state.stages.posttest_completed = true;
             state.current_stage = 'sus';
-            logEvent('posttest_complete', `${score}_of_${maxScore}`);
+            logEvent('posttest_complete', `${score}_of_${maxScore || 18}`);
             persistCheckpoint();
         }
 
@@ -382,7 +439,7 @@
         function computeLearningGain() {
             const pre = state.pre_test && state.pre_test.score;
             const post = state.post_test && state.post_test.score;
-            const maxS = (state.pre_test && state.pre_test.max_score) || 5;
+            const maxS = (state.pre_test && state.pre_test.max_score) || 18;
             if (typeof pre !== 'number' || typeof post !== 'number') {
                 return { delta_score: null, normalized_gain: null };
             }
@@ -395,10 +452,23 @@
         function buildPayload() {
             const activeTimeMs = getActiveTimeMs();
             const gain = computeLearningGain();
+            const cPre = (state.pre_test && state.pre_test.constructs) || emptyConstructScores();
+            const cPost = (state.post_test && state.post_test.constructs) || emptyConstructScores();
+            const itemResponsesObj = {
+                pre: (state.pre_test && Array.isArray(state.pre_test.items)) ? state.pre_test.items : [],
+                post: (state.post_test && Array.isArray(state.post_test.items)) ? state.post_test.items : []
+            };
+            const lastDipErr = state.task1 && typeof state.task1.task_dip_error_deg === 'number'
+                ? state.task1.task_dip_error_deg
+                : getMeanMetric('delta_theta_deg');
+            const lastDepthErr = state.task1 && typeof state.task1.task_depth_error_m === 'number'
+                ? state.task1.task_depth_error_m
+                : getMeanMetric('delta_z_m');
+
             return {
                 schema_version: state.schema_version,
                 app_name: state.app_name,
-                app_version: state.app_version,
+                app_version: 'v4.3.0',
                 anonymous_student_id: state.anonymous_student_id || generateGuestId(),
                 session_id: state.session_id,
                 cohort: state.cohort,
@@ -413,19 +483,54 @@
                 active_time_on_task_ms: activeTimeMs,
                 active_time_on_task_s: Number((activeTimeMs / 1000).toFixed(2)),
                 view_switch_2d_3d_count: state.view_switch_2d_3d_count,
+
+                // Top-level v4.3.0 Q1 psychometric & 3D task fields (ready for POST /api/study-session & D1)
+                pre_score: state.pre_test.score,
+                post_score: state.post_test.score,
+                max_score: 18,
+                delta_score: gain.delta_score,
+                normalized_gain: gain.normalized_gain,
+                c1_pre: cPre.C1,
+                c2_pre: cPre.C2,
+                c3_pre: cPre.C3,
+                c4_pre: cPre.C4,
+                c5_pre: cPre.C5,
+                c6_pre: cPre.C6,
+                c1_post: cPost.C1,
+                c2_post: cPost.C2,
+                c3_post: cPost.C3,
+                c4_post: cPost.C4,
+                c5_post: cPost.C5,
+                c6_post: cPost.C6,
+                item_responses_json: JSON.stringify(itemResponsesObj),
+                task_dip_error_deg: lastDipErr,
+                task_depth_error_m: lastDepthErr,
+                task1_fault_correct: state.task1 ? state.task1.regime_correct : null,
+                task2_fold_correct: state.task2 ? state.task2.fold_correct : null,
+                task2_fold_selected: state.task2 ? state.task2.fold_selected : null,
+                task2_fold_true: state.task2 ? state.task2.fold_true : null,
+
+                // Structured nested blocks (backward-compatible with v4.2.0 consumers)
                 assessment: {
                     pre_score: state.pre_test.score,
                     post_score: state.post_test.score,
-                    max_score: state.pre_test.max_score,
+                    max_score: 18,
                     delta_score: gain.delta_score,
                     normalized_gain: gain.normalized_gain,
+                    constructs_pre: Object.assign({}, cPre),
+                    constructs_post: Object.assign({}, cPost),
                     pre_answers: Object.assign({}, state.pre_test.answers),
                     post_answers: Object.assign({}, state.post_test.answers),
+                    item_responses: itemResponsesObj,
                     tutorial_steps: Object.assign({}, state.tutorial_steps)
                 },
                 geometric_error: {
-                    delta_theta_deg: getMeanMetric('delta_theta_deg'),
-                    delta_z_m: getMeanMetric('delta_z_m'),
+                    task_dip_error_deg: lastDipErr,
+                    task_depth_error_m: lastDepthErr,
+                    delta_theta_deg: lastDipErr,
+                    delta_z_m: lastDepthErr,
+                    task1: state.task1 ? Object.assign({}, state.task1) : null,
+                    task2: state.task2 ? Object.assign({}, state.task2) : null,
                     challenges: state.challenges.slice()
                 },
                 sus_score: state.sus_score,
@@ -484,7 +589,7 @@
 
         function downloadTelemetryJSON() {
             const payload = buildPayload();
-            const fname = `3dgl-academy-telemetry-${payload.anonymous_student_id}.json`;
+            const fname = `3dgl-academy-v430-telemetry-${payload.anonymous_student_id}.json`;
             triggerDownload(fname, JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
             return payload;
         }
@@ -513,14 +618,22 @@
                 'view_switch_2d_3d_count',
                 'pre_score',
                 'post_score',
+                'max_score',
                 'delta_score',
                 'normalized_gain',
-                'delta_theta_deg',
-                'delta_z_m',
+                'c1_pre', 'c2_pre', 'c3_pre', 'c4_pre', 'c5_pre', 'c6_pre',
+                'c1_post', 'c2_post', 'c3_post', 'c4_post', 'c5_post', 'c6_post',
+                'task_dip_error_deg',
+                'task_depth_error_m',
+                'task1_fault_correct',
+                'task2_fold_correct',
+                'task2_fold_selected',
+                'task2_fold_true',
                 'sus_score',
                 'tour_completed',
                 'challenge_completed',
                 'sus_completed',
+                'item_responses_json',
                 'client_timestamp'
             ];
             const values = [
@@ -538,20 +651,28 @@
                 p.app_version,
                 p.active_time_on_task_s,
                 p.view_switch_2d_3d_count,
-                p.assessment.pre_score,
-                p.assessment.post_score,
-                p.assessment.delta_score,
-                p.assessment.normalized_gain,
-                p.geometric_error.delta_theta_deg,
-                p.geometric_error.delta_z_m,
+                p.pre_score,
+                p.post_score,
+                p.max_score,
+                p.delta_score,
+                p.normalized_gain,
+                p.c1_pre, p.c2_pre, p.c3_pre, p.c4_pre, p.c5_pre, p.c6_pre,
+                p.c1_post, p.c2_post, p.c3_post, p.c4_post, p.c5_post, p.c6_post,
+                p.task_dip_error_deg,
+                p.task_depth_error_m,
+                p.task1_fault_correct,
+                p.task2_fold_correct,
+                p.task2_fold_selected,
+                p.task2_fold_true,
                 p.sus_score,
                 p.stages.tour_completed,
                 p.stages.challenge_completed,
                 p.stages.sus_completed,
+                p.item_responses_json,
                 p.client_timestamp
             ];
             const csv = headers.join(',') + '\n' + values.map(csvEscape).join(',') + '\n';
-            const fname = `3dgl-academy-telemetry-${p.anonymous_student_id}.csv`;
+            const fname = `3dgl-academy-v430-telemetry-${p.anonymous_student_id}.csv`;
             triggerDownload(fname, csv, 'text/csv;charset=utf-8');
             return csv;
         }
@@ -564,6 +685,7 @@
 
         return {
             route: route,
+            CONSTRUCT_IDS: CONSTRUCT_IDS,
             wasRestored: () => wasRestored,
             getState: () => state,
             isStudyModeRoute: () => route.isStudyMode,
