@@ -24,7 +24,7 @@
             <div>
                 <div class="flex items-center space-x-2">
                     <h1 id="contact-page-title" class="text-sm sm:text-base font-extrabold tracking-wide text-white leading-tight">Despre, Citare &amp; Contact</h1>
-                    <span class="bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 text-[9px] font-mono px-1.5 py-0.5 rounded font-bold">3DGLAcademy v4.1.0</span>
+                    <span class="bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 text-[9px] font-mono px-1.5 py-0.5 rounded font-bold">3DGLAcademy v4.2.0</span>
                 </div>
                 <p id="contact-page-sub" class="text-[10px] text-slate-400">PhD Eng. Lecturer Tony - Cristian Dumitriu • 3D Geology Lab</p>
             </div>
@@ -214,7 +214,7 @@
 
             <div class="flex items-start space-x-2 text-[11px] text-amber-200/90 bg-amber-500/10 border border-amber-500/25 rounded-xl px-3 py-2">
                 <i class="fa-solid fa-book-journal-whills text-amber-400 mt-0.5 flex-shrink-0"></i>
-                <span id="cite-paper-note"><b>Notă:</b> Aceasta este citarea provizorie a aplicației software (v4.1.0). Citarea oficială și codul DOI ale articolului științific peer-reviewed asociat vor fi adăugate aici imediat după publicare.</span>
+                <span id="cite-paper-note"><b>Notă:</b> Aceasta este citarea provizorie a aplicației software (v4.2.0). Citarea oficială și codul DOI ale articolului științific peer-reviewed asociat vor fi adăugate aici imediat după publicare.</span>
             </div>
         </section>
 
@@ -242,7 +242,7 @@
 
     <!-- Footer Autor -->
     <footer class="px-4 py-2 border-t border-slate-900 bg-slate-950/90 flex flex-wrap justify-between items-center gap-2 flex-shrink-0">
-        <span class="text-[10px] text-slate-500">3DGLAcademy v4.1.0 • MIT License &amp; CC BY 4.0 • <a href="https://www.3dgeologylab.com" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline">www.3dgeologylab.com</a></span>
+        <span class="text-[10px] text-slate-500">3DGLAcademy v4.2.0 • MIT License &amp; CC BY 4.0 • <a href="https://www.3dgeologylab.com" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline">www.3dgeologylab.com</a></span>
         <span class="text-[10px] text-slate-500 tracking-wide font-medium">PhD Eng. Lecturer Tony - Cristian Dumitriu</span>
     </footer>
 
@@ -251,12 +251,12 @@
         let currentContactLang = 'ro';
 
         const CITATIONS = {
-            apa: `Dumitriu, T.-C. (2026). 3DGLAcademy: Interactive 3D Structural Geology, Kinematic Modelling, and Stratigraphic Virtual Laboratory (Version 4.1.0) [Computer software]. 3D Geology Lab, Department of Geology, "Alexandru Ioan Cuza" University of Iași. https://www.3dgeologylab.com (ORCID: https://orcid.org/0000-0001-6312-9221)`,
+            apa: `Dumitriu, T.-C. (2026). 3DGLAcademy: Interactive 3D Structural Geology, Kinematic Modelling, and Stratigraphic Virtual Laboratory (Version 4.2.0) [Computer software]. 3D Geology Lab, Department of Geology, "Alexandru Ioan Cuza" University of Iași. https://www.3dgeologylab.com (ORCID: https://orcid.org/0000-0001-6312-9221)`,
             bibtex: `@software{dumitriu2026_3dglacademy,
   author       = {Dumitriu, Tony - Cristian},
   title        = {{3DGLAcademy: Interactive 3D Structural Geology, Kinematic Modelling, and Stratigraphic Virtual Laboratory}},
   year         = {2026},
-  version      = {4.1.0},
+  version      = {4.2.0},
   publisher    = {3D Geology Lab, "Alexandru Ioan Cuza" University of Iași},
   url          = {https://www.3dgeologylab.com},
   note         = {ORCID: 0000-0001-6312-9221}
@@ -265,7 +265,7 @@
 AU  - Dumitriu, Tony - Cristian
 TI  - 3DGLAcademy: Interactive 3D Structural Geology, Kinematic Modelling, and Stratigraphic Virtual Laboratory
 PY  - 2026
-ET  - 4.1.0
+ET  - 4.2.0
 PB  - 3D Geology Lab, Department of Geology, "Alexandru Ioan Cuza" University of Iași
 UR  - https://www.3dgeologylab.com
 N1  - ORCID: https://orcid.org/0000-0001-6312-9221
@@ -348,8 +348,8 @@ ER  - `
                 '<b>3DGLAcademy</b> este oferit gratuit pentru educație universitară, lucrări practice și cercetare științifică. Dacă utilizezi aplicația sau hărțile geologice, secțiunile, coloanele stratigrafice ori legendele exportate într-un articol, teză, curs sau poster, te rugăm să citezi sursa de mai jos:',
                 '<b>3DGLAcademy</b> is completely free for university teaching, lab coursework, and scientific research. If you use this software or its exported geological maps, cross-sections, stratigraphic columns, or symbol legends in a publication, thesis, lecture, or poster, please cite:');
             setHtml('cite-paper-note',
-                '<b>Notă:</b> Aceasta este citarea provizorie a aplicației software (v4.1.0). Citarea oficială și codul DOI ale articolului științific peer-reviewed asociat vor fi adăugate aici imediat după publicare.',
-                '<b>Note:</b> This is the software citation (v4.1.0). The accompanying peer-reviewed journal article citation and DOI will be added here upon publication.');
+                '<b>Notă:</b> Aceasta este citarea provizorie a aplicației software (v4.2.0). Citarea oficială și codul DOI ale articolului științific peer-reviewed asociat vor fi adăugate aici imediat după publicare.',
+                '<b>Note:</b> This is the software citation (v4.2.0). The accompanying peer-reviewed journal article citation and DOI will be added here upon publication.');
             setTxt('btn-copy-cite-lbl', 'Copiază', 'Copy');
             document.querySelectorAll('.js-copy-lbl').forEach(el => { el.textContent = isRo ? 'Copiază' : 'Copy'; });
 

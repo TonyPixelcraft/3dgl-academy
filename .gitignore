@@ -6,3 +6,5 @@ node_modules/
 __pycache__/
 *.pyc
 Dictionar_Geologie.pdf
+*.xlsx
+*PRIVAT*

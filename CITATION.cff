@@ -1,9 +1,9 @@
 ﻿cff-version: 1.2.0
 title: "3DGLAcademy: Interactive 3D Structural Geology, Kinematic Modelling, and Stratigraphic Virtual Laboratory"
-message: "3DGLAcademy is free for teaching and academic research. This is the current software citation (v4.1.0); the accompanying peer-reviewed journal article citation and DOI will be added as preferred-citation upon publication."
+message: "3DGLAcademy is free for teaching and academic research. This is the current software citation (v4.2.0); the accompanying peer-reviewed journal article citation and DOI will be added as preferred-citation upon publication."
 type: software
-version: "4.1.0"
-date-released: "2026-12-09"
+version: "4.2.0"
+date-released: "2026-12-13"
 license: MIT
 url: "https://www.3dgeologylab.com"
 authors:

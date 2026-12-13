@@ -24,7 +24,7 @@
         recipientEmail: "tony.dumitriu@3dgeologylab.com",
         githubRepoIssuesUrl: "https://github.com/dtonycristian/3DGLAcademy/issues/new",
         appName: "3DGLAcademy",
-        appVersion: "v4.1.0"
+        appVersion: "v4.2.0"
     };
 
     const TABS = [

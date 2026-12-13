@@ -1,22 +1,22 @@
 /**
- * 3DGLAcademy Study Mode, Research Gate & Anonymized Telemetry Client
+ * 3DGLAcademy v4.2.0 Study Mode, Dual-Cohort Gate & Pseudonymous Telemetry Client
  *
- * Designed for relative-path (./) deployment on:
- * - https://academy.3dgeologylab.com
- * - https://www.3dgeologylab.com/academy
- * - GitHub Pages (https://<user>.github.io/3dgl-academy/)
+ * Supports:
+ *  - Cohort A1: UAIC Inginerie Geologică Anul 2 (`uaic_ig2`, 43 accounts IG2-2601..IG2-2643)
+ *  - Cohort A2: UAIC Inginerie Geologică Anul 3 (`uaic_ig3`, 36 accounts IG3-2601..IG3-2636)
+ *  - Cohort B : Open / External Participants (`open_guest`, role-tagged, optional full test or fast-track)
  *
- * Load after ./config.js:
- *   <script src="./config.js"></script>
- *   <script src="./integration/study-mode-telemetry.js"></script>
- *
- * Zero secrets or API keys in frontend JavaScript.
+ * Features:
+ *  - Deterministic per-user seed (FNV-1a 32-bit) so refreshing/clearing cookies serves the exact same isomorphic test
+ *  - LocalStorage auto-checkpointing & crash recovery (`3dglacademy_study_session_v2`)
+ *  - Standard Brooke (1996) SUS calculator + normalized learning gain g = (post - pre) / (max - pre)
+ *  - Zero plaintext passwords or real names in frontend or D1 telemetry payload
  */
 (function (global) {
     'use strict';
 
-    const STORAGE_KEY_GATE = '3dglacademy_study_completed_v1';
-    const STORAGE_KEY_ANON_ID = '3dglacademy_anon_student_id';
+    const STORAGE_KEY_GATE = '3dglacademy_study_completed_v2';
+    const STORAGE_KEY_SESSION = '3dglacademy_study_session_v2';
 
     function getConfig() {
         const cfg = global.GEOLOGYLAB_CONFIG || {};
@@ -28,7 +28,7 @@
             RESEARCH_GATE_ENABLED: gateFlag,
             TELEMETRY_ENDPOINT: cfg.TELEMETRY_ENDPOINT || 'https://www.3dgeologylab.com/api/telemetry',
             TELEMETRY_LOCAL_FALLBACK: cfg.TELEMETRY_LOCAL_FALLBACK !== false,
-            APP_VERSION: cfg.APP_VERSION || '4.1.0'
+            APP_VERSION: '4.2.0'
         };
     }
 
@@ -46,8 +46,31 @@
         };
     }
 
-    function generateAnonymousId(prefix) {
-        const cleanPrefix = String(prefix || 'UAIC').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 8) || 'STD';
+    /**
+     * Deterministic 32-bit FNV-1a hash & Mulberry32 PRNG for reproducible isomorphic exam variants.
+     */
+    function fnv1aHash(str) {
+        let h = 0x811c9dc5;
+        const s = String(str || '');
+        for (let i = 0; i < s.length; i++) {
+            h ^= s.charCodeAt(i);
+            h = Math.imul(h, 0x01000193);
+        }
+        return h >>> 0;
+    }
+
+    function createSeededRng(seedStr) {
+        let a = fnv1aHash(seedStr) || 0x9e3779b9;
+        return function () {
+            a |= 0;
+            a = a + 0x6D2B79F5 | 0;
+            let t = Math.imul(a ^ a >>> 15, 1 | a);
+            t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+            return ((t ^ t >>> 14) >>> 0) / 4294967296;
+        };
+    }
+
+    function generateGuestId() {
         const year = new Date().getFullYear();
         const bytes = new Uint8Array(3);
         if (global.crypto && global.crypto.getRandomValues) {
@@ -56,20 +79,16 @@
             for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
         }
         const hex = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
-        return `${cleanPrefix}-${year}-${hex}`;
+        return `EXT-${year}-${hex}`;
     }
 
     function sanitizeAnonymousId(input) {
-        const trimmed = String(input || '').trim();
+        const trimmed = String(input || '').trim().toUpperCase();
         if (!trimmed || trimmed.includes('@') || /\s/.test(trimmed)) return null;
-        if (!/^[A-Za-z0-9._-]{3,48}$/.test(trimmed)) return null;
+        if (!/^[A-Z0-9._-]{3,48}$/.test(trimmed)) return null;
         return trimmed;
     }
 
-    /**
-     * Standard Brooke (1996) System Usability Scale (SUS) score calculator.
-     * Expects 10 integer responses on a 1..5 Likert scale; returns 0..100.
-     */
     function computeSusScore(responses) {
         if (!Array.isArray(responses) || responses.length !== 10) return null;
         let sum = 0;
@@ -87,45 +106,115 @@
         let lastActiveStart = null;
         let visibilityBound = false;
 
-        const state = {
-            schema_version: '1.0',
+        const defaultState = () => ({
+            schema_version: '2.0',
             app_name: '3DGLAcademy',
             app_version: getConfig().APP_VERSION,
             session_id: (global.crypto && global.crypto.randomUUID)
                 ? global.crypto.randomUUID()
                 : 'sess-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8),
             anonymous_student_id: null,
+            cohort: 'open_guest',        // 'uaic_ig2' | 'uaic_ig3' | 'open_guest'
+            user_role: 'general_user',   // 'uaic_student' | 'geology_student_ext' | 'geology_teacher' | 'other_student' | 'other_teacher' | 'general_user'
+            path_taken: 'full_test',     // 'full_test' | 'fast_track'
+            variant_seed: null,
+            gdpr_consent: {
+                lab_and_research: false,
+                open_science_publish: false
+            },
+            resume_count: 0,
+            current_stage: 'onboarding',
             mode: route.mode,
             lang: route.lang || 'ro',
             research_gate_enabled: getConfig().RESEARCH_GATE_ENABLED,
             view_switch_2d_3d_count: 0,
+            tutorial_steps: {
+                orbit_3d: false,
+                map_view: false,
+                section_slice: false,
+                strike_dip: false
+            },
+            pre_test: {
+                score: null,
+                max_score: 5,
+                answers: {}
+            },
+            post_test: {
+                score: null,
+                max_score: 5,
+                answers: {}
+            },
             challenges: [],
             sus_responses: [],
             sus_score: null,
             stages: {
                 onboarding_completed: false,
+                pretest_completed: false,
                 tour_completed: false,
                 tour_duration_ms: 0,
                 challenge_completed: false,
+                posttest_completed: false,
                 sus_completed: false,
                 sandbox_unlocked: !getConfig().RESEARCH_GATE_ENABLED
             },
             clickstream_events: [],
             started_at: Date.now()
-        };
+        });
 
-        try {
-            const savedId = global.sessionStorage && global.sessionStorage.getItem(STORAGE_KEY_ANON_ID);
-            if (savedId && sanitizeAnonymousId(savedId)) state.anonymous_student_id = savedId;
-            if (global.localStorage && global.localStorage.getItem(STORAGE_KEY_GATE) === '1') {
-                state.stages.sandbox_unlocked = true;
+        let state = defaultState();
+
+        function persistCheckpoint() {
+            try {
+                if (!global.localStorage) return;
+                const snap = Object.assign({}, state, {
+                    saved_active_ms: getActiveTimeMs()
+                });
+                global.localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(snap));
+            } catch (e) {}
+        }
+
+        function restoreCheckpoint() {
+            try {
+                if (!global.localStorage) return false;
+                if (global.localStorage.getItem(STORAGE_KEY_GATE) === '1') {
+                    state.stages.sandbox_unlocked = true;
+                }
+                const raw = global.localStorage.getItem(STORAGE_KEY_SESSION);
+                if (!raw) return false;
+                const parsed = JSON.parse(raw);
+                if (!parsed || !parsed.anonymous_student_id || !parsed.stages || !parsed.stages.onboarding_completed) {
+                    return false;
+                }
+                state = Object.assign(defaultState(), parsed);
+                activeMs = Math.max(0, Number(parsed.saved_active_ms) || 0);
+                state.resume_count = (Number(parsed.resume_count) || 0) + 1;
+                if (route.lang) state.lang = route.lang;
+                logEvent('session_resumed', `stage_${state.current_stage}_r${state.resume_count}`);
+                persistCheckpoint();
+                return true;
+            } catch (e) {
+                return false;
             }
-        } catch (e) {}
+        }
+
+        function resetSession() {
+            try {
+                if (global.localStorage) {
+                    global.localStorage.removeItem(STORAGE_KEY_SESSION);
+                    global.localStorage.removeItem(STORAGE_KEY_GATE);
+                }
+            } catch (e) {}
+            activeMs = 0;
+            lastActiveStart = null;
+            state = defaultState();
+            return state;
+        }
 
         function pauseTimer() {
             if (lastActiveStart !== null) {
                 activeMs += Math.max(0, Date.now() - lastActiveStart);
                 lastActiveStart = null;
+                persistCheckpoint();
             }
         }
 
@@ -144,6 +233,7 @@
             });
             global.addEventListener('blur', pauseTimer);
             global.addEventListener('focus', resumeTimer);
+            global.addEventListener('pagehide', pauseTimer);
         }
 
         function getActiveTimeMs() {
@@ -152,7 +242,7 @@
         }
 
         function logEvent(type, detail) {
-            if (state.clickstream_events.length >= 250) return;
+            if (state.clickstream_events.length >= 300) return;
             state.clickstream_events.push({
                 t: Date.now() - state.started_at,
                 type: String(type || 'event').replace(/[^A-Za-z0-9._-]/g, '_').slice(0, 40),
@@ -160,34 +250,80 @@
             });
         }
 
-        function startOnboarding(anonymousId, opts) {
-            const cleanId = sanitizeAnonymousId(anonymousId) || generateAnonymousId();
-            state.anonymous_student_id = cleanId;
-            if (opts && (opts.lang === 'ro' || opts.lang === 'en')) state.lang = opts.lang;
-            if (opts && opts.appVersion) state.app_version = String(opts.appVersion);
-            state.stages.onboarding_completed = true;
-            try { global.sessionStorage && global.sessionStorage.setItem(STORAGE_KEY_ANON_ID, cleanId); } catch (e) {}
+        function startSession(opts) {
+            const o = opts || {};
+            const cleanId = sanitizeAnonymousId(o.anonymousId) || generateGuestId();
+            const isReturningSameUser = (state.anonymous_student_id === cleanId && state.stages.onboarding_completed);
+
+            if (!isReturningSameUser) {
+                state.anonymous_student_id = cleanId;
+                state.cohort = o.cohort || 'open_guest';
+                state.user_role = o.userRole || (state.cohort === 'open_guest' ? 'general_user' : 'uaic_student');
+                state.path_taken = o.pathTaken || 'full_test';
+                state.variant_seed = fnv1aHash(`${cleanId}:${o.seedSalt || '3dgl-2026'}`);
+                state.gdpr_consent = {
+                    lab_and_research: Boolean(o.consentLab),
+                    open_science_publish: Boolean(o.consentPublish)
+                };
+                state.stages.onboarding_completed = true;
+                state.current_stage = (state.path_taken === 'fast_track') ? 'lab_hud' : 'pretest';
+            }
+            if (o.lang === 'ro' || o.lang === 'en') state.lang = o.lang;
+
             bindVisibilityListeners();
             resumeTimer();
-            logEvent('onboarding_complete', state.mode);
-            return cleanId;
+            logEvent('onboarding_complete', `${state.cohort}_${state.user_role}_${state.path_taken}`);
+            persistCheckpoint();
+            return state;
+        }
+
+        function setStage(stageName) {
+            state.current_stage = stageName;
+            persistCheckpoint();
+        }
+
+        function recordPreTest(score, maxScore, answers) {
+            state.pre_test = {
+                score: Number(score),
+                max_score: Number(maxScore) || 5,
+                answers: Object.assign({}, answers || {})
+            };
+            state.stages.pretest_completed = true;
+            state.current_stage = 'lab_hud';
+            logEvent('pretest_complete', `${score}_of_${maxScore}`);
+            persistCheckpoint();
+        }
+
+        function markTutorialStep(stepKey) {
+            if (!state.tutorial_steps || !(stepKey in state.tutorial_steps)) return false;
+            if (!state.tutorial_steps[stepKey]) {
+                state.tutorial_steps[stepKey] = true;
+                logEvent('tutorial_step', stepKey);
+                persistCheckpoint();
+                return true;
+            }
+            return false;
         }
 
         function completeGuidedTour(durationMs) {
             state.stages.tour_completed = true;
             state.stages.tour_duration_ms = Math.max(0, Math.round(Number(durationMs) || 0));
             logEvent('guided_tour_complete', String(Math.round(state.stages.tour_duration_ms / 1000)) + 's');
+            persistCheckpoint();
         }
 
         function recordViewSwitch(fromView, toView) {
             state.view_switch_2d_3d_count += 1;
             logEvent('view_switch', `${fromView || '2d'}_to_${toView || '3d'}`);
+            persistCheckpoint();
             return state.view_switch_2d_3d_count;
         }
 
         function recordChallengeResult(result) {
             const entry = {
-                challenge_id: String(result && result.challengeId || 'section-check-' + (state.challenges.length + 1)),
+                challenge_id: String(result && result.challengeId || 'obs-3d-' + (state.challenges.length + 1)),
+                regime_selected: result && result.regimeSelected ? String(result.regimeSelected) : null,
+                regime_correct: Boolean(result && result.regimeCorrect),
                 delta_theta_deg: Number.isFinite(Number(result && result.deltaThetaDeg))
                     ? Number(Math.abs(Number(result.deltaThetaDeg)).toFixed(2))
                     : null,
@@ -199,8 +335,22 @@
             };
             state.challenges.push(entry);
             state.stages.challenge_completed = true;
-            logEvent('challenge_submit', entry.challenge_id);
+            state.current_stage = (state.path_taken === 'fast_track') ? 'sus' : 'posttest';
+            logEvent('challenge_submit', `${entry.challenge_id}_dT${entry.delta_theta_deg}_dZ${entry.delta_z_m}`);
+            persistCheckpoint();
             return entry;
+        }
+
+        function recordPostTest(score, maxScore, answers) {
+            state.post_test = {
+                score: Number(score),
+                max_score: Number(maxScore) || 5,
+                answers: Object.assign({}, answers || {})
+            };
+            state.stages.posttest_completed = true;
+            state.current_stage = 'sus';
+            logEvent('posttest_complete', `${score}_of_${maxScore}`);
+            persistCheckpoint();
         }
 
         function completeSusAndUnlock(responses) {
@@ -211,8 +361,10 @@
                 state.stages.sus_completed = true;
             }
             state.stages.sandbox_unlocked = true;
+            state.current_stage = 'done';
             try { global.localStorage && global.localStorage.setItem(STORAGE_KEY_GATE, '1'); } catch (e) {}
             logEvent('sus_complete_unlock', score !== null ? String(score) : 'skipped');
+            persistCheckpoint();
             return score;
         }
 
@@ -227,20 +379,50 @@
             return Number((vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2));
         }
 
+        function computeLearningGain() {
+            const pre = state.pre_test && state.pre_test.score;
+            const post = state.post_test && state.post_test.score;
+            const maxS = (state.pre_test && state.pre_test.max_score) || 5;
+            if (typeof pre !== 'number' || typeof post !== 'number') {
+                return { delta_score: null, normalized_gain: null };
+            }
+            const delta = Number((post - pre).toFixed(2));
+            const denom = maxS - pre;
+            const normGain = denom > 0 ? Number(((post - pre) / denom).toFixed(3)) : null;
+            return { delta_score: delta, normalized_gain: normGain };
+        }
+
         function buildPayload() {
             const activeTimeMs = getActiveTimeMs();
+            const gain = computeLearningGain();
             return {
                 schema_version: state.schema_version,
                 app_name: state.app_name,
                 app_version: state.app_version,
-                anonymous_student_id: state.anonymous_student_id || generateAnonymousId(),
+                anonymous_student_id: state.anonymous_student_id || generateGuestId(),
                 session_id: state.session_id,
+                cohort: state.cohort,
+                user_role: state.user_role,
+                path_taken: state.path_taken,
+                variant_seed: state.variant_seed,
+                gdpr_consent: Object.assign({}, state.gdpr_consent),
+                resume_count: state.resume_count,
                 mode: state.mode,
                 lang: state.lang,
                 research_gate_enabled: getConfig().RESEARCH_GATE_ENABLED,
                 active_time_on_task_ms: activeTimeMs,
                 active_time_on_task_s: Number((activeTimeMs / 1000).toFixed(2)),
                 view_switch_2d_3d_count: state.view_switch_2d_3d_count,
+                assessment: {
+                    pre_score: state.pre_test.score,
+                    post_score: state.post_test.score,
+                    max_score: state.pre_test.max_score,
+                    delta_score: gain.delta_score,
+                    normalized_gain: gain.normalized_gain,
+                    pre_answers: Object.assign({}, state.pre_test.answers),
+                    post_answers: Object.assign({}, state.post_test.answers),
+                    tutorial_steps: Object.assign({}, state.tutorial_steps)
+                },
                 geometric_error: {
                     delta_theta_deg: getMeanMetric('delta_theta_deg'),
                     delta_z_m: getMeanMetric('delta_z_m'),
@@ -317,37 +499,55 @@
             const headers = [
                 'session_id',
                 'anonymous_student_id',
+                'cohort',
+                'user_role',
+                'path_taken',
+                'variant_seed',
+                'gdpr_lab_research',
+                'gdpr_open_publish',
+                'resume_count',
                 'mode',
                 'lang',
                 'app_version',
-                'research_gate_enabled',
                 'active_time_on_task_s',
                 'view_switch_2d_3d_count',
+                'pre_score',
+                'post_score',
+                'delta_score',
+                'normalized_gain',
                 'delta_theta_deg',
                 'delta_z_m',
                 'sus_score',
                 'tour_completed',
                 'challenge_completed',
                 'sus_completed',
-                'sandbox_unlocked',
                 'client_timestamp'
             ];
             const values = [
                 p.session_id,
                 p.anonymous_student_id,
+                p.cohort,
+                p.user_role,
+                p.path_taken,
+                p.variant_seed,
+                p.gdpr_consent.lab_and_research,
+                p.gdpr_consent.open_science_publish,
+                p.resume_count,
                 p.mode,
                 p.lang,
                 p.app_version,
-                p.research_gate_enabled,
                 p.active_time_on_task_s,
                 p.view_switch_2d_3d_count,
+                p.assessment.pre_score,
+                p.assessment.post_score,
+                p.assessment.delta_score,
+                p.assessment.normalized_gain,
                 p.geometric_error.delta_theta_deg,
                 p.geometric_error.delta_z_m,
                 p.sus_score,
                 p.stages.tour_completed,
                 p.stages.challenge_completed,
                 p.stages.sus_completed,
-                p.stages.sandbox_unlocked,
                 p.client_timestamp
             ];
             const csv = headers.join(',') + '\n' + values.map(csvEscape).join(',') + '\n';
@@ -356,19 +556,34 @@
             return csv;
         }
 
+        const wasRestored = restoreCheckpoint();
+        if (wasRestored) {
+            bindVisibilityListeners();
+            resumeTimer();
+        }
+
         return {
             route: route,
+            wasRestored: () => wasRestored,
+            getState: () => state,
             isStudyModeRoute: () => route.isStudyMode,
             isResearchGateEnabled: () => getConfig().RESEARCH_GATE_ENABLED,
             isSandboxUnlocked: isSandboxUnlocked,
-            generateAnonymousId: generateAnonymousId,
+            fnv1aHash: fnv1aHash,
+            createSeededRng: createSeededRng,
+            generateGuestId: generateGuestId,
             sanitizeAnonymousId: sanitizeAnonymousId,
             computeSusScore: computeSusScore,
-            startOnboarding: startOnboarding,
+            startSession: startSession,
+            setStage: setStage,
+            recordPreTest: recordPreTest,
+            markTutorialStep: markTutorialStep,
             completeGuidedTour: completeGuidedTour,
             recordViewSwitch: recordViewSwitch,
             recordChallengeResult: recordChallengeResult,
+            recordPostTest: recordPostTest,
             completeSusAndUnlock: completeSusAndUnlock,
+            resetSession: resetSession,
             logEvent: logEvent,
             getActiveTimeMs: getActiveTimeMs,
             buildPayload: buildPayload,

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ro">
 <head>
     <meta charset="UTF-8">
@@ -8,12 +8,13 @@
     <link rel="apple-touch-icon" href="./3dgl-academy-logo.jpg">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
-    <script src="./config.js?v=1.0.0"></script>
-    <script src="./study-mode-telemetry.js?v=1.0.0"></script>
-    <script src="./study-mode-ui.js?v=1.0.0"></script>
+    <script src="./config.js?v=4.2.0"></script>
+    <script src="./roster.js?v=4.2.0"></script>
+    <script src="./study-mode-telemetry.js?v=4.2.0"></script>
+    <script src="./study-mode-ui.js?v=4.2.0"></script>
     <script src="./glosar-geologic.js?v=1.0.0"></script>
     <script src="./semne-conventionale.js?v=1.0.0"></script>
-    <script src="./feedback-studio.js?v=1.0.0"></script>
+    <script src="./feedback-studio.js?v=4.2.0"></script>
     <script src="./data/isc_biosphere_fallback.js?v=1.0.0"></script>
     <script src="./data/stratigraphy_data.js?v=1.3.0"></script>
     <style>
@@ -35,7 +36,7 @@
             <div>
                 <div class="flex items-center space-x-2">
                     <h1 class="text-sm sm:text-base font-extrabold tracking-wide text-white leading-tight">3DGLAcademy</h1>
-                    <span id="app-version-badge" class="bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 text-[9px] font-mono px-1.5 py-0.5 rounded font-bold">v4.1.0</span>
+                    <span id="app-version-badge" class="bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 text-[9px] font-mono px-1.5 py-0.5 rounded font-bold">v4.2.0</span>
                 </div>
                 <p id="header-subtitle" class="hidden sm:block text-[10px] text-slate-400">3D Geology Lab • Simulator Tectonic &amp; Atlas Geologic Interactiv</p>
             </div>
@@ -146,8 +147,6 @@
     <!-- Containere Injectare Modale Externe -->
     <div id="modal-stratigraphy-container">
 <!-- Modal: Scara Stratigrafică Internațională (IUGS / ICS) -->
-<script src="data/isc_biosphere_fallback.js?v=1.0.0"></script>
-<script src="data/stratigraphy_data.js?v=1.3.0"></script>
 <style>
     .strat-hatch-swatch {
         background-image: repeating-linear-gradient(
@@ -24452,7 +24451,7 @@
 </div>
 
     <script>
-        const APP_VERSION = "4.1.0";
+        const APP_VERSION = "4.2.0";
         window.currentLang = (function() {
             try {
                 const urlLang = new URLSearchParams(window.location.search).get('lang');
