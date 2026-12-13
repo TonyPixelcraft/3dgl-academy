@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+node_modules/
+
+# Exclude Python bytecode cache and 26 MiB reference PDF (> Cloudflare Pages 25 MiB file limit)
+__pycache__/
+*.pyc
+Dictionar_Geologie.pdf

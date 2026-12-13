@@ -1,0 +1,17 @@
+{
+  "schema_version": "ISC-BIOSPHERE-1.0",
+  "batches": [
+    "data/isc_biosphere_batch1_cenozoic.json",
+    "data/isc_biosphere_batch2_mesozoic.json",
+    "data/isc_biosphere_batch3_upper_paleozoic.json",
+    "data/isc_biosphere_batch4_lower_paleozoic.json",
+    "data/isc_biosphere_batch5_precambrian.json"
+  ],
+  "available_slots": [
+    "data/isc_biosphere_batch1_cenozoic.json",
+    "data/isc_biosphere_batch2_mesozoic.json",
+    "data/isc_biosphere_batch3_upper_paleozoic.json",
+    "data/isc_biosphere_batch4_lower_paleozoic.json",
+    "data/isc_biosphere_batch5_precambrian.json"
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "Cenozoic": {
+    "biosphere_en": "Rapid post-K/Pg radiation of placental and marsupial mammals, modern birds, teleost fishes, flowering plants (angiosperms), and C4 grasslands, culminating in the emergence and global dispersal of the genus Homo.",
+    "biosphere_ro": "Radiația rapidă post-K/Pg a mamiferelor placentare și marsupiale, a păsărilor moderne, a peștilor teleostei, a plantelor cu flori (angiosperme) și a pajiștilor C4, culminând cu apariția și dispersia globală a genului Homo.",
+    "paleoenvironment_en": "Transition from an Early Eocene greenhouse world (PETM/EECO) to a bipolar icehouse climate following Antarctic glaciation at the Eocene–Oligocene boundary and Northern Hemisphere glaciation in the late Pliocene–Quaternary.",
+    "paleoenvironment_ro": "Tranziția de la o lume de seră în Eocenul timpuriu (PETM/EECO) la un climat bipolar de tip icehouse odată cu glaciațiunea Antarcticii la limita Eocen–Oligocen și glaciațiunea emisferei nordice în Pliocenul târziu–Cuaternar."
+  },
+  "Quaternary": {
+    "biosphere_en": "Appearance, anatomical evolution, and global expansion of the genus Homo alongside cold-adapted Pleistocene megafauna (mammoths, woolly rhinoceroses, cave bears), followed by megafaunal extinctions and human agriculture in the Holocene.",
+    "biosphere_ro": "Apariția, evoluția anatomică și expansiunea globală a genului Homo alături de megafauna pleistocenă adaptată la frig (mamuți, rinoceri lânoși, urși de peșteră), urmate de extincția megafaunei și apariția agriculturii în Holocen.",
+    "paleoenvironment_en": "Dominated by high-amplitude glacial–interglacial cycles paced by Earth's orbital eccentricity (41-kyr shifting to 100-kyr cycles) and bipolar ice sheets; base defined at 2.58 Ma at Monte San Nicola, Sicily.",
+    "paleoenvironment_ro": "Dominat de cicluri glaciare–interglaciare de mare amplitudine modulate de excentricitatea orbitală (tranziție de la cicluri de 41 ka la 100 ka) și calote glaciare bipolare; baza definită la 2,58 Ma la Monte San Nicola, Sicilia."
+  },
+  "Holocene": {
+    "biosphere_en": "Modern terrestrial and marine ecosystems shaped by post-glacial forest recolonization, megafaunal extinctions, and the rise of human agriculture, urbanization, and anthropogenic biosphere modification.",
+    "biosphere_ro": "Ecosisteme terestre și marine moderne modelate de recolonizarea forestieră postglaciară, extincția megafaunei și ascensiunea agriculturii, urbanizării și modificării antropice a biosferei.",
+    "paleoenvironment_en": "Warm interglacial epoch following the abrupt end of the Younger Dryas cold spell; base defined at 11,700 yr b2k in the NGRIP2 Greenland ice core by a sharp shift in deuterium excess and δ18O.",
+    "paleoenvironment_ro": "Epocă interglaciară caldă după încheierea bruscă a episodului rece Younger Dryas; baza definită la 11.700 ani b2k în carota de gheață NGRIP2 din Groenlanda printr-o variație bruscă a excesului de deuteriu și δ18O."
+  },
+  "Meghalayan": {
+    "biosphere_en": "Modern flora and fauna coexisting with complex Bronze-to-Modern human civilizations, widespread deforestation, domestication, and rapid late-Holocene biodiversity turnover.",
+    "biosphere_ro": "Floră și faună moderne coexistând cu civilizațiile umane din Epoca Bronzului până în prezent, despăduriri extinse, domesticire și transformări rapide ale biodiversității în Holocenul târziu.",
+    "paleoenvironment_en": "Initiated by the global 4.2 ka aridification and monsoon-weakening event; GSSP defined at 7.45 mm depth in speleothem KM-A from Mawmluh Cave, Meghalaya, India (4,250 yr b2k).",
+    "paleoenvironment_ro": "Inițiat de evenimentul global de aridizare și slăbire a musonilor de la 4,2 ka; GSSP definit la adâncimea de 7,45 mm în speleotema KM-A din peștera Mawmluh, Meghalaya, India (4.250 ani b2k)."
+  },
+  "Northgrippian": {
+    "biosphere_en": "Mid-Holocene thermal optimum forests and reef expansion, alongside the spread of Neolithic farming communities across Eurasia, North Africa, and the Americas.",
+    "biosphere_ro": "Expansiunea pădurilor și a recifilor în optimul termic al Holocenului mediu, alături de răspândirea comunităților agricole neolitice în Eurasia, Africa de Nord și Americi.",
+    "paleoenvironment_en": "Triggered by the abrupt 8.2 ka cooling event linked to final Laurentide ice-sheet drainage; GSSP defined at 1,228.67 m depth in the NGRIP1 Greenland ice core (8,236 yr b2k).",
+    "paleoenvironment_ro": "Declanșat de răcirea bruscă de la 8,2 ka asociată drenajului final al calotei Laurentide; GSSP definit la adâncimea de 1.228,67 m în carota de gheață NGRIP1 din Groenlanda (8.236 ani b2k)."
+  },
+  "Greenlandian": {
+    "biosphere_en": "Rapid northward migration of temperate forests and marine fauna into deglaciated shelves, accompanied by early Epipaleolithic and Mesolithic human foraging societies.",
+    "biosphere_ro": "Migrarea rapidă spre nord a pădurilor temperate și a faunei marine pe platformele deglaciate, însoțită de societățile umane epipaleolitice și mezolitice.",
+    "paleoenvironment_en": "Rapid post-Younger Dryas warming and sea-level rise (~120 m total deglacial rise); GSSP defined at 1,492.45 m depth in the NGRIP2 Greenland ice core (11,700 yr b2k).",
+    "paleoenvironment_ro": "Încălzire rapidă post-Younger Dryas și creșterea nivelului mării (~120 m creștere deglaciară totală); GSSP definit la adâncimea de 1.492,45 m în carota de gheață NGRIP2 din Groenlanda (11.700 ani b2k)."
+  },
+  "Pleistocene": {
+    "biosphere_en": "Evolution of Homo habilis, H. erectus, H. neanderthalensis, and H. sapiens alongside iconic Ice Age megafauna (Mammuthus, Coelodonta, Smilodon, Megaloceros) and cold-steppe tundra ecosystems.",
+    "biosphere_ro": "Evoluția speciilor Homo habilis, H. erectus, H. neanderthalensis și H. sapiens alături de megafauna glaciară (Mammuthus, Coelodonta, Smilodon, Megaloceros) și ecosistemele de tundră și stepă rece.",
+    "paleoenvironment_en": "Repeated continental glaciations across North America and Eurasia separated by warm interglacials; base defined at the Gelasian GSSP (2.58 Ma) at Monte San Nicola, Sicily.",
+    "paleoenvironment_ro": "Glaciațiuni continentale repetate în America de Nord și Eurasia separate de interglaciare calde; baza definită la GSSP-ul Gelasianului (2,58 Ma) la Monte San Nicola, Sicilia."
+  },
+  "Upper Pleistocene": {
+    "biosphere_en": "Global dispersal of anatomically modern Homo sapiens out of Africa, coexistence and replacement of Neanderthals and Denisovans, and peak late-Pleistocene mammoth-steppe megafauna.",
+    "biosphere_ro": "Dispersia globală a lui Homo sapiens anatomic modern din Africa, coexistența și înlocuirea neanderthalienilor și denisovanilor și apogeul megafaunei stepei cu mamuți.",
+    "paleoenvironment_en": "Spans the warm Eemian last interglacial (MIS 5e, ~129 ka) through the Last Glacial Maximum (~21 ka) and Younger Dryas stadial; provisional base defined at ~129 ka.",
+    "paleoenvironment_ro": "Cuprinde ultimul interglaciar cald Eemian (MIS 5e, ~129 ka) până la Maximul Glaciar Ultim (~21 ka) și stadialul Younger Dryas; bază provizorie definită la ~129 ka."
+  },
+  "Chibanian": {
+    "biosphere_en": "Emergence of Homo heidelbergensis and early Neanderthals, widespread use of controlled fire and Acheulean handaxes, and diversification of modern Eurasian and African mammal lineages.",
+    "biosphere_ro": "Apariția lui Homo heidelbergensis și a neanderthalienilor timpurii, utilizarea pe scară largă a focului controlat și a uneltelor acheuleene și diversificarea liniilor moderne de mamifere eurasiatice și africane.",
+    "paleoenvironment_en": "Middle Pleistocene Transition to high-amplitude 100-kyr glacial cycles; GSSP defined at Chiba, Japan (774 ka) at the base of the Byk-E tephra bed just below the Matuyama–Brunhes geomagnetic reversal.",
+    "paleoenvironment_ro": "Tranziția Pleistocenului Mediu către cicluri glaciare de 100 ka de mare amplitudine; GSSP definit la Chiba, Japonia (774 ka) la baza nivelului de tefră Byk-E, imediat sub inversiunea geomagnetică Matuyama–Brunhes."
+  },
+  "Calabrian": {
+    "biosphere_en": "Dispersal of early Homo (H. erectus / H. ergaster) out of Africa into Eurasia, Villafranchian mammal turnover, and appearance of cold-water North Atlantic marine immigrants (Arctica islandica, Hyalinea balthica) in the Mediterranean.",
+    "biosphere_ro": "Dispersia timpurie a genului Homo (H. erectus / H. ergaster) din Africa în Eurasia, reînnoirea faunei de mamifere villafranchiene și apariția imigranților marini nord-atlantici de apă rece (Arctica islandica, Hyalinea balthica) în Mediterana.",
+    "paleoenvironment_en": "Intensifying 41-kyr glacial–interglacial obliquity cycles; GSSP defined at Vrica, Calabria, Italy (1.80 Ma) directly above sapropelic marker Bed 'e', just below the top of the Olduvai Subchron.",
+    "paleoenvironment_ro": "Intensificarea ciclurilor glaciare–interglaciare de oblicitate de 41 ka; GSSP definit la Vrica, Calabria, Italia (1,80 Ma) imediat deasupra stratului reper sapropelic 'e', chiar sub partea superioară a Subcronului Olduvai."
+  },
+  "Gelasian": {
+    "biosphere_en": "Earliest appearance of the genus Homo (H. habilis) and stone tool industries (Oldowan) in East Africa, alongside late Villafranchian terrestrial mammals and discoaster nannofossil extinctions.",
+    "biosphere_ro": "Cea mai timpurie apariție a genului Homo (H. habilis) și a industriilor litice (Oldowan) în Africa de Est, alături de mamiferele terestre villafranchiene târzii și extincția nannofosilelor discoasteride.",
+    "paleoenvironment_en": "Onset of major Northern Hemisphere continental ice sheets; GSSP defined at Monte San Nicola, Sicily (2.58 Ma) above the Nicola sapropel bed at MIS 103 and the Gauss–Matuyama magnetic reversal.",
+    "paleoenvironment_ro": "Debutul calotelor glaciare continentale majore din emisfera nordică; GSSP definit la Monte San Nicola, Sicilia (2,58 Ma) deasupra stratului sapropelic Nicola la MIS 103 și inversiunea magnetică Gauss–Matuyama."
+  },
+  "Neogene": {
+    "biosphere_en": "Global expansion of C4 grasslands, grazing ungulates (horses, bovids, antelopes), hominins in Africa, modern marine cetaceans, pinnipeds, and kelp forests.",
+    "biosphere_ro": "Expansiunea globală a pajiștilor C4, a ungulatelor erbivore (cai, bovide, antilope), a homininilor în Africa, a cetaceelor marine moderne, pinipedelor și pădurilor de varec.",
+    "paleoenvironment_en": "Progressive global cooling, closure of the Tethys and Central American Seaways, Messinian Salinity Crisis in the Mediterranean, and Paratethys basin isolation.",
+    "paleoenvironment_ro": "Răcire globală progresivă, închiderea căilor marine Tethys și Central-Americane, Criza Salinității Messiniene în Mediterana și izolarea bazinului Paratethys."
+  },
+  "Pliocene": {
+    "biosphere_en": "Radiation of australopithecines (Australopithecus afarensis) in Africa, Great American Biotic Interchange following Isthmus of Panama closure, and modernizing Mediterranean and Paratethyan mollusk faunas.",
+    "biosphere_ro": "Radiația australopitecinelor (Australopithecus afarensis) în Africa, Marele Schimb Biotic American după închiderea Istmului Panama și modernizarea faunelor de moluște mediteraneene și paratethysiene.",
+    "paleoenvironment_en": "Warm early-to-mid Pliocene climate (3–4 °C warmer than pre-industrial) transitioning into late-Pliocene cooling; base defined at 5.333 Ma by the Zanclean marine reflooding of the Mediterranean.",
+    "paleoenvironment_ro": "Climat cald în Pliocenul timpuriu–mediu (cu 3–4 °C mai cald decât în perioada preindustrială) ce trece spre răcirea Pliocenului târziu; baza definită la 5,333 Ma prin reinundarea marină zancleană a Mediteranei."
+  },
+  "Piacenzian": {
+    "biosphere_en": "Diversification of early hominins (Australopithecus, Paranthropus), giant marine predators (Otodus megalodon final range), and terrestrial mammals crossing the newly emerged Panama land bridge.",
+    "biosphere_ro": "Diversificarea homininilor timpurii (Australopithecus, Paranthropus), ultimele apariții ale marilor prădători marini (Otodus megalodon) și migrarea mamiferelor terestre peste puntea continentală Panama.",
+    "paleoenvironment_en": "Mid-Piacenzian Warm Period followed by Northern Hemisphere glacial buildup; GSSP defined at Punta Piccola, Sicily (3.600 Ma) at carbonate cycle 77 just below the Gilbert–Gauss magnetic reversal (marker: Globorotalia crassaformis).",
+    "paleoenvironment_ro": "Perioada Caldă a Piacenzianului Mediu urmată de acumularea ghețarilor în emisfera nordică; GSSP definit la Punta Piccola, Sicilia (3,600 Ma) la ciclul carbonatic 77, imediat sub inversiunea Gilbert–Gauss (reper: Globorotalia crassaformis)."
+  },
+  "Zanclean": {
+    "biosphere_en": "Rapid marine recolonization of the Mediterranean basin by Atlantic planktonic foraminifera (Globorotalia margaritae) and calcareous nannofossils (Ceratolithus acutus), alongside early bipedal hominins (Ardipithecus).",
+    "biosphere_ro": "Recolonizarea marină rapidă a bazinului mediteranean de către foraminifere planctonice atlantice (Globorotalia margaritae) și nannofosile calcaroase (Ceratolithus acutus), alături de primii hominini bipezi (Ardipithecus).",
+    "paleoenvironment_en": "Catastrophic Zanclean flood refilling the desiccated Mediterranean; GSSP defined at Eraclea Minoa, Sicily (5.333 Ma) at the sharp contact between nonmarine Arenazzolo sediments and open-marine Trubi marls.",
+    "paleoenvironment_ro": "Inundația catastrofală zancleană care a reumplut Mediterana desecată; GSSP definit la Eraclea Minoa, Sicilia (5,333 Ma) la contactul net dintre sedimentele continentale Arenazzolo și marnele marine deschise Trubi."
+  },
+  "Miocene": {
+    "biosphere_en": "Radiation of apes (hominoids) in Africa and Eurasia, global rise of grassland-adapted horses, rhinos, and proboscideans, and prolific Paratethyan endemic mollusks (Congeria, Mactra, Cardium).",
+    "biosphere_ro": "Radiația maimuțelor antropoide (hominoide) în Africa și Eurasia, ascensiunea globală a cailor, rinocerilor și proboscidienilor adaptați la pajiști și proliferarea moluștelor endemice din Paratethys (Congeria, Mactra, Cardium).",
+    "paleoenvironment_en": "Peak Neogene warmth during the Miocene Climatic Optimum (~17–15 Ma) followed by East Antarctic ice-sheet expansion, Alpine–Carpathian uplift, and final Mediterranean–Atlantic restriction.",
+    "paleoenvironment_ro": "Maximul termic neogen în timpul Optimului Climatic Miocen (~17–15 Ma), urmat de expansiunea calotei est-antarctice, înălțarea Alpino-Carpatică și restrângerea finală a legăturii Mediterana–Atlantic."
+  },
+  "Messinian": {
+    "biosphere_en": "Severe marine biodiversity contraction in the isolated Mediterranean with widespread microbial stromatolites and Lago-Mare brackish ostracods/mollusks, while Turolian savannas thrived on land.",
+    "biosphere_ro": "Contracție severă a biodiversității marine în Mediterana izolată, cu stromatolite microbiene extinse și ostracode/moluște salmastre de tip Lago-Mare, în timp ce pe uscat prosperau savanele turoliene.",
+    "paleoenvironment_en": "Tectonic closure of the Rifian and Betic corridors triggering the Messinian Salinity Crisis (~5.97–5.33 Ma) and thick evaporite deposition; GSSP defined at Oued Akrech, Morocco (7.246 Ma; marker: FO Amaurolithus delicatus).",
+    "paleoenvironment_ro": "Închiderea tectonică a coridoarelor Rifian și Betic declanșând Criza Salinității Messiniene (~5,97–5,33 Ma) și depunerea evaporitelor groase; GSSP definit la Oued Akrech, Maroc (7,246 Ma; reper: FO Amaurolithus delicatus)."
+  },
+  "Tortonian": {
+    "biosphere_en": "Global expansion of C4 grasslands and open-country Hipparion horse faunas across Eurasia (Vallesian–Turolian turnover), alongside diverse marine corals, mollusks, and planktonic foraminifera (Globoturborotalita nepenthes).",
+    "biosphere_ro": "Expansiunea globală a pajiștilor C4 și a faunelor cu cai Hipparion în Eurasia (tranziția Vallesian–Turolian), alături de corali marini, moluște și foraminifere planctonice diverse (Globoturborotalita nepenthes).",
+    "paleoenvironment_en": "Late Miocene cooling (Mi-5 event) and progressive isolation of the Central/Eastern Paratethys (Pannonian and Meotian brackish basins); GSSP defined at Monte dei Corvi, Italy (11.63 Ma; marker: LCO Discoaster kugleri).",
+    "paleoenvironment_ro": "Răcirea Miocenului târziu (evenimentul Mi-5) și izolarea progresivă a Paratethysului Central/Estic (bazinele salmastre Pannonian și Meoțian); GSSP definit la Monte dei Corvi, Italia (11,63 Ma; reper: LCO Discoaster kugleri)."
+  },
+  "Serravallian": {
+    "biosphere_en": "Transition from subtropical forests to open woodlands in Europe, diversification of early hominoids (Dryopithecus, Sivapithecus), and endemic Sarmatian brackish faunas in the Paratethys.",
+    "biosphere_ro": "Tranziția de la păduri subtropicale la păduri deschise în Europa, diversificarea hominoizilor timpurii (Dryopithecus, Sivapithecus) și apariția faunelor salmastre endemice sarmațiene în Paratethys.",
+    "paleoenvironment_en": "Major global cooling step (Mi-3b δ18O shift) and major expansion of the East Antarctic Ice Sheet; GSSP defined at Ras-il-Pellegrin, Malta (13.82 Ma) at the Globigerina Limestone–Blue Clay transition.",
+    "paleoenvironment_ro": "Etapă majoră de răcire globală (excursia δ18O Mi-3b) și expansiunea calotei glaciare est-antarctice; GSSP definit la Ras-il-Pellegrin, Malta (13,82 Ma) la tranziția Calcarul cu Globigerine–Argila Albastră."
+  },
+  "Langhian": {
+    "biosphere_en": "Peak Miocene marine and terrestrial biodiversity, including thriving coral reefs, tropical Badenian marine faunas in the Central Paratethys, and forest-dwelling apes and proboscideans.",
+    "biosphere_ro": "Apogeul biodiversității marine și terestre miocene, incluzând recifi coralieri prosperi, faune marine tropicale badeniene în Paratethysul Central și maimuțe antropoide și proboscidieni silvici.",
+    "paleoenvironment_en": "Encompasses the peak and end of the Miocene Climatic Optimum; provisional base (~15.98 Ma) approximated near the First Occurrence of planktonic foraminifer Praeorbulina glomerosa.",
+    "paleoenvironment_ro": "Cuprinde apogeul și sfârșitul Optimului Climatic Miocen; baza provizorie (~15,98 Ma) aproximată aproape de prima apariție a foraminiferului planctonic Praeorbulina glomerosa."
+  },
+  "Burdigalian": {
+    "biosphere_en": "Intercontinental mammal migrations across the newly formed Gomphotherium land bridge connecting Afro-Arabia and Eurasia (proboscideans entering Eurasia; carnivores and ungulates entering Africa).",
+    "biosphere_ro": "Migrații intercontinentale ale mamiferelor peste puntea continentală Gomphotherium nou formată între Afro-Arabia și Eurasia (proboscidienii intră în Eurasia; carnivorele și ungulatele în Africa).",
+    "paleoenvironment_en": "Warming trend leading into the Miocene Climatic Optimum and closure of the Eastern Tethys seaway; provisional base (~20.45 Ma) near the FO of planktonic foraminifer Globigerinoides altiaperturus.",
+    "paleoenvironment_ro": "Tendință de încălzire spre Optimul Climatic Miocen și închiderea căii marine Est-Tethysiene; baza provizorie (~20,45 Ma) aproape de prima apariție a foraminiferului planctonic Globigerinoides altiaperturus."
+  },
+  "Aquitanian": {
+    "biosphere_en": "Modernization of Neogene marine plankton (Paragloborotalia kugleri) and early radiation of Miocene ruminants, early horses (Anchitherium), and modern carnivore families.",
+    "biosphere_ro": "Modernizarea planctonului marin neogen (Paragloborotalia kugleri) și radiația timpurie a rumegătoarelor miocene, a cailor timpurii (Anchitherium) și a familiilor moderne de carnivore.",
+    "paleoenvironment_en": "Recovery from the Mi-1 Antarctic glaciation event; GSSP defined at Lemme-Carrosio, northern Italy (23.04 Ma) at the base of Chron C6Cn.2n near Top Sphenolithus delphix and Base Paragloborotalia kugleri.",
+    "paleoenvironment_ro": "Revenirea după evenimentul glaciar antarctic Mi-1; GSSP definit la Lemme-Carrosio, nordul Italiei (23,04 Ma) la baza Cronului C6Cn.2n, aproape de dispariția Sphenolithus delphix și apariția Paragloborotalia kugleri."
+  },
+  "Paleogene": {
+    "biosphere_en": "Post-extinction ecological recovery and explosive adaptive radiation of placental mammals, archaic ungulates, early primates, whales, bats, birds, and larger benthic foraminifera (Nummulites).",
+    "biosphere_ro": "Refacerea ecologică post-extincție și radiația adaptativă explozivă a mamiferelor placentare, a ungulatelor arhaice, primatelor timpurii, balenelor, liliecilor, păsărilor și foraminiferelor bentonice mari (Nummulites).",
+    "paleoenvironment_en": "Extreme early-Cenozoic hyperthermals (PETM, EECO) followed by late-Eocene cooling and the abrupt Eocene–Oligocene onset of permanent Antarctic glaciation.",
+    "paleoenvironment_ro": "Hipertermale extreme în Cenozoicul timpuriu (PETM, EECO) urmate de răcirea Eocenului târziu și debutul brusc, la limita Eocen–Oligocen, al glaciațiunii permanente a Antarcticii."
+  },
+  "Oligocene": {
+    "biosphere_en": "Major turnover ('Grande Coupure') replacing archaic Eocene forest mammals with modern families (rhinos, camels, early felids/canids, anthropoid primates) and expanding deciduous forests and grasslands.",
+    "biosphere_ro": "Reînnoire majoră ('Grande Coupure') ce înlocuiește mamiferele silvice arhaice eocene cu familii moderne (rinoceri, cămile, felide/canide timpurii, primate antropoide) și extinde pădurile de foioase și pajiștile.",
+    "paleoenvironment_en": "Icehouse climate dominated by the East Antarctic Ice Sheet (Oi-1 glaciation), lowered global sea level, and widespread organic-rich anoxic/dysoxic dysodil facies in the Carpathian–Paratethys realm.",
+    "paleoenvironment_ro": "Climat de tip icehouse dominat de Calota Est-Antarctică (glaciațiunea Oi-1), coborârea nivelului global al mării și depunerea extinsă a disodilelor bogate în materie organică în domeniul Carpato-Paratethysian."
+  },
+  "Chattian": {
+    "biosphere_en": "Diversification of early ruminants, hornless rhinos (Paraceratherium, the largest land mammals), and late-Oligocene marine mollusks and calcareous nannoplankton.",
+    "biosphere_ro": "Diversificarea rumegătoarelor timpurii, a rinocerilor fără corn (Paraceratherium, cele mai mari mamifere terestre) și a moluștelor marine și nannoplanctonului calcaros din Oligocenul târziu.",
+    "paleoenvironment_en": "Late Oligocene warming pulse followed by the Oi-2b glacial maximum; GSSP defined at Monte Cagnero, Italy (27.30 Ma) at the Last Common Occurrence of planktonic foraminifer Chiloguembelina cubensis.",
+    "paleoenvironment_ro": "Puls de încălzire în Oligocenul târziu urmat de maximul glaciar Oi-2b; GSSP definit la Monte Cagnero, Italia (27,30 Ma) la ultima apariție comună a foraminiferului planctonic Chiloguembelina cubensis."
+  },
+  "Rupelian": {
+    "biosphere_en": "Post-Eocene marine extinction recovery, disappearance of Eocene hantkeninid foraminifera and large Nummulites, and post-'Grande Coupure' radiation of modern Eurasian terrestrial mammals.",
+    "biosphere_ro": "Refacerea marină post-eocenă, dispariția foraminiferelor hantkeninide și a nummuliților mari eoceni și radiația post-'Grande Coupure' a mamiferelor terestre moderne eurasiatice.",
+    "paleoenvironment_en": "Abrupt Eocene–Oligocene Transition (EOT) cooling and Antarctic glaciation (Oi-1); GSSP defined at Massignano, Italy (33.9 Ma) at the extinction (LAD) of Hantkenina and Cribrohantkenina.",
+    "paleoenvironment_ro": "Răcirea bruscă de la Tranziția Eocen–Oligocen (EOT) și glaciațiunea Antarcticii (Oi-1); GSSP definit la Massignano, Italia (33,9 Ma) la extincția (LAD) genurilor Hantkenina și Cribrohantkenina."
+  },
+  "Eocene": {
+    "biosphere_en": "Origin of modern mammal orders (artiodactyls, perissodactyls, primates, bats, early whales), giant flightless birds, lush paratropical high-latitude forests, and massive Nummulites carbonate platforms.",
+    "biosphere_ro": "Originea ordinelor moderne de mamifere (artiodactile, perisodactile, primate, lilieci, primele balene), păsări gigantice nezburătoare, păduri paratropicale la latitudini înalte și platforme carbonatice masive cu Nummulites.",
+    "paleoenvironment_en": "Warmest interval of the Cenozoic (PETM and Early Eocene Climatic Optimum) with ice-free poles, transitioning via the Middle Eocene Climatic Optimum into late-Eocene global cooling.",
+    "paleoenvironment_ro": "Cel mai cald interval al Cenozoicului (PETM și Optimul Climatic al Eocenului Timpuriu) cu poli lipsiți de gheață, evoluând prin Optimul Climatic al Eocenului Mediu spre răcirea Eocenului târziu."
+  },
+  "Priabonian": {
+    "biosphere_en": "Fully aquatic archaeocete whales (Basilosaurus), radiation of brontotheres and early anthracotheres, and final acme of large Tethyan nummulitids and discocyclinids prior to the EOT crisis.",
+    "biosphere_ro": "Balenele arheocete complet acvatice (Basilosaurus), radiația brontoterilor și a antracoterilor timpurii și apogeul final al nummulitidelor și discociclinidelor mari tethysiene înaintea crizei EOT.",
+    "paleoenvironment_en": "Stepwise late-Eocene cooling and nascent Antarctic ice buildup; GSSP defined at Alano di Piave, Italy (37.71 Ma) at the Tiziano tuff bed (LAD Morozovelloides, FAD Cribrocentrum erbae).",
+    "paleoenvironment_ro": "Răcire treptată în Eocenul târziu și acumularea incipientă a gheții antarctice; GSSP definit la Alano di Piave, Italia (37,71 Ma) la nivelul tufului Tiziano (LAD Morozovelloides, FAD Cribrocentrum erbae)."
+  },
+  "Bartonian": {
+    "biosphere_en": "Amphibious-to-marine transition in early cetaceans (protostegids/basilosaurids), diversification of early horses and tapirs, and rich Tethyan benthic foraminiferal and molluscan assemblages.",
+    "biosphere_ro": "Tranziția de la forme amfibii la forme marine la primele cetacee (protostegide/basilosauride), diversificarea cailor și tapirilor timpurii și asociații bogate de foraminifere bentonice și moluște tethysiene.",
+    "paleoenvironment_en": "Punctuated by the Middle Eocene Climatic Optimum (MECO, ~40 Ma) transient warming and organic-carbon burial; provisional base (~41.03 Ma) near the base of magnetic polarity chronozone C18r.",
+    "paleoenvironment_ro": "Punctat de încălzirea tranzitorie a Optimului Climatic al Eocenului Mediu (MECO, ~40 Ma) și îngroparea carbonului organic; bază provizorie (~41,03 Ma) aproape de baza cronozonei magnetice C18r."
+  },
+  "Lutetian": {
+    "biosphere_en": "Peak diversity of giant Nummulites ('nummulitic limestones'), earliest amphibious whales (Ambulocetus, Pakicetus) in Tethyan coastal waters, and diverse forest mammals (Lagerstätten of Messel).",
+    "biosphere_ro": "Diversitate maximă a nummuliților giganți ('calcare nummulitice'), primele balene amfibii (Ambulocetus, Pakicetus) în apele costiere ale Tethysului și mamifere silvice diverse (Lagerstätte-ul de la Messel).",
+    "paleoenvironment_en": "Transition from peak greenhouse warmth toward gradual oceanic cooling; GSSP defined at Gorrondatxe beach, Spain (47.8 Ma) at the First Appearance Datum of calcareous nannofossil Blackites inflatus.",
+    "paleoenvironment_ro": "Tranziția de la maximul climatului de seră spre o răcire oceanică treptată; GSSP definit pe plaja Gorrondatxe, Spania (47,8 Ma) la prima apariție a nannofosilei calcaroase Blackites inflatus."
+  },
+  "Ypresian": {
+    "biosphere_en": "Sudden simultaneous appearance of modern hoofed mammals (artiodactyls, perissodactyls), true primates, and hyaenodontids across Holarctic continents, alongside deep-sea benthic foraminiferal extinction during the PETM.",
+    "biosphere_ro": "Apariția bruscă și simultană a mamiferelor copitate moderne (artiodactile, perisodactile), a primatelor adevărate și a hienodontidelor pe continentele holarctice, alături de extincția foraminiferelor bentonice abisale în timpul PETM.",
+    "paleoenvironment_en": "Initiated by the Paleocene–Eocene Thermal Maximum (PETM, +5–8 °C global spike) and massive carbon injection; GSSP defined at Dababiya, Egypt (56.0 Ma) at the base of the Carbon Isotope Excursion (CIE).",
+    "paleoenvironment_ro": "Inițiat de Maximul Termic Paleocen–Eocen (PETM, vârf global de +5–8 °C) și o injecție masivă de carbon; GSSP definit la Dababiya, Egipt (56,0 Ma) la baza Excursiei Izotopice a Carbonului (CIE)."
+  },
+  "Paleocene": {
+    "biosphere_en": "Post-Cretaceous recovery of terrestrial forests and rapid diversification of archaic placental mammals (condylarths, pantodonts, multituberculates), giant snakes (Titanoboa), and Paleogene planktonic foraminifera.",
+    "biosphere_ro": "Refacerea post-cretacică a pădurilor terestre și diversificarea rapidă a mamiferelor placentare arhaice (condilartre, pantodonte, multituberculate), a șerpilor giganți (Titanoboa) și a foraminiferelor planctonice paleogene.",
+    "paleoenvironment_en": "Warm, ice-free greenhouse climate following the K/Pg asteroid impact winter, punctuated by the Mid-Paleocene Biotic Event and rising atmospheric CO2.",
+    "paleoenvironment_ro": "Climat cald de tip seră, fără calote glaciare, după iarna de impact K/Pg, punctat de Evenimentul Biotic din Paleocenul Mediu și creșterea CO2 atmosferic."
+  },
+  "Thanetian": {
+    "biosphere_en": "Emergence of large herbivorous pantodonts (Coryphodon), early rodents and carnivoramorphs, and diverse calcareous nannoplankton and larger foraminifera in warm epicontinental seas.",
+    "biosphere_ro": "Apariția pantodontelor erbivore mari (Coryphodon), a primelor rozătoare și carnivoramorph-e, precum și a nannoplanctonului calcaros divers și a foraminiferelor mari în mările epicontinentale calde.",
+    "paleoenvironment_en": "Late Paleocene warming trend leading toward the PETM; GSSP defined at Zumaia, northern Spain (59.24 Ma) at the base of magnetic polarity chronozone C26n.",
+    "paleoenvironment_ro": "Tendință de încălzire în Paleocenul târziu premergătoare PETM; GSSP definit la Zumaia, nordul Spaniei (59,24 Ma) la baza cronozonei de polaritate magnetică C26n."
+  },
+  "Selandian": {
+    "biosphere_en": "Radiation of early placental mammals (plesiadapiforms, archaic ungulates), recovery of scleractinian coral reefs, and the second major radiation of calcareous nannofossil Fasciculithus.",
+    "biosphere_ro": "Radiația mamiferelor placentare timpurii (plesiadapiforme, ungulate arhaice), refacerea recifilor de corali scleractinieni și a doua radiație majoră a nannofosilei calcaroase Fasciculithus.",
+    "paleoenvironment_en": "Sea-level regression and warming pulse following the Latest Danian Event; GSSP defined at Zumaia, northern Spain (61.66 Ma) at the base of the red marls of the Itzurun Formation.",
+    "paleoenvironment_ro": "Regresiune marină și puls de încălzire după Evenimentul Danian Târziu; GSSP definit la Zumaia, nordul Spaniei (61,66 Ma) la baza marnelor roșii ale Formațiunii Itzurun."
+  },
+  "Danian": {
+    "biosphere_en": "Immediate aftermath of the K/Pg mass extinction (loss of non-avian dinosaurs, ammonites, rudists, and marine reptiles), fern-spore spike, and rapid ecological release of surviving mammals, birds, and crocodilians.",
+    "biosphere_ro": "Urmările imediate ale extincției în masă K/Pg (dispariția dinozaurilor non-avieni, amoniților, rudiștilor și reptilelor marine), vârful sporilor de ferigi și expansiunea ecologică rapidă a mamiferelor, păsărilor și crocodilienilor supraviețuitori.",
+    "paleoenvironment_en": "Chicxulub asteroid impact winter followed by ocean acidification recovery; GSSP defined at El Kef, Tunisia (66.0 Ma) at the base of the dark K/Pg boundary clay marked by the Iridium anomaly.",
+    "paleoenvironment_ro": "Iarna de impact a asteroidului Chicxulub urmată de refacerea acidificării oceanice; GSSP definit la El Kef, Tunisia (66,0 Ma) la baza argilei negre de limită K/Pg marcată de anomalia de iridiu."
+  }
+}

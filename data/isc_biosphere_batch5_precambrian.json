@@ -1,0 +1,140 @@
+{
+  "Phanerozoic": {
+    "biosphere_en": "Eon of 'Visible Life'—explosive radiation of complex multicellular animals, plants, and fungi across marine, terrestrial, and aerial ecosystems, punctuated by the Big Five mass extinctions.",
+    "biosphere_ro": "Eonul 'Vieții Vizibile' — radiația explozivă a animalelor, plantelor și fungilor multicelulari complecși în ecosistemele marine, terestre și aeriene, punctată de cele cinci mari extincții în masă.",
+    "paleoenvironment_en": "Assembly and breakup of Pangea, alternating greenhouse and icehouse climate modes, and oxygenated atmosphere–ocean conditions supporting metazoan skeletons and reefs; base defined at 538.8 Ma at Fortune Head, Newfoundland.",
+    "paleoenvironment_ro": "Asamblarea și fragmentarea Pangeei, alternanța regimurilor climatice de tip seră și icehouse și condiții oxigenate atmosferă–ocean favorabile scheletelor și recifilor de metazoare; baza definită la 538,8 Ma la Fortune Head, Newfoundland."
+  },
+  "Paleozoic": {
+    "biosphere_en": "From the Cambrian Explosion of marine animal phyla and Ordovician biodiversification to the colonization of land by vascular plants, arthropods, amphibians, and amniotes, culminating in the end-Permian 'Great Dying'.",
+    "biosphere_ro": "De la Explozia Cambriană a încrengăturilor animale marine și biodiversificarea ordoviciană până la colonizarea uscatului de către plante vasculare, artropode, amfibieni și amniote, culminând cu 'Marea Extincție' de la sfârșitul Permianului.",
+    "paleoenvironment_en": "Closure of the Iapetus and Rheic oceans via the Caledonian and Variscan orogenies to assemble Pangea, bounded by two major Gondwanan ice ages (Hirnantian and Late Paleozoic Ice Age).",
+    "paleoenvironment_ro": "Închiderea oceanelor Iapetus și Rheic prin orogenezele Caledoniană și Variscă pentru a asambla Pangeea, încadrată de două ere glaciare gondwaniene majore (Hirnantian și Era Glaciară a Paleozoicului Târziu)."
+  },
+  "Precambrian": {
+    "biosphere_en": "Spans ~88% of Earth's history (~4.0 billion years), recording the origin of life, anoxygenic and oxygenic photosynthesis, stromatolite reefs, the emergence of eukaryotic cells, multicellular algae, and the soft-bodied Ediacaran biota.",
+    "biosphere_ro": "Cuprinde ~88% din istoria Pământului (~4,0 miliarde de ani), înregistrând originea vieții, fotosinteza anoxigenică și oxigenică, recifii cu stromatolite, apariția celulelor eucariote, a algelor multicelulare și a biotei ediacarane cu corp moale.",
+    "paleoenvironment_en": "Cooling of a magma-ocean Hadean Earth, formation of continental cratons, the Great Oxidation Event (~2.4 Ga), Paleoproterozoic and Cryogenian 'Snowball Earth' glaciations, and assembly/breakup of supercontinents Columbia (Nuna) and Rodinia.",
+    "paleoenvironment_ro": "Răcirea Pământului hadean cu ocean de magmă, formarea cratoanelor continentale, Marele Eveniment de Oxidare (~2,4 Ga), glaciațiunile paleoproterozoice și criogeniene 'Snowball Earth' și asamblarea/fragmentarea supercontinentelor Columbia (Nuna) și Rodinia."
+  },
+  "Proterozoic": {
+    "biosphere_en": "Diversification of cyanobacteria and giant stromatolite reefs, origin and radiation of nucleated eukaryotic cells (acritarchs), multicellularity, sexual reproduction, and the macroscopic Ediacaran metazoan biota.",
+    "biosphere_ro": "Diversificarea cianobacteriilor și a recifilor giganți cu stromatolite, originea și radiația celulelor eucariote nucleate (acritarhe), multicelularitatea, reproducerea sexuată și biota macroscopică de metazoare ediacarane.",
+    "paleoenvironment_en": "Two-step oxygenation of Earth's atmosphere and oceans (Great Oxidation Event and Neoproterozoic Oxygenation Event), extreme global 'Snowball Earth' glaciations, and supercontinent cycles of Columbia and Rodinia; base defined chronometrically at 2,500 Ma.",
+    "paleoenvironment_ro": "Oxigenarea în două etape a atmosferei și oceanelor Pământului (Marele Eveniment de Oxidare și Evenimentul de Oxigenare Neoproterozoic), glaciațiuni globale extreme 'Snowball Earth' și ciclurile supercontinentale Columbia și Rodinia; baza definită cronometric la 2.500 Ma."
+  },
+  "Neoproterozoic": {
+    "biosphere_en": "Radiation of vase-shaped microfossils and complex spiny acritarchs, survival of microbial and eukaryotic life through Snowball Earth glaciations, and emergence of macroscopic Ediacaran frondose organisms, early bilaterians, and the earliest biomineralized tubes (Cloudina).",
+    "biosphere_ro": "Radiația microfosilelor în formă de vas și a acritarhelor spinoase complexe, supraviețuirea vieții microbiene și eucariote prin glaciațiunile Snowball Earth și apariția organismelor macroscopice ediacarane, a primelor bilateriene și a primelor tuburi biomineralizate (Cloudina).",
+    "paleoenvironment_en": "Rifting and breakup of the supercontinent Rodinia, extreme Sturtian and Marinoan global glaciations, major δ13C anomalies (Shuram excursion), and rising deep-ocean oxygen levels; base defined chronometrically at 1,000 Ma.",
+    "paleoenvironment_ro": "Riftuirea și fragmentarea supercontinentului Rodinia, glaciațiunile globale extreme Sturtiană și Marinoană, anomalii majore δ13C (excursia Shuram) și creșterea nivelului de oxigen în oceanele adânci; baza definită cronometric la 1.000 Ma."
+  },
+  "Ediacaran": {
+    "biosphere_en": "First large, complex multicellular organisms—the soft-bodied Ediacaran Biota (Charnia, Dickinsonia, Spriggina, Kimberella)—alongside early bilaterian trace fossils and the earliest calcified tubular metazoans (Cloudina, Namacalathus).",
+    "biosphere_ro": "Primele organisme multicelulare mari și complexe — Biota Ediacarană cu corp moale (Charnia, Dickinsonia, Spriggina, Kimberella) — alături de primele ichnofosile de bilateriene și cele mai timpurii metazoare tubulare calcifiate (Cloudina, Namacalathus).",
+    "paleoenvironment_en": "Post-Marinoan deglaciation and cap-carbonate deposition, Pan-African orogenies assembling Gondwana, and rising marine oxygenation; GSSP defined at Enorama Creek, Flinders Ranges, South Australia (635 Ma) at the base of the Nuccaleena cap dolostone.",
+    "paleoenvironment_ro": "Deglaciațiunea post-Marinoană și depunerea carbonatelor de acoperiș (cap carbonates), orogenezele pan-africane asamblând Gondwana și creșterea oxigenării marine; GSSP definit la Enorama Creek, Munții Flinders, Australia de Sud (635 Ma) la baza dolomitului Nuccaleena."
+  },
+  "Cryogenian": {
+    "biosphere_en": "Microbial mats, planktonic green/red algae, testate amoebae (vase-shaped microfossils), and early sponge-grade demosponges surviving in glacial refugia and meltwater oases during severe planetary icehouse episodes.",
+    "biosphere_ro": "Covoare microbiene, alge planctonice verzi și roșii, amibe testate (microfosile în formă de vas) și primii spongieri supraviețuind în refugii glaciare și oaze de apă de topire în timpul episoadelor glaciare planetare severe.",
+    "paleoenvironment_en": "Two global low-latitude 'Snowball Earth' glaciations—the Sturtian (~717–660 Ma) and Marinoan (~650–635 Ma)—recorded by glacial diamictites overlain by cap carbonates; base defined chronometrically at ~720 Ma.",
+    "paleoenvironment_ro": "Două glaciațiuni globale la latitudini joase de tip 'Snowball Earth' — Sturtiană (~717–660 Ma) și Marinoană (~650–635 Ma) — înregistrate prin diamictite glaciare acoperite de carbonate de acoperiș; baza definită cronometric la ~720 Ma."
+  },
+  "Tonian": {
+    "biosphere_en": "Diversification of ornamented eukaryotic acritarchs, early multicellular red and green algae (Bangiomorpha, Proterocladus), vase-shaped testate amoebae, and declining stromatolite abundance.",
+    "biosphere_ro": "Diversificarea acritarhelor eucariote ornamentate, a algelor multicelulare timpurii roșii și verzi (Bangiomorpha, Proterocladus), a amibelor testate în formă de vas și declinul abundenței stromatolitelor.",
+    "paleoenvironment_en": "Peak assembly and initial rifting of the supercontinent Rodinia, widespread shallow epicontinental seas, and late-Tonian Bitter Springs carbon-isotope anomaly; base defined chronometrically at 1,000 Ma.",
+    "paleoenvironment_ro": "Asamblarea maximă și riftuirea inițială a supercontinentului Rodinia, mări epicontinentale întinse și anomalia izotopică a carbonului Bitter Springs din Tonianul târziu; baza definită cronometric la 1.000 Ma."
+  },
+  "Mesoproterozoic": {
+    "biosphere_en": "Stromatolite-dominated carbonate platforms alongside the earliest taxonomically resolvable multicellular eukaryotes—sexually reproducing red algae (Bangiomorpha pubescens) and multicellular fungi/eukaryotes (Tappania, Shuiyousphaeridium).",
+    "biosphere_ro": "Platforme carbonatice dominate de stromatolite alături de primele eucariote multicelulare identificabile taxonomic — alge roșii cu reproducere sexuată (Bangiomorpha pubescens) și fungi/eucariote multicelulare (Tappania, Shuiyousphaeridium).",
+    "paleoenvironment_en": "Long-term tectonic and climatic stability ('Boring Billion') with low atmospheric O2 (~1–10% PAL), sulfidic/ferruginous subsurface oceans, and the Grenville Orogeny assembling Rodinia; base defined chronometrically at 1,600 Ma.",
+    "paleoenvironment_ro": "Stabilitate tectonică și climatică pe termen lung ('Boring Billion') cu O2 atmosferic scăzut (~1–10% din nivelul actual), oceane sub-superficiale sulfidice/feruginoase și Orogeneza Grenville asamblând Rodinia; baza definită cronometric la 1.600 Ma."
+  },
+  "Stenian": {
+    "biosphere_en": "Earliest known sexually reproducing multicellular eukaryote (red alga Bangiomorpha pubescens ~1,047 Ma), diverse organic-walled microfossils, and conical Conophyton stromatolite reefs.",
+    "biosphere_ro": "Cel mai vechi eucariot multicelular cunoscut cu reproducere sexuată (alga roșie Bangiomorpha pubescens ~1.047 Ma), microfosile diverse cu perete organic și recifi conici de stromatolite Conophyton.",
+    "paleoenvironment_en": "Global Grenvillian collisional mountain belts suturing continental blocks into the supercontinent Rodinia; base defined chronometrically at 1,200 Ma.",
+    "paleoenvironment_ro": "Centuri orogenice colizionale grenvilliene globale suturând blocurile continentale în supercontinentul Rodinia; baza definită cronometric la 1.200 Ma."
+  },
+  "Ectasian": {
+    "biosphere_en": "Peak diversity and abundance of conical and branching stromatolites, filamentous cyanobacteria, and complex vesicle-bearing eukaryotic acritarchs (Tappania, Shuiyousphaeridium).",
+    "biosphere_ro": "Diversitate și abundență maximă a stromatolitelor conice și ramificate, cianobacterii filamentoase și acritarhe eucariote complexe cu procese (Tappania, Shuiyousphaeridium).",
+    "paleoenvironment_en": "Extensive intracratonic basins and anorogenic magmatism (rapakivi granites, anorthosites) following Columbia breakup; base defined chronometrically at 1,400 Ma.",
+    "paleoenvironment_ro": "Bazine intracratonice extinse și magmatism anorogenic (granite rapakivi, anortozite) după fragmentarea Columbiei; baza definită cronometric la 1.400 Ma."
+  },
+  "Calymmian": {
+    "biosphere_en": "Widespread marine cyanobacterial stromatolite platforms and early eukaryotic microfossils (Grypania, acritarchs) thriving in warm epicontinental seas.",
+    "biosphere_ro": "Platforme marine extinse cu stromatolite cianobacteriene și microfosile eucariote timpurii (Grypania, acritarhe) prosperând în mări epicontinentale calde.",
+    "paleoenvironment_en": "Expansion of thick sedimentary platform covers over newly stabilized cratons and initial rifting of the supercontinent Columbia (Nuna); base defined chronometrically at 1,600 Ma.",
+    "paleoenvironment_ro": "Expansiunea cuverturilor sedimentare groase de platformă peste cratoanele nou stabilizate și riftuirea inițială a supercontinentului Columbia (Nuna); baza definită cronometric la 1.600 Ma."
+  },
+  "Paleoproterozoic": {
+    "biosphere_en": "Cyanobacterial oxygenic photosynthesis triggering the Great Oxidation Event, emergence of the earliest eukaryotic cells (Grypania spiralis, large acritarchs), and diverse iron-oxidizing and stromatolite-building microbial communities.",
+    "biosphere_ro": "Fotosinteza oxigenică a cianobacteriilor declanșând Marele Eveniment de Oxidare, apariția primelor celule eucariote (Grypania spiralis, acritarhe mari) și comunități microbiene diverse formatoare de stromatolite.",
+    "paleoenvironment_en": "Rise of free atmospheric oxygen (~2.4–2.1 Ga), Huronian global glaciations, massive Banded Iron Formations (BIFs), the Lomagundi–Jatuli carbon isotope excursion, and assembly of the supercontinent Columbia (Nuna); base defined chronometrically at 2,500 Ma.",
+    "paleoenvironment_ro": "Apariția oxigenului atmosferic liber (~2,4–2,1 Ga), glaciațiunile globale huroniene, formațiunile feroase rubanate masive (BIF), excursia izotopică Lomagundi–Jatuli și asamblarea supercontinentului Columbia (Nuna); baza definită cronometric la 2.500 Ma."
+  },
+  "Statherian": {
+    "biosphere_en": "Earliest widely accepted eukaryotic fossils—coiled macroscopic filaments (Grypania spiralis) and large ornamented organic-walled vesicles (acritarchs)—alongside stromatolite reefs.",
+    "biosphere_ro": "Cele mai vechi fosile eucariote larg acceptate — filamente macroscopice spiralate (Grypania spiralis) și vezicule mari ornamentate cu perete organic (acritarhe) — alături de recifi cu stromatolite.",
+    "paleoenvironment_en": "Stabilization of cratonic platforms, cessation of major Banded Iron Formations (~1.8 Ga), and consolidation of the supercontinent Columbia (Nuna); base defined chronometrically at 1,800 Ma.",
+    "paleoenvironment_ro": "Stabilizarea platformelor cratonice, încetarea depunerii marilor formațiuni feroase rubanate (~1,8 Ga) și consolidarea supercontinentului Columbia (Nuna); baza definită cronometric la 1.800 Ma."
+  },
+  "Orosirian": {
+    "biosphere_en": "Diverse Gunflint-type microfossils (coccoid and filamentous cyanobacteria, iron-metabolizing bacteria) preserved in cherts, alongside early eukaryotic precursors.",
+    "biosphere_ro": "Microfosile diverse de tip Gunflint (cianobacterii cocoide și filamentoase, bacterii feruginoase) conservate în silexuri, alături de precursori eucarioți timpurii.",
+    "paleoenvironment_en": "Intense global orogeny suturing cratons into Columbia, Vredefort (~2.02 Ga) and Sudbury (~1.85 Ga) giant asteroid impacts, and peak Banded Iron Formation deposition; base defined chronometrically at 2,050 Ma.",
+    "paleoenvironment_ro": "Orogeneză globală intensă suturând cratoanele în Columbia, impacturile gigantice de asteroizi Vredefort (~2,02 Ga) și Sudbury (~1,85 Ga) și apogeul depunerii formațiunilor feroase rubanate; baza definită cronometric la 2.050 Ma."
+  },
+  "Rhyacian": {
+    "biosphere_en": "Rapid diversification of stromatolite-forming cyanobacteria, early macroscopic colonial organisms (Francevillian biota ~2.1 Ga), and aerobic microbial metabolisms.",
+    "biosphere_ro": "Diversificarea rapidă a cianobacteriilor formatoare de stromatolite, primele organisme coloniale macroscopice (biota Francevillian ~2,1 Ga) și metabolisme microbiene aerobe.",
+    "paleoenvironment_en": "End of Huronian glaciations, peak Lomagundi–Jatuli positive δ13C excursion, and emplacement of the Bushveld layered igneous complex (~2.06 Ga); base defined chronometrically at 2,300 Ma.",
+    "paleoenvironment_ro": "Sfârșitul glaciațiunilor huroniene, apogeul excursiei pozitive δ13C Lomagundi–Jatuli și punerea în loc a complexului magmatic stratificat Bushveld (~2,06 Ga); baza definită cronometric la 2.300 Ma."
+  },
+  "Siderian": {
+    "biosphere_en": "Proliferation of oxygen-producing cyanobacteria whose photosynthetic O2 oxidized dissolved oceanic iron, triggering the Great Oxidation Event and eliminating oxygen-sensitive anaerobes.",
+    "biosphere_ro": "Proliferarea cianobacteriilor producătoare de oxigen al căror O2 fotosintetic a oxidat fierul dizolvat în oceane, declanșând Marele Eveniment de Oxidare și eliminând anaerobii sensibili la oxigen.",
+    "paleoenvironment_en": "Peak deposition of giant Banded Iron Formations (BIFs), disappearance of detrital pyrite/uraninite, and onset of the Huronian Snowball Earth glaciations; base defined chronometrically at 2,500 Ma.",
+    "paleoenvironment_ro": "Depunerea maximă a formațiunilor feroase rubanate gigante (BIF), dispariția piritei și uraninitului detritic și debutul glaciațiunilor huroniene Snowball Earth; baza definită cronometric la 2.500 Ma."
+  },
+  "Archean": {
+    "biosphere_en": "Origin of prokaryotic life (Bacteria and Archaea), anoxygenic phototrophs, methanogens, early oxygenic cyanobacteria, and the oldest macrofossils—microbial stromatolites and microfossils preserved in 3.5–3.4 Ga cherts.",
+    "biosphere_ro": "Originea vieții procariote (Bacteria și Archaea), fototrofe anoxigenice, metanogene, primele cianobacterii oxigenice și cele mai vechi macrofosile — stromatolite microbiene și microfosile conservate în silexuri de 3,5–3,4 Ga.",
+    "paleoenvironment_en": "Anoxic, CO2- and CH4-rich atmosphere, warm ferruginous oceans, higher geothermal heat flow, komatiite lavas, granite–greenstone belts, and growth of the first continental cratons; base defined at ~4,031 Ma (Acasta Gneiss).",
+    "paleoenvironment_ro": "Atmosferă anoxică bogată în CO2 și CH4, oceane feruginoase calde, flux geotermic ridicat, lave komatiitice, centuri granit–roci verzi și creșterea primelor cratoane continentale; baza definită la ~4.031 Ma (Gnaisul Acasta)."
+  },
+  "Neoarchean": {
+    "biosphere_en": "Widespread stromatolite carbonate platforms across cratonic shelves (Fortescue, Campbellrand) and evolution of oxygenic photosynthesis in cyanobacteria, creating localized 'oxygen oases' prior to the GOE.",
+    "biosphere_ro": "Platforme carbonatice extinse cu stromatolite pe șelfurile cratonice (Fortescue, Campbellrand) și evoluția fotosintezei oxigenice la cianobacterii, creând 'oaze de oxigen' localizate înainte de GOE.",
+    "paleoenvironment_en": "Major pulse of continental crust generation, onset of modern-style plate tectonics, and assembly of the earliest supercratons (Superia, Sclavia, Kenorland); base defined chronometrically at 2,800 Ma.",
+    "paleoenvironment_ro": "Puls major de generare a scoarței continentale, debutul tectonicii plăcilor de tip modern și asamblarea primelor supercratoane (Superia, Sclavia, Kenorland); baza definită cronometric la 2.800 Ma."
+  },
+  "Mesoarchean": {
+    "biosphere_en": "Expansion of shallow-marine stromatolite reefs (Pongola, Steep Rock) and diverse anaerobic microbial ecosystems (sulfate reducers, methanogens, anoxygenic phototrophs).",
+    "biosphere_ro": "Expansiunea recifilor marini puțin adânci cu stromatolite (Pongola, Steep Rock) și ecosisteme microbiene anaerobe diverse (sulfat-reducătoare, metanogene, fototrofe anoxigenice).",
+    "paleoenvironment_en": "Stabilization of the oldest intact continental nuclei (Kaapvaal and Pilbara cratons), early Pongola glaciation (~2.9 Ga), and deposition of Witwatersrand gold-bearing conglomerates; base defined chronometrically at 3,200 Ma.",
+    "paleoenvironment_ro": "Stabilizarea celor mai vechi nuclee continentale intacte (cratoanele Kaapvaal și Pilbara), glaciațiunea timpurie Pongola (~2,9 Ga) și depunerea conglomeratelor aurifere Witwatersrand; baza definită cronometric la 3.200 Ma."
+  },
+  "Paleoarchean": {
+    "biosphere_en": "Oldest undisputed morphological fossils—domical and conical stromatolites (Strelley Pool Formation, 3.43 Ga) and cellular microfossils (Apex Chert, Buck Reef Chert)—plus sulfur-isotope evidence of microbial sulfate reduction.",
+    "biosphere_ro": "Cele mai vechi fosile morfologice incontestabile — stromatolite domale și conice (Formațiunea Strelley Pool, 3,43 Ga) și microfosile celulare (Apex Chert, Buck Reef Chert) — plus dovezi izotopice ale reducerii microbiene a sulfului.",
+    "paleoenvironment_en": "Volcanic ocean world dotted with proto-continental islands (Pilbara, Barberton greenstone belts), hydrothermal vent systems, and massive spherule beds from large asteroid impacts; base defined chronometrically at 3,600 Ma.",
+    "paleoenvironment_ro": "Lume oceanică vulcanică presărată cu insule proto-continentale (centurile de roci verzi Pilbara, Barberton), sisteme hidrotermale submarine și strate masive de sferule din impacturi majore de asteroizi; baza definită cronometric la 3.600 Ma."
+  },
+  "Eoarchean": {
+    "biosphere_en": "Earliest putative chemical and morphological traces of life—13C-depleted graphite inclusions in >3.7 Ga Isua metasediments and putative stromatolite/hydrothermal-vent structures (Nuvvuagittuq, Isua)—representing early chemotrophic/autotrophic microbes.",
+    "biosphere_ro": "Cele mai timpurii urme chimice și morfologice posibile ale vieții — incluziuni de grafit sărăcit în 13C în metasedimentele Isua (>3,7 Ga) și posibile structuri stromatolitice/hidrotermale (Nuvvuagittuq, Isua) — reprezentând microbi chemotrofi/autotrofi timpurii.",
+    "paleoenvironment_en": "Oldest preserved supracrustal rocks (Isua Greenstone Belt, Greenland), liquid water oceans under a faint young Sun warmed by dense CO2–CH4 greenhouse gases, and intense meteorite bombardment; base defined at ~4,031 Ma.",
+    "paleoenvironment_ro": "Cele mai vechi roci supracrustale conservate (Centura de Roci Verzi Isua, Groenlanda), oceane de apă lichidă sub un Soare tânăr mai slab încălzite de gaze de seră dense (CO2–CH4) și bombardament meteoritic intens; baza definită la ~4.031 Ma."
+  },
+  "Hadean": {
+    "biosphere_en": "Prebiotic chemical evolution in hydrothermal vents and tidal pools, emergence of self-replicating RNA/protocell systems, and possible late-Hadean emergence of the Last Universal Common Ancestor (LUCA) hinted at by 4.1 Ga biogenic carbon isotopes in Jack Hills zircons.",
+    "biosphere_ro": "Evoluția chimică prebiotică în izvoarele hidrotermale și bazinele mareice, apariția sistemelor autoreplicante ARN/protocelule și posibila apariție în Hadeanul târziu a Ultimului Strămoș Comun Universal (LUCA), sugerată de izotopii biogeni de carbon de 4,1 Ga din zirconii Jack Hills.",
+    "paleoenvironment_en": "Accretion of Earth (~4,567 Ma), Moon-forming giant impact, crystallization of the primordial magma ocean, condensation of the earliest liquid-water oceans (~4.4 Ga), and heavy asteroid bombardment; informal eon ending at ~4,031 Ma.",
+    "paleoenvironment_ro": "Acreția Pământului (~4.567 Ma), impactul gigant formator al Lunii, cristalizarea oceanului primordial de magmă, condensarea primelor oceane de apă lichidă (~4,4 Ga) și bombardamentul intens cu asteroizi; eon informal încheiat la ~4.031 Ma."
+  }
+}

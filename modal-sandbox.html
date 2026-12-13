@@ -1,0 +1,2272 @@
+﻿<!-- Modal: Forward 2D — Modelare Kinematică Structurală (Petex Move Style: Fault-Parallel, Trishear, Inclined Shear, Detachment Fold) -->
+<div id="sandbox-modal" class="hidden fixed inset-0 bg-slate-950/92 backdrop-blur-md z-50 flex items-center justify-center p-1 sm:p-3">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-[1860px] h-[96vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+
+        <!-- Header Fereastră -->
+        <div class="px-4 py-2.5 border-b border-slate-800 flex flex-wrap justify-between items-center gap-2 bg-slate-950/95 flex-shrink-0">
+            <div class="flex items-center space-x-2.5">
+                <div class="bg-rose-600 p-1.5 rounded-lg text-white shadow-md">
+                    <i class="fa-solid fa-diagram-project text-xs"></i>
+                </div>
+                <div>
+                    <div class="flex items-center space-x-2 flex-wrap">
+                        <h2 id="sbx-modal-title" class="text-xs sm:text-sm font-bold text-white tracking-wide">
+                            Modelare Kinematică 2D — Secțiuni Geologice
+                        </h2>
+                        <span id="sbx-algo-badge" class="bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-mono px-1.5 py-0.5 rounded font-bold">
+                            CURGERE PARALELĂ
+                        </span>
+                    </div>
+                    <p id="sbx-modal-subtitle" class="text-[10px] text-slate-400 hidden sm:block">
+                        Algoritmi cinematici echilibrați pe arie (Rampă–Palier, Trishear, Forfecare Înclinată, Dezlipire) + Istoric Multi-Pas &amp; Editare Falie
+                    </p>
+                </div>
+            </div>
+
+            <!-- Comenzi Rapide Header -->
+            <div class="flex items-center flex-wrap gap-1.5 sm:gap-2">
+                <button onclick="window.GeoSymbolsAPI && window.GeoSymbolsAPI.openFromAnywhere('faults')" id="fwd-btn-symbols" class="bg-amber-600/20 hover:bg-amber-600/40 text-amber-300 border border-amber-500/40 px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition-all" title="Deschide catalogul de Semne Convenționale (SR 3414 / IGR / FGDC)">
+                    <i class="fa-solid fa-shapes text-[11px]"></i>
+                    <span id="fwd-lbl-symbols" class="hidden md:inline">Semne Convenționale</span>
+                </button>
+                <!-- Selector Limbă RO / EN (sincronizat global) -->
+                <div class="flex bg-slate-950 p-0.5 rounded-lg border border-slate-800 text-[10px] font-bold flex-shrink-0">
+                    <button type="button" onclick="setLanguage('ro')" id="fwd-lang-btn-ro" class="js-lang-btn-ro px-2 py-1 rounded bg-indigo-600 text-white transition-all">RO</button>
+                    <button type="button" onclick="setLanguage('en')" id="fwd-lang-btn-en" class="js-lang-btn-en px-2 py-1 rounded text-slate-400 hover:text-white transition-all">EN</button>
+                </div>
+                <button type="button" id="fwd-btn-tooltips" data-keep-tooltip="1" onclick="toggleTooltipsEnabled()" class="js-tooltips-toggle-btn bg-teal-600/20 hover:bg-teal-600/35 text-teal-300 border border-teal-500/45 px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition-all" title="Dezactivează indiciile (tooltips) afișate la trecerea cu mouse-ul peste butoane">
+                    <i class="js-tt-icon fa-solid fa-comment-dots text-[11px]"></i>
+                    <span class="js-tt-lbl hidden xl:inline">Tooltips: ON</span>
+                </button>
+                <button type="button" id="fwd-btn-feedback" onclick="openFeedbackStudio('bug')" class="js-feedback-open-btn bg-fuchsia-600/20 hover:bg-fuchsia-600/35 text-fuchsia-300 border border-fuchsia-500/45 px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition-all" title="Raportează un bug (captează automat secțiunea 2D și parametrii) sau sugerează funcții">
+                    <i class="fa-solid fa-bug text-[11px]"></i>
+                    <span class="js-fb-lbl hidden xl:inline">Feedback / Bug</span>
+                </button>
+                <button onclick="fwdOpenGuide()" id="fwd-btn-guide" class="bg-sky-600/20 hover:bg-sky-600/40 text-sky-300 border border-sky-500/40 px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition-all">
+                    <i class="fa-solid fa-circle-question text-[11px]"></i>
+                    <span id="fwd-lbl-guide">Ghid Modul</span>
+                </button>
+                <button onclick="fwdStepSlip(0.25)" id="fwd-btn-step" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all">+0.25 km</button>
+                <button onclick="fwdUndoStep()" id="fwd-btn-undo" class="bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center space-x-1 transition-all">
+                    <i class="fa-solid fa-undo text-[10px]"></i>
+                    <span id="fwd-lbl-undo" class="hidden md:inline">Anulează</span>
+                </button>
+                <button onclick="fwdExportPNG()" id="fwd-btn-png" class="bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center space-x-1 transition-all">
+                    <i class="fa-solid fa-camera text-[10px]"></i>
+                    <span class="hidden md:inline">PNG</span>
+                </button>
+                <button onclick="fwdResetAll()" id="fwd-btn-reset" class="bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center space-x-1 transition-all">
+                    <i class="fa-solid fa-rotate-left text-[10px]"></i>
+                    <span id="fwd-lbl-reset" class="hidden md:inline">Resetează</span>
+                </button>
+                <button id="fwd-btn-close" onclick="closeSandboxModal()" class="text-slate-300 hover:text-white bg-slate-800 hover:bg-rose-600 border border-slate-700 hover:border-rose-500 px-2 py-1.5 rounded-lg transition-all flex-shrink-0">
+                    <i class="fa-solid fa-xmark text-base px-0.5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Corp Principal: Stânga Canvas 2D Forward + Telemetrie, Dreapta Panou Control Acordeon -->
+        <div class="flex-1 flex flex-col lg:flex-row overflow-hidden min-h-0">
+
+            <!-- Panou Stânga: Secțiune Kinematică 2D -->
+            <div class="flex-1 flex flex-col bg-slate-950 relative overflow-hidden min-w-0">
+
+                <!-- Banda Superioară Telemetrie Kinematică & Vizualizare -->
+                <div class="px-3 py-2 bg-slate-900/90 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="bg-slate-950 border border-slate-800 px-2.5 py-1 rounded-lg flex items-center space-x-1.5">
+                            <span id="fwd-hud-slip-lbl" class="text-slate-400">Deplasare falie:</span>
+                            <span id="fwd-hud-slip" class="font-mono font-bold text-rose-400">0.00 km</span>
+                        </div>
+                        <div class="bg-slate-950 border border-slate-800 px-2.5 py-1 rounded-lg flex items-center space-x-1.5">
+                            <span id="fwd-hud-area-lbl" class="text-slate-400">Bilanț Arie (ΔA):</span>
+                            <span id="fwd-hud-area" class="font-mono font-bold text-emerald-400">0.0%</span>
+                        </div>
+                        <div class="bg-slate-950 border border-slate-800 px-2.5 py-1 rounded-lg flex items-center space-x-1.5">
+                            <span id="fwd-hud-step-lbl" class="text-slate-400">Istoric:</span>
+                            <span id="fwd-hud-step" class="font-mono font-bold text-cyan-400">Pas #1</span>
+                        </div>
+                    </div>
+
+                    <!-- Comutatoare Overlay Structural -->
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <label class="inline-flex items-center space-x-1 bg-slate-950 border border-slate-800 px-2 py-1 rounded-lg cursor-pointer hover:border-amber-500/50">
+                            <input type="checkbox" id="fwd-chk-kin" checked onchange="fwdRender()" class="accent-amber-500 rounded">
+                            <span id="fwd-lbl-chk-kin" class="text-[10px] text-slate-300 font-semibold">Con Trishear / Plane Axiale</span>
+                        </label>
+                        <label class="inline-flex items-center space-x-1 bg-slate-950 border border-slate-800 px-2 py-1 rounded-lg cursor-pointer hover:border-cyan-500/50">
+                            <input type="checkbox" id="fwd-chk-strain" onchange="fwdRender()" class="accent-cyan-500 rounded">
+                            <span id="fwd-lbl-chk-strain" class="text-[10px] text-slate-300 font-semibold">Markeri &amp; Elipse Deformare</span>
+                        </label>
+                        <label class="inline-flex items-center space-x-1 bg-slate-950 border border-slate-800 px-2 py-1 rounded-lg cursor-pointer hover:border-indigo-500/50">
+                            <input type="checkbox" id="fwd-chk-litho" checked onchange="fwdRender()" class="accent-indigo-500 rounded">
+                            <span id="fwd-lbl-chk-litho" class="text-[10px] text-slate-300 font-semibold">Hașuri Litologice</span>
+                        </label>
+                        <label class="inline-flex items-center space-x-1 bg-slate-950 border border-slate-800 px-2 py-1 rounded-lg cursor-pointer hover:border-rose-500/50">
+                            <input type="checkbox" id="fwd-chk-nodes" checked onchange="fwdRender()" class="accent-rose-500 rounded">
+                            <span id="fwd-lbl-chk-nodes" class="text-[10px] text-slate-300 font-semibold">Noduri Falie (Trage)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Container Canvas High-DPI -->
+                <div class="flex-1 relative flex items-center justify-center p-2 sm:p-3 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 overflow-hidden min-h-0">
+                    <canvas id="fwd-canvas" class="w-full h-full rounded-xl border border-slate-800 shadow-2xl bg-slate-950 cursor-crosshair"></canvas>
+
+                    <!-- Indicativ Interactiv Sus-Stânga -->
+                    <div class="pointer-events-none absolute top-3 left-4 max-w-[66%] bg-slate-950/85 border border-slate-800 backdrop-blur-sm px-2.5 py-1 rounded-lg text-[10px] text-slate-300 flex items-center space-x-2">
+                        <i class="fa-solid fa-hand-pointer text-amber-400 flex-shrink-0"></i>
+                        <span id="fwd-canvas-tip" class="truncate">Trage nodurile portocalii ale faliei direct pe secțiune pentru a modifica geometria rampei / palierului!</span>
+                    </div>
+
+                    <!-- Coordonate Cursor Live Sus-Dreapta (fără suprapunere cu axa X) -->
+                    <div id="fwd-cursor-hud" class="pointer-events-none absolute top-3 right-4 bg-slate-950/85 border border-slate-800 backdrop-blur-sm px-2.5 py-1 rounded-lg font-mono text-[10px] text-slate-300">
+                        X: --- km | Z: --- km
+                    </div>
+                </div>
+
+                <!-- Bara Inferioară: Slider Alunecare + Evenimente Sin-Tectonice & Commit Multi-Pas -->
+                <div class="px-3 sm:px-4 py-2.5 bg-slate-900 border-t border-slate-800 flex flex-col xl:flex-row items-center gap-2.5 justify-between">
+                    <div class="flex items-center space-x-2 w-full xl:w-auto justify-between sm:justify-start">
+                        <button onclick="fwdTogglePlay()" id="fwd-btn-play-bot" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow transition-all flex-shrink-0">
+                            <i class="fa-solid fa-play text-[10px]"></i>
+                            <span>Pornește</span>
+                        </button>
+                        <div class="flex items-center bg-slate-950 border border-slate-800 rounded-lg p-0.5 text-[10px] font-bold">
+                            <button onclick="fwdSetSpeed(0.5)" id="fwd-spd-0.5" class="px-2 py-1 rounded text-slate-400 hover:text-white">0.5x</button>
+                            <button onclick="fwdSetSpeed(1)" id="fwd-spd-1" class="px-2 py-1 rounded bg-rose-600 text-white">1x</button>
+                            <button onclick="fwdSetSpeed(2)" id="fwd-spd-2" class="px-2 py-1 rounded text-slate-400 hover:text-white">2x</button>
+                        </div>
+                    </div>
+
+                    <!-- Slider Principal Alunecare (Slip în km) -->
+                    <div class="flex-1 w-full flex items-center space-x-2.5">
+                        <span id="fwd-slip-slider-lbl" class="text-[11px] font-semibold text-slate-300 whitespace-nowrap">
+                            <i class="fa-solid fa-arrows-left-right text-rose-400 mr-1"></i>Alunecare Falie:
+                        </span>
+                        <input type="range" id="fwd-slider-slip" min="0" max="5.5" step="0.02" value="0"
+                            oninput="fwdOnSlipInput(this.value)"
+                            class="flex-1 accent-rose-500 h-2 bg-slate-800 rounded-lg cursor-pointer">
+                        <span id="fwd-val-slip" class="font-mono text-xs font-bold text-rose-300 w-20 text-right">0.00 km</span>
+                    </div>
+
+                    <!-- Acțiuni Forward Multi-Pas -->
+                    <div class="flex items-center flex-wrap gap-1.5 w-full xl:w-auto justify-end">
+                        <button id="fwd-btn-growth" onclick="fwdAddGrowthStratum()" class="bg-amber-600/90 hover:bg-amber-500 text-white px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex items-center space-x-1 shadow transition-all">
+                            <i class="fa-solid fa-layer-group text-[10px]"></i>
+                            <span id="fwd-lbl-btn-growth">+ Strat Creștere</span>
+                        </button>
+                        <button id="fwd-btn-erode" onclick="fwdErodeTopography()" class="bg-cyan-700/90 hover:bg-cyan-600 text-white px-2.5 py-1.5 rounded-lg text-[11px] font-semibold flex items-center space-x-1 transition-all">
+                            <i class="fa-solid fa-scissors text-[10px]"></i>
+                            <span id="fwd-lbl-btn-erode">Erodează</span>
+                        </button>
+                        <button id="fwd-btn-commit" onclick="fwdCommitStep()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded-lg text-[11px] font-extrabold flex items-center space-x-1.5 shadow-md transition-all border border-indigo-400/40">
+                            <i class="fa-solid fa-check-double text-[10px]"></i>
+                            <span id="fwd-lbl-btn-commit">Fixează Pasul</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panou Dreapta: Controale Forward 2D (Secțiuni Colapsabile) -->
+            <div id="fwd-right-panel" class="w-full lg:w-[410px] bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-800 flex flex-col overflow-y-auto p-3 space-y-2.5 flex-shrink-0 text-xs">
+
+                <!-- 1. Scenarii Clasice Move Forward (1-Click Presets) -->
+                <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-2.5 space-y-2">
+                    <div onclick="fwdToggleSection('fwd-sec-presets')" class="flex items-center justify-between cursor-pointer select-none">
+                        <span id="fwd-sec1-title" class="text-[11px] font-bold uppercase tracking-wider text-rose-400">
+                            <i class="fa-solid fa-flask mr-1"></i>1. Scenarii Clasice
+                        </span>
+                        <i id="fwd-chev-presets" class="fa-solid fa-chevron-down text-slate-400 text-[10px] transition-transform"></i>
+                    </div>
+                    <div id="fwd-sec-presets" class="grid grid-cols-2 gap-1.5 text-[10.5px] pt-1 border-t border-slate-800/70">
+                        <button onclick="fwdLoadPreset('fault_bend')" id="fwd-pre-fault_bend" class="p-2 rounded-lg bg-rose-600/20 border border-rose-500 text-left hover:bg-rose-600/30 transition-all">
+                            <div id="fwd-pre-t-fb" class="font-bold text-white">1. Cută Rampă–Palier</div>
+                            <div id="fwd-pre-d-fb" class="text-[9.5px] text-slate-300">Palier–Rampă–Palier (Suppe)</div>
+                        </button>
+                        <button onclick="fwdLoadPreset('trishear')" id="fwd-pre-trishear" class="p-2 rounded-lg bg-slate-900 border border-slate-800 text-left hover:border-amber-500/60 transition-all">
+                            <div id="fwd-pre-t-tri" class="font-bold text-white">2. Cută de Propagare</div>
+                            <div id="fwd-pre-d-tri" class="text-[9.5px] text-slate-400">Falie oarbă + con forfecare</div>
+                        </button>
+                        <button onclick="fwdLoadPreset('listric_rollover')" id="fwd-pre-listric_rollover" class="p-2 rounded-lg bg-slate-900 border border-slate-800 text-left hover:border-sky-500/60 transition-all">
+                            <div id="fwd-pre-t-lis" class="font-bold text-white">3. Falie Listrică &amp; Rulare</div>
+                            <div id="fwd-pre-d-lis" class="text-[9.5px] text-slate-400">Forfecare înclinată + Strate creștere</div>
+                        </button>
+                        <button onclick="fwdLoadPreset('inversion')" id="fwd-pre-inversion" class="p-2 rounded-lg bg-slate-900 border border-slate-800 text-left hover:border-purple-500/60 transition-all">
+                            <div id="fwd-pre-t-inv" class="font-bold text-white">4. Inversiune Tectonică</div>
+                            <div id="fwd-pre-d-inv" class="text-[9.5px] text-slate-400">Graben sin-rift → Compresiune</div>
+                        </button>
+                        <button onclick="fwdLoadPreset('detachment_fold')" id="fwd-pre-detachment_fold" class="p-2 rounded-lg bg-slate-900 border border-slate-800 text-left hover:border-emerald-500/60 transition-all">
+                            <div id="fwd-pre-t-det" class="font-bold text-white">5. Cută de Dezlipire (Sare)</div>
+                            <div id="fwd-pre-d-det" class="text-[9.5px] text-slate-400">Cută de dezlipire echilibrată</div>
+                        </button>
+                        <button onclick="fwdLoadPreset('duplex')" id="fwd-pre-duplex" class="p-2 rounded-lg bg-slate-900 border border-slate-800 text-left hover:border-cyan-500/60 transition-all">
+                            <div id="fwd-pre-t-dup" class="font-bold text-white">6. Duplex / Imbricare</div>
+                            <div id="fwd-pre-d-dup" class="text-[9.5px] text-slate-400">Multi-falie pe 2 pași</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. Algoritm Kinematic & Parametri Falie -->
+                <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-2.5 space-y-2">
+                    <div onclick="fwdToggleSection('fwd-sec-kin')" class="flex items-center justify-between cursor-pointer select-none">
+                        <span id="fwd-sec2-title" class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">
+                            <i class="fa-solid fa-sliders mr-1"></i>2. Algoritm Kinematic &amp; Falie
+                        </span>
+                        <i id="fwd-chev-kin" class="fa-solid fa-chevron-down text-slate-400 text-[10px] transition-transform"></i>
+                    </div>
+                    <div id="fwd-sec-kin" class="space-y-2.5 pt-1.5 border-t border-slate-800/70">
+                        <div>
+                            <label id="fwd-lbl-algo-sel" class="block text-[10px] text-slate-400 mb-1">Algoritm Kinematic:</label>
+                            <select id="fwd-select-algo" onchange="fwdOnAlgoChange(this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white font-semibold focus:outline-none focus:border-cyan-500">
+                                <option id="fwd-opt-fp" value="fault_parallel">Curgere Paralelă cu Falia (Cută Rampă–Palier / Suppe)</option>
+                                <option id="fwd-opt-tri" value="trishear">Trishear (Cută de Propagare / Erslev)</option>
+                                <option id="fwd-opt-shear" value="inclined_shear">Forfecare Înclinată (Falie Listrică / Verrall)</option>
+                                <option id="fwd-opt-detachment" value="detachment">Cută de Dezlipire pe Sare (Epard)</option>
+                            </select>
+                        </div>
+
+                        <!-- Sens Mișcare (Compresiune vs Distensiune) -->
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <button onclick="fwdSetSense('reverse')" id="fwd-btn-sense-rev" class="py-1.5 px-2 rounded-lg border border-rose-500 bg-rose-600/25 text-white font-bold text-[11px] flex items-center justify-center space-x-1 transition-all">
+                                <i class="fa-solid fa-arrows-to-circle text-[10px]"></i>
+                                <span id="fwd-lbl-sense-rev">Compresiune (Inversă)</span>
+                            </button>
+                            <button onclick="fwdSetSense('normal')" id="fwd-btn-sense-norm" class="py-1.5 px-2 rounded-lg border border-slate-800 bg-slate-900 text-slate-400 hover:text-white font-bold text-[11px] flex items-center justify-center space-x-1 transition-all">
+                                <i class="fa-solid fa-arrows-left-right text-[10px]"></i>
+                                <span id="fwd-lbl-sense-norm">Distensiune (Normală)</span>
+                            </button>
+                        </div>
+
+                        <!-- Parametri Specifici Trishear -->
+                        <div id="fwd-params-trishear" class="hidden space-y-2 bg-slate-900/90 p-2 rounded-lg border border-amber-500/30">
+                            <div>
+                                <div class="flex justify-between text-[10.5px]">
+                                    <span id="fwd-lbl-ps" class="text-slate-300">Raport Propagare / Alunecare (P/S):</span>
+                                    <span id="fwd-val-ps" class="font-mono font-bold text-amber-300">2.0</span>
+                                </div>
+                                <input type="range" id="fwd-slider-ps" min="0.5" max="3.5" step="0.1" value="2.0" oninput="fwdOnAlgoParam()" class="w-full accent-amber-500 h-1.5 bg-slate-800 rounded cursor-pointer">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[10.5px]">
+                                    <span id="fwd-lbl-triang" class="text-slate-300">Unghi Apical Con Trishear (2φ):</span>
+                                    <span id="fwd-val-triang" class="font-mono font-bold text-amber-300">60°</span>
+                                </div>
+                                <input type="range" id="fwd-slider-triang" min="24" max="90" step="2" value="60" oninput="fwdOnAlgoParam()" class="w-full accent-amber-500 h-1.5 bg-slate-800 rounded cursor-pointer">
+                            </div>
+                        </div>
+
+                        <!-- Parametri Specifici Simple / Inclined Shear -->
+                        <div id="fwd-params-shear" class="hidden space-y-1.5 bg-slate-900/90 p-2 rounded-lg border border-sky-500/30">
+                            <div class="flex justify-between text-[10.5px]">
+                                <span id="fwd-lbl-shearang" class="text-slate-300">Unghi Forfecare (α, 0° = Vertical):</span>
+                                <span id="fwd-val-shearang" class="font-mono font-bold text-sky-300">+22° (Antitetic)</span>
+                            </div>
+                            <input type="range" id="fwd-slider-shearang" min="-35" max="35" step="1" value="22" oninput="fwdOnAlgoParam()" class="w-full accent-sky-500 h-1.5 bg-slate-800 rounded cursor-pointer">
+                        </div>
+
+                        <!-- Parametri Specifici Detachment Fold -->
+                        <div id="fwd-params-detachment" class="hidden space-y-2 bg-slate-900/90 p-2 rounded-lg border border-emerald-500/30">
+                            <div>
+                                <div class="flex justify-between text-[10.5px]">
+                                    <span id="fwd-lbl-detw" class="text-slate-300">Lățime Zonă Cutată (km):</span>
+                                    <span id="fwd-val-detw" class="font-mono font-bold text-emerald-300">11.0 km</span>
+                                </div>
+                                <input type="range" id="fwd-slider-detw" min="5" max="17" step="0.5" value="11" oninput="fwdOnAlgoParam()" class="w-full accent-emerald-500 h-1.5 bg-slate-800 rounded cursor-pointer">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[10.5px]">
+                                    <span id="fwd-lbl-detn" class="text-slate-300">Număr Anticlinale:</span>
+                                    <span id="fwd-val-detn" class="font-mono font-bold text-emerald-300">1</span>
+                                </div>
+                                <input type="range" id="fwd-slider-detn" min="1" max="3" step="1" value="1" oninput="fwdOnAlgoParam()" class="w-full accent-emerald-500 h-1.5 bg-slate-800 rounded cursor-pointer">
+                            </div>
+                        </div>
+
+                        <!-- Șabloane Rapide Geometrie Falie + Oglindire -->
+                        <div id="fwd-fault-templates-wrap" class="space-y-1 pt-1 border-t border-slate-800/80">
+                            <div id="fwd-lbl-ftpl" class="text-[10px] text-slate-400 font-semibold">Geometrie Falie Activă (editează nodurile pe canvas):</div>
+                            <div class="grid grid-cols-3 gap-1 text-[10px]">
+                                <button id="fwd-tpl-ramp" onclick="fwdSetFaultTemplate('ramp_flat')" class="py-1 px-1.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold">Rampă–Palier</button>
+                                <button id="fwd-tpl-blind" onclick="fwdSetFaultTemplate('blind_ramp')" class="py-1 px-1.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold">Falie Oarbă</button>
+                                <button id="fwd-tpl-listric" onclick="fwdSetFaultTemplate('listric')" class="py-1 px-1.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold">Listrică</button>
+                                <button id="fwd-tpl-planar" onclick="fwdSetFaultTemplate('planar')" class="py-1 px-1.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold">Plană 60°</button>
+                                <button id="fwd-tpl-shift-w" onclick="fwdShiftActiveFault(-2.5)" class="py-1 px-1.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-300 font-semibold">← Mută V</button>
+                                <button id="fwd-tpl-shift-e" onclick="fwdShiftActiveFault(2.5)" class="py-1 px-1.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-300 font-semibold">Mută E →</button>
+                            </div>
+                            <button id="fwd-btn-mirror" onclick="fwdMirrorActiveFault()" class="w-full py-1 px-2 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-300 text-[10px] font-semibold flex items-center justify-center space-x-1">
+                                <i class="fa-solid fa-arrows-left-right-to-line text-[9px]"></i>
+                                <span id="fwd-lbl-mirror">Oglindește Vergența Faliei (Stânga ↔ Dreapta)</span>
+                            </button>
+                        </div>
+
+                        <!-- Auto-Growth Strata în timpul Play -->
+                        <label class="flex items-center justify-between bg-slate-900/90 border border-amber-500/30 rounded-lg px-2 py-1.5 cursor-pointer select-none">
+                            <span id="fwd-lbl-autogrowth" class="text-[10.5px] font-semibold text-amber-200">
+                                <i class="fa-solid fa-wand-magic-sparkles text-amber-400 mr-1"></i>Depunere Automată Strate de Creștere
+                            </span>
+                            <input type="checkbox" id="fwd-chk-autogrowth" class="accent-amber-500 w-3.5 h-3.5 rounded cursor-pointer">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 3. Istoric Geologic (Multi-Step Timeline) -->
+                <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-2.5 space-y-2">
+                    <div onclick="fwdToggleSection('fwd-sec-history')" class="flex items-center justify-between cursor-pointer select-none">
+                        <span id="fwd-sec3-title" class="text-[11px] font-bold uppercase tracking-wider text-indigo-400">
+                            <i class="fa-solid fa-clock-rotate-left mr-1"></i>3. Istoric Geologic (Multi-Pas)
+                        </span>
+                        <i id="fwd-chev-history" class="fa-solid fa-chevron-right text-slate-400 text-[10px] transition-transform"></i>
+                    </div>
+                    <div id="fwd-sec-history" class="hidden space-y-1.5 pt-1.5 border-t border-slate-800/70">
+                        <div id="fwd-history-list" class="space-y-1 max-h-36 overflow-y-auto pr-1 text-[10.5px]"></div>
+                    </div>
+                </div>
+
+                <!-- 4. Coloană Stratigrafică (IUGS / ICS) -->
+                <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-2.5 space-y-2">
+                    <div onclick="fwdToggleSection('fwd-sec-strata')" class="flex items-center justify-between cursor-pointer select-none">
+                        <span id="fwd-sec4-title" class="text-[11px] font-bold uppercase tracking-wider text-amber-400">
+                            <i class="fa-solid fa-layer-group mr-1"></i>4. Coloană Stratigrafică (IUGS / ICS)
+                        </span>
+                        <i id="fwd-chev-strata" class="fa-solid fa-chevron-right text-slate-400 text-[10px] transition-transform"></i>
+                    </div>
+                    <div id="fwd-sec-strata" class="hidden space-y-2 pt-1.5 border-t border-slate-800/70">
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <button id="fwd-btn-add-top" onclick="fwdAddStratum('top')" class="bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/50 text-emerald-300 py-1 px-2 rounded-lg text-[10.5px] font-bold">
+                                <span id="fwd-lbl-add-top">+ Strat Sus (Nou)</span>
+                            </button>
+                            <button id="fwd-btn-add-bot" onclick="fwdAddStratum('bottom')" class="bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/50 text-indigo-300 py-1 px-2 rounded-lg text-[10.5px] font-bold">
+                                <span id="fwd-lbl-add-bot">+ Strat Bază</span>
+                            </button>
+                        </div>
+                        <button id="fwd-btn-sort-steno" onclick="fwdSortStrataByAge()" class="w-full bg-slate-900 hover:bg-emerald-950/60 border border-emerald-500/35 text-emerald-300 py-1 px-2 rounded-lg text-[10px] font-semibold flex items-center justify-center space-x-1.5 transition-all" title="Ordonează stratele conform Principiului Superpoziției (GTS 2020)">
+                            <i class="fa-solid fa-arrow-down-wide-short text-[10px]"></i>
+                            <span id="fwd-lbl-sort-steno">Ordonează Superpoziție (GTS 2020)</span>
+                        </button>
+                        <div id="fwd-strata-list" class="space-y-1.5 max-h-56 overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+
+                <!-- 5. AI Structural Advisor (Calibrat GTS 2020: Superpoziție, Litologie & Evenimente) -->
+                <div class="bg-slate-950/90 border border-indigo-500/35 rounded-xl p-2.5 space-y-1.5">
+                    <div id="fwd-structural-advisor" class="text-[10px] space-y-1"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Footer Autor -->
+        <div class="px-4 py-1 border-t border-slate-800/80 bg-slate-950/90 flex justify-between items-center flex-shrink-0">
+            <a href="contact.html" class="text-[10px] text-slate-400 hover:text-indigo-300 transition-colors flex items-center space-x-1 font-medium">
+                <i class="fa-regular fa-address-card text-indigo-400 text-[10px]"></i>
+                <span class="js-contact-link-label">Despre, Citare &amp; Contact</span>
+            </a>
+            <span class="text-[10px] text-slate-500 tracking-wide font-medium">PhD Eng. Lecturer Tony - Cristian Dumitriu • 3DGLAcademy</span>
+        </div>
+
+        <!-- Ghid Rapid Modul Forward 2D -->
+        <div id="fwd-guide-overlay" onclick="if(event.target===this) fwdCloseGuide()" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[70] flex items-center justify-center p-3">
+            <div class="bg-slate-900 border border-sky-500/40 rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+                <div class="px-4 py-3 border-b border-slate-800 bg-slate-950/90 flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-circle-question text-sky-400 text-base"></i>
+                        <h3 id="fwd-guide-title" class="font-bold text-white text-sm">Ghid Rapid — Forward 2D (Modelare Kinematică)</h3>
+                    </div>
+                    <button id="fwd-guide-close-x" onclick="fwdCloseGuide()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div id="fwd-guide-body" class="p-4 overflow-y-auto space-y-3 text-xs text-slate-300 leading-relaxed"></div>
+                <div class="px-4 py-2.5 border-t border-slate-800 bg-slate-950/80 flex justify-end">
+                    <button id="fwd-guide-ok" onclick="fwdCloseGuide()" class="bg-sky-600 hover:bg-sky-500 text-white px-4 py-1.5 rounded-lg text-xs font-bold transition-all">Am înțeles</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    // =========================================================================
+    // FORWARD 2D — MOTOR KINEMATIC STRUCTURAL (TIP PETEX MOVE FORWARD)
+    // Algoritmi exacți, echilibrați pe arie:
+    //   1. Fault-Parallel Flow / Fault-Bend Fold (Suppe 1983 / Egan 1997)
+    //   2. Trishear / Fault-Propagation Fold (Erslev 1991 / Zehnder & Allmendinger 2000)
+    //   3. Simple & Inclined Shear (Verrall 1981 / White 1986 — Rollover Listric)
+    //   4. Detachment Fold (Epard & Groshong 1995 — Conservare lungime & arie sare)
+    // =========================================================================
+
+    const VIEW_X_MIN = 0.0, VIEW_X_MAX = 20.0;
+    const VIEW_Z_MIN = -6.2, VIEW_Z_MAX = 3.2;
+    const MESH_X_MIN = -6.0, MESH_X_MAX = 26.0;
+    const MESH_COLS = 112;
+    const MESH_ROWS_PER_LAYER = 2;
+
+    const LITHO_DEFS = {
+        sandstone:    { ro: 'Gresie',               en: 'Sandstone',            pat: 'dots' },
+        limestone:    { ro: 'Calcar',               en: 'Limestone',            pat: 'bricks' },
+        shale:        { ro: 'Argilă/Marnă',         en: 'Shale/Marl',           pat: 'dashes' },
+        salt:         { ro: 'Sare / Gips',          en: 'Salt/Evap.',           pat: 'crosses' },
+        conglomerate: { ro: 'Conglomerat',          en: 'Conglomerate',         pat: 'circles' },
+        basement:     { ro: 'Fundament',            en: 'Basement',             pat: 'chevrons' },
+        dolomit:      { ro: 'Dolomit',              en: 'Dolostone',            pat: 'ext' },
+        brecie:       { ro: 'Brecie sedimentară',   en: 'Breccia',              pat: 'ext' },
+        siltit:       { ro: 'Siltit / Aleurolit',   en: 'Siltstone',            pat: 'ext' },
+        creta:        { ro: 'Cretă',                en: 'Chalk',                pat: 'ext' },
+        silicolit:    { ro: 'Jasp / Radiolarit',    en: 'Chert / Jasper',       pat: 'ext' },
+        gips:         { ro: 'Gips (///)',           en: 'Gypsum (///)',         pat: 'ext' },
+        sare:         { ro: 'Sare gemă (NaCl)',     en: 'Rock Salt (NaCl)',     pat: 'ext' },
+        anhidrit:     { ro: 'Anhidrit',             en: 'Anhydrite',            pat: 'ext' },
+        granit:       { ro: 'Granit (γ)',           en: 'Granite (γ)',          pat: 'ext' },
+        diorit:       { ro: 'Diorit (δ)',           en: 'Diorite (δ)',          pat: 'ext' },
+        gabbro:       { ro: 'Gabbro (ω)',           en: 'Gabbro (ω)',           pat: 'ext' },
+        riolit:       { ro: 'Riolit / Dacit (ρ)',   en: 'Rhyolite (ρ)',         pat: 'ext' },
+        andezit:      { ro: 'Andezit (α)',          en: 'Andesite (α)',         pat: 'ext' },
+        bazalt:       { ro: 'Bazalt (β)',           en: 'Basalt (β)',           pat: 'ext' },
+        aglomerat:    { ro: 'Aglomerat vulcanic',   en: 'Volcanic Agglom.',     pat: 'ext' },
+        tuf:          { ro: 'Tuf vulcanic',         en: 'Volcanic Tuff',        pat: 'ext' },
+        gnais:        { ro: 'Gnais',                en: 'Gneiss',               pat: 'ext' },
+        micasist:     { ro: 'Micașist',             en: 'Micaschist',           pat: 'ext' },
+        marmura:      { ro: 'Marmură',              en: 'Marble',               pat: 'ext' },
+        cuartit:      { ro: 'Cuarțit',              en: 'Quartzite',            pat: 'ext' },
+        amfibolit:    { ro: 'Amfibolit',            en: 'Amphibolite',          pat: 'ext' }
+    };
+
+    const DEFAULT_STRATA_SPEC = [
+        { nameRo: 'Sare / Argilă Bazală', nameEn: 'Basal Salt / Shale', age: 'Triassic',   hex: '#983f9d', litho: 'salt',      thick: 0.70 },
+        { nameRo: 'Calcare Jurasice',     nameEn: 'Jurassic Limestone', age: 'Jurassic',   hex: '#34b2c9', litho: 'limestone', thick: 0.90 },
+        { nameRo: 'Gresii Cretacice',     nameEn: 'Cretaceous Sandst.', age: 'Cretaceous', hex: '#7fc64e', litho: 'sandstone', thick: 0.85 },
+        { nameRo: 'Marne Paleogene',      nameEn: 'Paleogene Marls',    age: 'Paleogene',  hex: '#fd9a52', litho: 'shale',     thick: 0.75 },
+        { nameRo: 'Molasa Neogenă',       nameEn: 'Neogene Molasse',    age: 'Neogene',    hex: '#ffe619', litho: 'sandstone', thick: 0.70 }
+    ];
+
+    window.fwdState = {
+        preset: 'fault_bend',
+        algo: 'fault_parallel',
+        sense: 'reverse',
+        slip: 0.0,
+        maxSlip: 5.5,
+        psRatio: 2.0,
+        triAngleDeg: 60,
+        shearAngleDeg: 22,
+        detWidthKm: 11.0,
+        detFolds: 1,
+        speed: 1.0,
+        playing: false,
+        rafId: null,
+        lastTs: 0,
+        lastAutoGrowthSlip: 0,
+        strataSpec: [],
+        baseLayers: [],
+        deformedLayers: [],
+        activeFault: [],
+        deformedActiveFault: [],
+        committedFaults: [],
+        baseStrainMarkers: [],
+        deformedStrainMarkers: [],
+        initialTotalArea: 1,
+        currentTotalArea: 1,
+        history: [],
+        draggingNodeIdx: -1,
+        hoverNodeIdx: -1
+    };
+
+    const isRoLang = () => (typeof currentLang === 'undefined' || currentLang === 'ro');
+
+    function cloneCells(cells) {
+        return cells.map(poly => poly.map(p => ({ x: p.x, z: p.z })));
+    }
+    function cloneLayers(layers) {
+        return layers.map(ly => ({
+            id: ly.id, nameRo: ly.nameRo, nameEn: ly.nameEn, age: ly.age || '',
+            hex: ly.hex, litho: ly.litho, isGrowth: !!ly.isGrowth,
+            cells: cloneCells(ly.cells)
+        }));
+    }
+    function cloneFaults(faults) {
+        return faults.map(f => ({
+            pts: f.pts.map(p => ({ x: p.x, z: p.z })),
+            algo: f.algo, sense: f.sense, slip: f.slip
+        }));
+    }
+    function cloneMarkers(markers) {
+        return markers.map(m => ({ pts: m.pts.map(p => ({ x: p.x, z: p.z })) }));
+    }
+
+    function polySignedArea(poly) {
+        let a = 0;
+        const n = poly.length;
+        for (let i = 0; i < n; i++) {
+            const p0 = poly[i], p1 = poly[(i + 1) % n];
+            a += p0.x * p1.z - p1.x * p0.z;
+        }
+        return 0.5 * a;
+    }
+
+    // Calcul arie materială Lagrangiană adevărată (fără trunchiere arbitrară la marginile ferestrei!)
+    // Pentru Fault-Parallel, Trishear și Inclined Shear: integrează aria tuturor celulelor materiale.
+    // Pentru Detachment Fold (concentric): integrează lungime de arc × grosime strat pentru pachetul competent
+    // + aria poligonală a sării ductile + fluxul lateral de sare din flancuri (Epard & Groshong 1995).
+    function computeLayersAreaInWindow(layers, detMeta) {
+        let tot = 0;
+        for (let li = 0; li < layers.length; li++) {
+            const ly = layers[li];
+            const cells = ly.cells;
+            if (detMeta && li > 0 && !ly.isGrowth) {
+                for (let ci = 0; ci < cells.length; ci++) {
+                    const poly = cells[ci];
+                    if (poly.length === 4) {
+                        const dsBot = Math.hypot(poly[1].x - poly[0].x, poly[1].z - poly[0].z);
+                        const dsTop = Math.hypot(poly[2].x - poly[3].x, poly[2].z - poly[3].z);
+                        const thL = Math.abs(poly[3].z - poly[0].z);
+                        const thR = Math.abs(poly[2].z - poly[1].z);
+                        tot += 0.5 * (dsBot + dsTop) * 0.5 * (thL + thR);
+                    } else if (poly.length >= 3) {
+                        tot += Math.abs(polySignedArea(poly));
+                    }
+                }
+            } else {
+                for (let ci = 0; ci < cells.length; ci++) {
+                    const poly = cells[ci];
+                    if (poly.length < 3) continue;
+                    // Arie orientată (Green/Stokes): elimină dubla numărare a celulelor inversate în conul Trishear!
+                    tot += polySignedArea(poly);
+                }
+            }
+        }
+        if (detMeta && detMeta.dL > 0) {
+            tot += detMeta.dL * detMeta.hFlank;
+        }
+        return tot;
+    }
+
+    function buildBaseMeshFromSpec() {
+        const st = window.fwdState;
+        const totalThick = st.strataSpec.reduce((s, x) => s + x.thick, 0);
+        let curZ = -totalThick;
+        const dx = (MESH_X_MAX - MESH_X_MIN) / MESH_COLS;
+        const layers = [];
+
+        st.strataSpec.forEach((sp, idx) => {
+            const z0 = curZ;
+            const z1 = curZ + sp.thick;
+            curZ = z1;
+            const cells = [];
+            const dz = (z1 - z0) / MESH_ROWS_PER_LAYER;
+            for (let ix = 0; ix < MESH_COLS; ix++) {
+                const x0 = MESH_X_MIN + ix * dx;
+                const x1 = x0 + dx;
+                for (let iy = 0; iy < MESH_ROWS_PER_LAYER; iy++) {
+                    const zb = z0 + iy * dz;
+                    const zt = zb + dz;
+                    cells.push([
+                        { x: x0, z: zb }, { x: x1, z: zb },
+                        { x: x1, z: zt }, { x: x0, z: zt }
+                    ]);
+                }
+            }
+            layers.push({
+                id: 'ly_' + idx + '_' + Date.now(),
+                nameRo: sp.nameRo, nameEn: sp.nameEn, age: sp.age || '',
+                hex: sp.hex, litho: sp.litho, isGrowth: false, cells: cells
+            });
+        });
+
+        const markers = [];
+        for (let mx = 2.0; mx <= 18.0; mx += 2.0) {
+            for (let mz = -totalThick + 0.45; mz <= -0.35; mz += 0.95) {
+                const pts = [];
+                const r = 0.24;
+                for (let k = 0; k < 16; k++) {
+                    const a = (k / 16) * Math.PI * 2;
+                    pts.push({ x: mx + r * Math.cos(a), z: mz + r * Math.sin(a) });
+                }
+                markers.push({ pts });
+            }
+        }
+
+        st.baseLayers = layers;
+        st.baseStrainMarkers = markers;
+        st.committedFaults = [];
+        st.initialTotalArea = computeLayersAreaInWindow(layers);
+    }
+
+    function getOrderedFault(pts) {
+        if (!pts || pts.length < 2) return [];
+        const copy = pts.map(p => ({ x: p.x, z: p.z }));
+        if (copy[0].x > copy[copy.length - 1].x) copy.reverse();
+        return copy;
+    }
+
+    function evalFaultZ(orderedPts, x) {
+        const n = orderedPts.length;
+        if (n < 2) return -100;
+        if (x <= orderedPts[0].x) {
+            const p0 = orderedPts[0], p1 = orderedPts[1];
+            const dx = p1.x - p0.x;
+            const slope = Math.abs(dx) > 1e-4 ? (p1.z - p0.z) / dx : 0;
+            return p0.z + (Math.abs(slope) < 0.08 ? 0 : slope * (x - p0.x));
+        }
+        if (x >= orderedPts[n - 1].x) {
+            const p0 = orderedPts[n - 2], p1 = orderedPts[n - 1];
+            const dx = p1.x - p0.x;
+            const slope = Math.abs(dx) > 1e-4 ? (p1.z - p0.z) / dx : 0;
+            return p1.z + (Math.abs(slope) < 0.08 ? 0 : slope * (x - p1.x));
+        }
+        for (let i = 0; i < n - 1; i++) {
+            const p0 = orderedPts[i], p1 = orderedPts[i + 1];
+            if (x >= p0.x && x <= p1.x) {
+                const dx = p1.x - p0.x;
+                const t = Math.abs(dx) > 1e-5 ? (x - p0.x) / dx : 0;
+                return p0.z + t * (p1.z - p0.z);
+            }
+        }
+        return orderedPts[n - 1].z;
+    }
+
+    function clipPolyBySignedFn(poly, evalSigned, keepPositive) {
+        const out = [];
+        const n = poly.length;
+        if (n < 3) return out;
+        for (let i = 0; i < n; i++) {
+            const a = poly[i], b = poly[(i + 1) % n];
+            const sa = evalSigned(a), sb = evalSigned(b);
+            const inA = keepPositive ? (sa >= -1e-6) : (sa <= 1e-6);
+            const inB = keepPositive ? (sb >= -1e-6) : (sb <= 1e-6);
+            if (inA && inB) {
+                out.push({ x: b.x, z: b.z });
+            } else if (inA && !inB) {
+                const denom = sa - sb;
+                const t = Math.abs(denom) > 1e-9 ? sa / denom : 0.5;
+                out.push({ x: a.x + t * (b.x - a.x), z: a.z + t * (b.z - a.z) });
+            } else if (!inA && inB) {
+                const denom = sa - sb;
+                const t = Math.abs(denom) > 1e-9 ? sa / denom : 0.5;
+                out.push({ x: a.x + t * (b.x - a.x), z: a.z + t * (b.z - a.z) });
+                out.push({ x: b.x, z: b.z });
+            }
+        }
+        return out;
+    }
+
+    function splitLayerByFault(cells, evalSigned) {
+        const hw = [], fw = [];
+        for (let i = 0; i < cells.length; i++) {
+            const poly = cells[i];
+            let hasPos = false, hasNeg = false;
+            for (let k = 0; k < poly.length; k++) {
+                const s = evalSigned(poly[k]);
+                if (s > 1e-4) hasPos = true;
+                else if (s < -1e-4) hasNeg = true;
+            }
+            if (hasPos && !hasNeg) hw.push(poly);
+            else if (hasNeg && !hasPos) fw.push(poly);
+            else {
+                const pHw = clipPolyBySignedFn(poly, evalSigned, true);
+                const pFw = clipPolyBySignedFn(poly, evalSigned, false);
+                if (pHw.length >= 3 && Math.abs(polySignedArea(pHw)) > 1e-5) hw.push(pHw);
+                if (pFw.length >= 3 && Math.abs(polySignedArea(pFw)) > 1e-5) fw.push(pFw);
+            }
+        }
+        return { hw, fw };
+    }
+
+    function getSlipDirX(orderedPts, sense) {
+        const risesRight = (orderedPts[orderedPts.length - 1].z >= orderedPts[0].z);
+        if (sense === 'reverse') return risesRight ? 1 : -1;
+        return risesRight ? -1 : 1;
+    }
+
+    function buildFaultParallelVelocity(orderedPts, dirX) {
+        const m = orderedPts.length - 1;
+        const segs = [];
+        for (let i = 0; i < m; i++) {
+            const a = orderedPts[i], b = orderedPts[i + 1];
+            const dx = b.x - a.x, dz = b.z - a.z;
+            const len = Math.hypot(dx, dz) || 1;
+            segs.push({ tx: dx / len, tz: dz / len, theta: Math.atan2(dz / len, dx / len) });
+        }
+        const bisectors = [];
+        for (let i = 1; i < m; i++) {
+            const thetaAvg = 0.5 * (segs[i - 1].theta + segs[i].theta);
+            bisectors.push({
+                px: orderedPts[i].x, pz: orderedPts[i].z,
+                nx: Math.cos(thetaAvg), nz: Math.sin(thetaAvg),
+                bx: -Math.sin(thetaAvg), bz: Math.cos(thetaAvg)
+            });
+        }
+        const evalVel = (x, z) => {
+            let k = 0;
+            for (let i = 0; i < bisectors.length; i++) {
+                const b = bisectors[i];
+                if ((x - b.px) * b.nx + (z - b.pz) * b.nz >= 0) k = i + 1;
+                else break;
+            }
+            const sg = segs[Math.min(segs.length - 1, k)];
+            return { vx: dirX * sg.tx, vz: dirX * sg.tz };
+        };
+        return { evalVel, bisectors, segs };
+    }
+
+    function solveKinematicStep() {
+        const st = window.fwdState;
+        const layers = cloneLayers(st.baseLayers);
+        const markers = cloneMarkers(st.baseStrainMarkers);
+        const cFaults = cloneFaults(st.committedFaults);
+
+        const slip = Math.max(0, st.slip || 0);
+        const ordered = getOrderedFault(st.activeFault);
+        st.deformedActiveFault = ordered.map(p => ({ x: p.x, z: p.z }));
+        st._visBisectors = [];
+        st._visTrishear = null;
+
+        if (slip < 1e-4) {
+            st.deformedLayers = layers;
+            st.deformedStrainMarkers = markers;
+            st._deformedCommittedFaults = cFaults;
+            st.currentTotalArea = computeLayersAreaInWindow(layers);
+            return;
+        }
+
+        if (st.algo === 'fault_parallel' && ordered.length >= 2) {
+            const dirX = getSlipDirX(ordered, st.sense);
+            const { evalVel, bisectors } = buildFaultParallelVelocity(ordered, dirX);
+            st._visBisectors = bisectors;
+
+            const evalSigned = (p) => p.z - evalFaultZ(ordered, p.x);
+            const nSteps = Math.max(4, Math.ceil(slip / 0.05));
+            const ds = slip / nSteps;
+
+            const advectPt = (p) => {
+                let x = p.x, z = p.z;
+                for (let s = 0; s < nSteps; s++) {
+                    const v1 = evalVel(x, z);
+                    const v2 = evalVel(x + 0.5 * ds * v1.vx, z + 0.5 * ds * v1.vz);
+                    x += ds * v2.vx; z += ds * v2.vz;
+                }
+                p.x = x; p.z = z;
+            };
+
+            layers.forEach(ly => {
+                const { hw, fw } = splitLayerByFault(ly.cells, evalSigned);
+                hw.forEach(poly => poly.forEach(advectPt));
+                ly.cells = fw.concat(hw);
+            });
+            markers.forEach(m => m.pts.forEach(p => { if (evalSigned(p) >= 0) advectPt(p); }));
+            cFaults.forEach(cf => cf.pts.forEach(p => { if (evalSigned(p) >= 0) advectPt(p); }));
+        } else if (st.algo === 'trishear' && ordered.length >= 2) {
+            const firstIsTip = ordered[0].z > ordered[ordered.length - 1].z;
+            const tipIdx = firstIsTip ? 0 : ordered.length - 1;
+            const prevIdx = firstIsTip ? 1 : ordered.length - 2;
+            const T0 = { x: ordered[tipIdx].x, z: ordered[tipIdx].z };
+            const Pprev = { x: ordered[prevIdx].x, z: ordered[prevIdx].z };
+
+            const rdx = T0.x - Pprev.x, rdz = T0.z - Pprev.z;
+            const rLen = Math.hypot(rdx, rdz) || 1;
+            const tx = rdx / rLen, tz = rdz / rLen;
+            let nx = -tz, nz = tx;
+            if (nz < 0) { nx = -nx; nz = -nz; }
+
+            const v0 = (st.sense === 'reverse') ? 1.0 : -1.0;
+            const ps = st.psRatio || 2.0;
+            const phiRad = ((st.triAngleDeg || 60) * 0.5) * Math.PI / 180;
+            const mCone = Math.tan(phiRad);
+
+            const dirXBehind = (st.sense === 'reverse') ? (tx >= 0 ? 1 : -1) : (tx >= 0 ? -1 : 1);
+            const fpBehind = buildFaultParallelVelocity(ordered, dirXBehind);
+
+            const nSteps = Math.max(8, Math.ceil(slip / 0.045));
+            const ds = slip / nSteps;
+            let curTip = { x: T0.x, z: T0.z };
+
+            const evalTriVel = (x, z, tip) => {
+                const dxT = x - tip.x, dzT = z - tip.z;
+                const zeta = dxT * tx + dzT * tz;
+                const eta = dxT * nx + dzT * nz;
+
+                if (zeta > 1e-5) {
+                    const hw = mCone * zeta;
+                    if (eta >= hw) return { vx: v0 * tx, vz: v0 * tz };
+                    if (eta <= -hw) return { vx: 0, vz: 0 };
+                    const u = eta / hw;
+                    const vZeta = 0.5 * v0 * (1.0 + u);
+                    const vEta = 0.25 * v0 * mCone * (u * u - 1.0);
+                    return { vx: vZeta * tx + vEta * nx, vz: vZeta * tz + vEta * nz };
+                } else {
+                    const zF = evalFaultZ(ordered, x);
+                    if (z >= zF) return fpBehind.evalVel(x, z);
+                    return { vx: 0, vz: 0 };
+                }
+            };
+
+            for (let step = 0; step < nSteps; step++) {
+                const nextTip = {
+                    x: T0.x + ps * ((step + 1) * ds) * tx,
+                    z: T0.z + ps * ((step + 1) * ds) * tz
+                };
+                const midTip = { x: 0.5 * (curTip.x + nextTip.x), z: 0.5 * (curTip.z + nextTip.z) };
+
+                layers.forEach(ly => {
+                    const nextCells = [];
+                    for (let ci = 0; ci < ly.cells.length; ci++) {
+                        const poly = ly.cells[ci];
+                        let hasPos = false, hasNeg = false, behindTip = false;
+                        for (let k = 0; k < poly.length; k++) {
+                            const p = poly[k];
+                            if ((p.x - nextTip.x) * tx + (p.z - nextTip.z) * tz <= 0.05) behindTip = true;
+                            const s = p.z - evalFaultZ(ordered, p.x);
+                            if (s > 1e-4) hasPos = true;
+                            else if (s < -1e-4) hasNeg = true;
+                        }
+                        if (behindTip && hasPos && hasNeg) {
+                            const pHw = clipPolyBySignedFn(poly, p => p.z - evalFaultZ(ordered, p.x), true);
+                            const pFw = clipPolyBySignedFn(poly, p => p.z - evalFaultZ(ordered, p.x), false);
+                            if (pHw.length >= 3 && Math.abs(polySignedArea(pHw)) > 1e-5) nextCells.push(pHw);
+                            if (pFw.length >= 3 && Math.abs(polySignedArea(pFw)) > 1e-5) nextCells.push(pFw);
+                        } else {
+                            nextCells.push(poly);
+                        }
+                    }
+                    for (let ci = 0; ci < nextCells.length; ci++) {
+                        const poly = nextCells[ci];
+                        for (let k = 0; k < poly.length; k++) {
+                            const p = poly[k];
+                            const v1 = evalTriVel(p.x, p.z, curTip);
+                            const v2 = evalTriVel(p.x + 0.5 * ds * v1.vx, p.z + 0.5 * ds * v1.vz, midTip);
+                            p.x += ds * v2.vx; p.z += ds * v2.vz;
+                        }
+                    }
+                    ly.cells = nextCells;
+                });
+
+                markers.forEach(m => m.pts.forEach(p => {
+                    const v1 = evalTriVel(p.x, p.z, curTip);
+                    const v2 = evalTriVel(p.x + 0.5 * ds * v1.vx, p.z + 0.5 * ds * v1.vz, midTip);
+                    p.x += ds * v2.vx; p.z += ds * v2.vz;
+                }));
+                cFaults.forEach(cf => cf.pts.forEach(p => {
+                    const v1 = evalTriVel(p.x, p.z, curTip);
+                    const v2 = evalTriVel(p.x + 0.5 * ds * v1.vx, p.z + 0.5 * ds * v1.vz, midTip);
+                    p.x += ds * v2.vx; p.z += ds * v2.vz;
+                }));
+                curTip = nextTip;
+            }
+
+            const propFault = ordered.map(p => ({ x: p.x, z: p.z }));
+            propFault[tipIdx] = { x: curTip.x, z: curTip.z };
+            st.deformedActiveFault = propFault;
+            st._visTrishear = { tip: curTip, tx, tz, nx, nz, mCone };
+        } else if (st.algo === 'inclined_shear' && ordered.length >= 2) {
+            const dirX = getSlipDirX(ordered, st.sense);
+            const faultDipsRight = (ordered[ordered.length - 1].z < ordered[0].z);
+            const alphaDeg = (st.shearAngleDeg || 0) * (faultDipsRight ? 1 : -1);
+            const alpha = (alphaDeg * Math.PI) / 180;
+            const cosA = Math.cos(alpha), sinA = Math.sin(alpha);
+
+            const rotFault = ordered.map(p => ({
+                xp: p.x * cosA - p.z * sinA,
+                zp: p.x * sinA + p.z * cosA
+            })).sort((a, b) => a.xp - b.xp);
+
+            const evalRotFaultZ = (xp) => {
+                const n = rotFault.length;
+                if (xp <= rotFault[0].xp) {
+                    const s = (rotFault[1].zp - rotFault[0].zp) / Math.max(1e-4, rotFault[1].xp - rotFault[0].xp);
+                    return rotFault[0].zp + s * (xp - rotFault[0].xp);
+                }
+                if (xp >= rotFault[n - 1].xp) {
+                    const s = (rotFault[n - 1].zp - rotFault[n - 2].zp) / Math.max(1e-4, rotFault[n - 1].xp - rotFault[n - 2].xp);
+                    return rotFault[n - 1].zp + s * (xp - rotFault[n - 1].xp);
+                }
+                for (let i = 0; i < n - 1; i++) {
+                    if (xp >= rotFault[i].xp && xp <= rotFault[i + 1].xp) {
+                        const t = (xp - rotFault[i].xp) / Math.max(1e-5, rotFault[i + 1].xp - rotFault[i].xp);
+                        return rotFault[i].zp + t * (rotFault[i + 1].zp - rotFault[i].zp);
+                    }
+                }
+                return rotFault[n - 1].zp;
+            };
+
+            const evalSigned = (p) => p.z - evalFaultZ(ordered, p.x);
+            const dXp = dirX * slip * cosA;
+
+            const deformPt = (p) => {
+                const xp0 = p.x * cosA - p.z * sinA;
+                const zp0 = p.x * sinA + p.z * cosA;
+                const xp1 = xp0 + dXp;
+                const zp1 = zp0 + (evalRotFaultZ(xp1) - evalRotFaultZ(xp0));
+                p.x = xp1 * cosA + zp1 * sinA;
+                p.z = -xp1 * sinA + zp1 * cosA;
+            };
+
+            layers.forEach(ly => {
+                const { hw, fw } = splitLayerByFault(ly.cells, evalSigned);
+                hw.forEach(poly => poly.forEach(deformPt));
+                ly.cells = fw.concat(hw);
+            });
+            markers.forEach(m => m.pts.forEach(p => { if (evalSigned(p) >= 0) deformPt(p); }));
+            cFaults.forEach(cf => cf.pts.forEach(p => { if (evalSigned(p) >= 0) deformPt(p); }));
+        } else if (st.algo === 'detachment') {
+            const zBase = layers.length > 0
+                ? Math.min(...layers[0].cells.map(c => Math.min(c[0].z, c[1].z, c[2].z, c[3].z)))
+                : -3.9;
+            const zTopDuctile = layers.length > 0
+                ? Math.max(...layers[0].cells.map(c => Math.max(c[0].z, c[1].z, c[2].z, c[3].z)))
+                : -3.2;
+            const hDuctile = Math.max(0.25, zTopDuctile - zBase);
+
+            const L0 = Math.max(4.5, st.detWidthKm || 11.0);
+            const xCenter = 10.0;
+            const dL = Math.min(L0 * 0.42, slip);
+            const Ldef = L0 - dL;
+            const nFolds = Math.max(1, Math.min(3, st.detFolds || 1));
+
+            const calcArcLen = (amp) => {
+                const N = 80;
+                const dx = Ldef / N;
+                let s = 0;
+                for (let i = 0; i < N; i++) {
+                    const u0 = i / N, u1 = (i + 1) / N;
+                    const z0 = amp * 0.5 * (1 - Math.cos(2 * Math.PI * nFolds * u0));
+                    const z1 = amp * 0.5 * (1 - Math.cos(2 * Math.PI * nFolds * u1));
+                    s += Math.hypot(dx, z1 - z0);
+                }
+                return s;
+            };
+            let lo = 0, hi = 4.5;
+            for (let it = 0; it < 18; it++) {
+                const mid = 0.5 * (lo + hi);
+                if (calcArcLen(mid) < L0) lo = mid; else hi = mid;
+            }
+            const amp = 0.5 * (lo + hi);
+            const saltDrop = Math.min(hDuctile * 0.72, (amp * 0.5 * Ldef) / Math.max(1, MESH_X_MAX - MESH_X_MIN));
+            const xMin0 = xCenter - 0.5 * L0;
+            const xMax0 = xCenter + 0.5 * L0;
+
+            const mapPt = (p, isDuctileLayer) => {
+                let xNew, foldZ = 0;
+                if (p.x < xMin0) xNew = p.x + 0.5 * dL;
+                else if (p.x > xMax0) xNew = p.x - 0.5 * dL;
+                else {
+                    const u = (p.x - xMin0) / L0;
+                    xNew = (xCenter - 0.5 * Ldef) + u * Ldef;
+                    foldZ = amp * 0.5 * (1 - Math.cos(2 * Math.PI * nFolds * u));
+                }
+                p.x = xNew;
+                if (isDuctileLayer) {
+                    const frac = Math.max(0, Math.min(1, (p.z - zBase) / hDuctile));
+                    const newTop = zTopDuctile - saltDrop + foldZ;
+                    p.z = zBase + frac * Math.max(0.08, newTop - zBase);
+                } else {
+                    p.z = p.z - saltDrop + foldZ;
+                }
+            };
+
+            layers.forEach((ly, idx) => {
+                const isDuct = (idx === 0 && !ly.isGrowth);
+                ly.cells.forEach(poly => poly.forEach(p => mapPt(p, isDuct)));
+            });
+            markers.forEach(m => m.pts.forEach(p => mapPt(p, p.z <= zTopDuctile)));
+            cFaults.forEach(cf => cf.pts.forEach(p => mapPt(p, false)));
+            st._detAreaMeta = { dL: dL, hFlank: Math.max(0.08, hDuctile - saltDrop) };
+        } else {
+            st._detAreaMeta = null;
+        }
+
+        st.deformedLayers = layers;
+        st.deformedStrainMarkers = markers;
+        st._deformedCommittedFaults = cFaults;
+        st.currentTotalArea = computeLayersAreaInWindow(layers, st.algo === 'detachment' ? st._detAreaMeta : null);
+    }
+
+    function pushHistory(labelRo, labelEn) {
+        const st = window.fwdState;
+        st.history.push({
+            labelRo, labelEn,
+            snapshot: {
+                baseLayers: cloneLayers(st.baseLayers),
+                baseStrainMarkers: cloneMarkers(st.baseStrainMarkers),
+                committedFaults: cloneFaults(st.committedFaults),
+                activeFault: st.activeFault.map(p => ({ x: p.x, z: p.z })),
+                algo: st.algo, sense: st.sense, slip: st.slip,
+                psRatio: st.psRatio, triAngleDeg: st.triAngleDeg,
+                shearAngleDeg: st.shearAngleDeg, detWidthKm: st.detWidthKm, detFolds: st.detFolds,
+                initialTotalArea: st.initialTotalArea
+            }
+        });
+        renderHistoryList();
+    }
+
+    window.fwdCommitStep = function() {
+        const st = window.fwdState;
+        fwdStopPlay();
+        solveKinematicStep();
+        if (st.slip < 0.01) return;
+
+        const algoNames = { fault_parallel: 'Fault-Parallel', trishear: 'Trishear', inclined_shear: 'Inclined Shear', detachment: 'Detachment' };
+        const sRo = st.sense === 'reverse' ? 'Compresiune' : 'Distensiune';
+        const sEn = st.sense === 'reverse' ? 'Reverse' : 'Normal';
+        pushHistory(
+            `${algoNames[st.algo]} (${sRo}, ${st.slip.toFixed(2)} km)`,
+            `${algoNames[st.algo]} (${sEn}, ${st.slip.toFixed(2)} km)`
+        );
+
+        st.baseLayers = cloneLayers(st.deformedLayers);
+        st.baseStrainMarkers = cloneMarkers(st.deformedStrainMarkers);
+        st.committedFaults = cloneFaults(st._deformedCommittedFaults || st.committedFaults);
+        if (st.algo !== 'detachment' && st.deformedActiveFault.length >= 2) {
+            st.committedFaults.push({
+                pts: st.deformedActiveFault.map(p => ({ x: p.x, z: p.z })),
+                algo: st.algo, sense: st.sense, slip: st.slip
+            });
+        }
+        st.slip = 0;
+        st.lastAutoGrowthSlip = 0;
+        const sl = document.getElementById('fwd-slider-slip');
+        if (sl) sl.value = 0;
+        solveKinematicStep();
+        fwdSyncUI();
+        fwdRender();
+    };
+
+    window.fwdUndoStep = function() {
+        const st = window.fwdState;
+        fwdStopPlay();
+        if (st.history.length === 0) {
+            st.slip = 0;
+            const sl = document.getElementById('fwd-slider-slip');
+            if (sl) sl.value = 0;
+            solveKinematicStep();
+            fwdSyncUI();
+            fwdRender();
+            return;
+        }
+        const prev = st.history.pop();
+        st.baseLayers = cloneLayers(prev.snapshot.baseLayers);
+        st.baseStrainMarkers = cloneMarkers(prev.snapshot.baseStrainMarkers);
+        st.committedFaults = cloneFaults(prev.snapshot.committedFaults);
+        st.activeFault = prev.snapshot.activeFault.map(p => ({ x: p.x, z: p.z }));
+        st.algo = prev.snapshot.algo;
+        st.sense = prev.snapshot.sense;
+        if (prev.snapshot.psRatio !== undefined) st.psRatio = prev.snapshot.psRatio;
+        if (prev.snapshot.triAngleDeg !== undefined) st.triAngleDeg = prev.snapshot.triAngleDeg;
+        if (prev.snapshot.shearAngleDeg !== undefined) st.shearAngleDeg = prev.snapshot.shearAngleDeg;
+        if (prev.snapshot.detWidthKm !== undefined) st.detWidthKm = prev.snapshot.detWidthKm;
+        if (prev.snapshot.detFolds !== undefined) st.detFolds = prev.snapshot.detFolds;
+        st.initialTotalArea = prev.snapshot.initialTotalArea;
+        st.slip = (typeof prev.snapshot.slip === 'number') ? prev.snapshot.slip : 0;
+        const sl = document.getElementById('fwd-slider-slip');
+        if (sl) sl.value = st.slip;
+        solveKinematicStep();
+        renderHistoryList();
+        fwdSyncUI();
+        fwdRender();
+    };
+
+    window.fwdAddGrowthStratum = function(silent = false) {
+        const st = window.fwdState;
+        solveKinematicStep();
+        if (st.slip > 0.01) {
+            if (!silent) pushHistory(`Pre-Growth (${st.slip.toFixed(2)} km)`, `Pre-Growth (${st.slip.toFixed(2)} km)`);
+            st.baseLayers = cloneLayers(st.deformedLayers);
+            st.baseStrainMarkers = cloneMarkers(st.deformedStrainMarkers);
+            st.committedFaults = cloneFaults(st._deformedCommittedFaults || st.committedFaults);
+            st.slip = 0;
+            const sl = document.getElementById('fwd-slider-slip');
+            if (sl) sl.value = 0;
+        } else if (!silent) {
+            pushHistory('Depunere Growth Strata', 'Growth Strata Deposition');
+        }
+
+        const N = 112;
+        const dx = (MESH_X_MAX - MESH_X_MIN) / N;
+        const topZ = new Float32Array(N + 1).fill(-10);
+
+        st.baseLayers.forEach(ly => {
+            ly.cells.forEach(poly => {
+                for (let k = 0; k < poly.length; k++) {
+                    const p = poly[k];
+                    const idx = Math.round((p.x - MESH_X_MIN) / dx);
+                    if (idx >= 0 && idx <= N && p.z > topZ[idx]) topZ[idx] = p.z;
+                }
+            });
+        });
+        for (let i = 1; i < N; i++) {
+            if (topZ[i] < -9) topZ[i] = 0.5 * (topZ[i - 1] + topZ[i + 1]);
+        }
+
+        let minTop = 10, maxTop = -10;
+        for (let i = 20; i <= N - 20; i++) {
+            if (topZ[i] > -9) {
+                minTop = Math.min(minTop, topZ[i]);
+                maxTop = Math.max(maxTop, topZ[i]);
+            }
+        }
+        const datumZ = Math.min(maxTop + 0.22, Math.max(0.18, minTop + 0.65));
+
+        const growthPalette = ['#fef08a', '#fde68a', '#fed7aa', '#bae6fd', '#d9f99d'];
+        const gIdx = st.baseLayers.filter(l => l.isGrowth).length;
+        const hex = growthPalette[gIdx % growthPalette.length];
+
+        const cells = [];
+        for (let i = 0; i < N; i++) {
+            const x0 = MESH_X_MIN + i * dx, x1 = x0 + dx;
+            const zb0 = topZ[i], zb1 = topZ[i + 1];
+            if (zb0 < -9 || zb1 < -9) continue;
+            if (zb0 < datumZ - 0.03 || zb1 < datumZ - 0.03) {
+                const zt0 = Math.max(zb0, datumZ);
+                const zt1 = Math.max(zb1, datumZ);
+                cells.push([
+                    { x: x0, z: zb0 }, { x: x1, z: zb1 },
+                    { x: x1, z: zt1 }, { x: x0, z: zt0 }
+                ]);
+            }
+        }
+        if (cells.length > 0) {
+            st.baseLayers.push({
+                id: 'growth_' + Date.now(),
+                nameRo: `Strat Creștere #${gIdx + 1}`,
+                nameEn: `Growth Stratum #${gIdx + 1}`,
+                age: 'Quaternary',
+                hex: hex, litho: 'conglomerate', isGrowth: true, cells: cells
+            });
+            st.initialTotalArea = computeLayersAreaInWindow(st.baseLayers);
+        }
+        solveKinematicStep();
+        fwdSyncUI();
+        fwdRender();
+    };
+
+    window.fwdErodeTopography = function() {
+        const st = window.fwdState;
+        fwdStopPlay();
+        solveKinematicStep();
+        pushHistory('Eroziune & Nivelare Relief', 'Topographic Erosion');
+
+        const layers = cloneLayers(st.deformedLayers);
+        let maxZ = 0;
+        layers.forEach(ly => ly.cells.forEach(poly => poly.forEach(p => { if (p.z > maxZ) maxZ = p.z; })));
+        const erodeZ = Math.max(0.0, maxZ * 0.45);
+
+        layers.forEach(ly => {
+            const kept = [];
+            ly.cells.forEach(poly => {
+                const clipped = clipPolyBySignedFn(poly, p => erodeZ - p.z, true);
+                if (clipped.length >= 3 && Math.abs(polySignedArea(clipped)) > 1e-5) kept.push(clipped);
+            });
+            ly.cells = kept;
+        });
+
+        st.baseLayers = layers;
+        st.baseStrainMarkers = cloneMarkers(st.deformedStrainMarkers);
+        st.committedFaults = cloneFaults(st._deformedCommittedFaults || st.committedFaults);
+        st.slip = 0;
+        const sl = document.getElementById('fwd-slider-slip');
+        if (sl) sl.value = 0;
+        st.initialTotalArea = computeLayersAreaInWindow(st.baseLayers);
+        solveKinematicStep();
+        fwdSyncUI();
+        fwdRender();
+    };
+
+    window.fwdSetFaultTemplate = function(tpl) {
+        const st = window.fwdState;
+        if (tpl === 'ramp_flat') {
+            st.activeFault = [
+                { x: 1.5, z: -3.65 }, { x: 7.5, z: -3.65 },
+                { x: 11.8, z: -1.15 }, { x: 18.5, z: -1.15 }
+            ];
+        } else if (tpl === 'blind_ramp') {
+            st.activeFault = [
+                { x: 1.5, z: -3.70 }, { x: 6.8, z: -3.70 }, { x: 10.6, z: -1.65 }
+            ];
+        } else if (tpl === 'listric') {
+            st.activeFault = [
+                { x: 5.2, z: 0.35 }, { x: 6.4, z: -1.35 },
+                { x: 8.4, z: -2.75 }, { x: 11.5, z: -3.55 }, { x: 18.5, z: -3.65 }
+            ];
+        } else if (tpl === 'planar') {
+            st.activeFault = [
+                { x: 7.5, z: 0.40 }, { x: 10.2, z: -4.25 }
+            ];
+        }
+        solveKinematicStep();
+        fwdRender();
+    };
+
+    window.fwdShiftActiveFault = function(dxKm) {
+        window.fwdState.activeFault.forEach(p => { p.x = Math.max(0.5, Math.min(19.5, p.x + dxKm)); });
+        solveKinematicStep();
+        fwdRender();
+    };
+
+    window.fwdMirrorActiveFault = function() {
+        window.fwdState.activeFault.forEach(p => { p.x = 20.0 - p.x; });
+        window.fwdState.activeFault.reverse();
+        solveKinematicStep();
+        fwdRender();
+    };
+
+    window.fwdLoadPreset = function(presetId) {
+        const st = window.fwdState;
+        fwdStopPlay();
+        st.preset = presetId;
+        st.strataSpec = DEFAULT_STRATA_SPEC.map(x => Object.assign({}, x));
+        st.history = [];
+        st.slip = 0;
+        st.lastAutoGrowthSlip = 0;
+
+        buildBaseMeshFromSpec();
+
+        if (presetId === 'fault_bend') {
+            st.algo = 'fault_parallel';
+            st.sense = 'reverse';
+            fwdSetFaultTemplate('ramp_flat');
+            st.slip = 2.6;
+        } else if (presetId === 'trishear') {
+            st.algo = 'trishear';
+            st.sense = 'reverse';
+            st.psRatio = 2.0;
+            st.triAngleDeg = 60;
+            fwdSetFaultTemplate('blind_ramp');
+            st.slip = 1.65;
+        } else if (presetId === 'listric_rollover') {
+            st.algo = 'inclined_shear';
+            st.sense = 'normal';
+            st.shearAngleDeg = 22;
+            fwdSetFaultTemplate('listric');
+            st.slip = 1.8;
+            solveKinematicStep();
+            fwdAddGrowthStratum(true);
+            st.slip = 1.25;
+        } else if (presetId === 'inversion') {
+            st.algo = 'inclined_shear';
+            st.sense = 'normal';
+            st.shearAngleDeg = 20;
+            fwdSetFaultTemplate('listric');
+            st.slip = 2.0;
+            solveKinematicStep();
+            fwdAddGrowthStratum(true);
+            fwdAddGrowthStratum(true);
+            st.sense = 'reverse';
+            st.slip = 1.65;
+        } else if (presetId === 'detachment_fold') {
+            st.algo = 'detachment';
+            st.sense = 'reverse';
+            st.detWidthKm = 11.0;
+            st.detFolds = 1;
+            st.activeFault = [{ x: 1.0, z: -3.90 }, { x: 19.0, z: -3.90 }];
+            st.slip = 2.1;
+        } else if (presetId === 'duplex') {
+            st.algo = 'fault_parallel';
+            st.sense = 'reverse';
+            st.activeFault = [
+                { x: 1.0, z: -3.65 }, { x: 5.5, z: -3.65 },
+                { x: 9.2, z: -1.10 }, { x: 18.5, z: -1.10 }
+            ];
+            st.slip = 2.2;
+            fwdCommitStep();
+            st.activeFault = [
+                { x: 1.0, z: -3.65 }, { x: 10.2, z: -3.65 },
+                { x: 14.0, z: -1.10 }, { x: 19.2, z: -1.10 }
+            ];
+            st.slip = 1.9;
+        }
+
+        const sl = document.getElementById('fwd-slider-slip');
+        if (sl) sl.value = st.slip;
+        solveKinematicStep();
+        renderHistoryList();
+        renderStrataList();
+        fwdSyncUI();
+        fwdRender();
+    };
+
+    window.fwdResetAll = function() {
+        fwdLoadPreset(window.fwdState.preset || 'fault_bend');
+    };
+
+    const patternCache = {};
+    function getLithoPattern(ctx, lithoId, baseHex) {
+        const key = lithoId + '_' + baseHex;
+        if (patternCache[key]) return patternCache[key];
+        const c = document.createElement('canvas');
+        c.width = 24; c.height = 24;
+        const g = c.getContext('2d');
+        g.fillStyle = baseHex;
+        g.fillRect(0, 0, 24, 24);
+        g.strokeStyle = 'rgba(15, 23, 42, 0.28)';
+        g.fillStyle = 'rgba(15, 23, 42, 0.28)';
+        g.lineWidth = 1.1;
+
+        const pat = (LITHO_DEFS[lithoId] || LITHO_DEFS.sandstone).pat;
+        if (pat === 'dots') {
+            [[4,4],[12,6],[20,4],[8,14],[16,12],[22,18],[4,20],[14,21]].forEach(([x,y]) => {
+                g.beginPath(); g.arc(x, y, 1.1, 0, Math.PI * 2); g.fill();
+            });
+        } else if (pat === 'bricks') {
+            g.beginPath();
+            g.moveTo(0, 8); g.lineTo(24, 8);
+            g.moveTo(0, 16); g.lineTo(24, 16);
+            g.moveTo(0, 24); g.lineTo(24, 24);
+            g.moveTo(12, 0); g.lineTo(12, 8);
+            g.moveTo(4, 8); g.lineTo(4, 16); g.moveTo(20, 8); g.lineTo(20, 16);
+            g.moveTo(12, 16); g.lineTo(12, 24);
+            g.stroke();
+        } else if (pat === 'dashes') {
+            g.beginPath();
+            [[2,5,9,5],[14,5,22,5],[6,13,15,13],[1,21,10,21],[15,21,23,21]].forEach(([x1,y1,x2,y2]) => {
+                g.moveTo(x1,y1); g.lineTo(x2,y2);
+            });
+            g.stroke();
+        } else if (pat === 'crosses') {
+            g.beginPath();
+            [[6,6],[18,6],[12,18]].forEach(([x,y]) => {
+                g.moveTo(x-3, y); g.lineTo(x+3, y);
+                g.moveTo(x, y-3); g.lineTo(x, y+3);
+            });
+            g.stroke();
+        } else if (pat === 'circles') {
+            [[6,6,2.6],[17,8,2.0],[11,17,2.8],[20,19,1.8]].forEach(([x,y,r]) => {
+                g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.stroke();
+            });
+        } else if (pat === 'chevrons') {
+            g.beginPath();
+            g.moveTo(2, 10); g.lineTo(7, 4); g.lineTo(12, 10);
+            g.moveTo(14, 20); g.lineTo(19, 14); g.lineTo(24, 20);
+            g.stroke();
+        } else if (pat === 'ext' && window.GeoSymbolsAPI && typeof window.GeoSymbolsAPI.drawExtendedCanvasLithPattern === 'function') {
+            c.width = 48; c.height = 48;
+            g.fillStyle = baseHex;
+            g.fillRect(0, 0, 48, 48);
+            if (lithoId === 'dolomit') {
+                g.strokeStyle = 'rgba(15, 23, 42, 0.34)'; g.lineWidth = 1.2;
+                g.beginPath();
+                g.moveTo(0, 16); g.lineTo(48, 16); g.moveTo(0, 32); g.lineTo(48, 32); g.moveTo(0, 48); g.lineTo(48, 48);
+                g.moveTo(16, 0); g.lineTo(10, 16); g.moveTo(40, 0); g.lineTo(34, 16);
+                g.moveTo(28, 16); g.lineTo(22, 32); g.moveTo(16, 32); g.lineTo(10, 48); g.moveTo(40, 32); g.lineTo(34, 48);
+                g.stroke();
+            } else {
+                window.GeoSymbolsAPI.drawExtendedCanvasLithPattern(g, 48, lithoId, 'rgba(15, 23, 42, 0.36)', 48 / 320);
+            }
+        }
+        const p = ctx.createPattern(c, 'repeat');
+        patternCache[key] = p;
+        return p;
+    }
+
+    function getCanvasTransform(canvas) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = canvas.clientWidth || 900;
+        const h = canvas.clientHeight || 520;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+            canvas.width = Math.round(w * dpr);
+            canvas.height = Math.round(h * dpr);
+        }
+        const padL = 46, padR = 16, padT = 18, padB = 34;
+        const plotW = Math.max(100, w - padL - padR);
+        const plotH = Math.max(100, h - padT - padB);
+        const toSx = (x) => padL + ((x - VIEW_X_MIN) / (VIEW_X_MAX - VIEW_X_MIN)) * plotW;
+        const toSz = (z) => padT + ((VIEW_Z_MAX - z) / (VIEW_Z_MAX - VIEW_Z_MIN)) * plotH;
+        const toWx = (sx) => VIEW_X_MIN + ((sx - padL) / plotW) * (VIEW_X_MAX - VIEW_X_MIN);
+        const toWz = (sz) => VIEW_Z_MAX - ((sz - padT) / plotH) * (VIEW_Z_MAX - VIEW_Z_MIN);
+        return { dpr, w, h, padL, padR, padT, padB, plotW, plotH, toSx, toSz, toWx, toWz };
+    }
+
+    window.fwdRender = function() {
+        const canvas = document.getElementById('fwd-canvas');
+        if (!canvas) return;
+        const tr = getCanvasTransform(canvas);
+        const ctx = canvas.getContext('2d');
+        const st = window.fwdState;
+
+        ctx.save();
+        ctx.scale(tr.dpr, tr.dpr);
+
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, tr.h);
+        bgGrad.addColorStop(0, '#020617');
+        bgGrad.addColorStop(1, '#0f172a');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, tr.w, tr.h);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(tr.padL, tr.padT, tr.plotW, tr.plotH);
+        ctx.clip();
+
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.10)';
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx <= 20; gx += 2) {
+            const sx = tr.toSx(gx);
+            ctx.beginPath(); ctx.moveTo(sx, tr.padT); ctx.lineTo(sx, tr.padT + tr.plotH); ctx.stroke();
+        }
+        for (let gz = -6; gz <= 3; gz += 1) {
+            const sz = tr.toSz(gz);
+            ctx.beginPath(); ctx.moveTo(tr.padL, sz); ctx.lineTo(tr.padL + tr.plotW, sz); ctx.stroke();
+        }
+
+        ctx.save();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+        ctx.beginPath();
+        ctx.moveTo(tr.padL, tr.toSz(0));
+        ctx.lineTo(tr.padL + tr.plotW, tr.toSz(0));
+        ctx.stroke();
+        ctx.restore();
+
+        const baseZ = -st.strataSpec.reduce((s, x) => s + x.thick, 0);
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(tr.padL, tr.toSz(baseZ), tr.plotW, tr.padT + tr.plotH - tr.toSz(baseZ));
+
+        const showLitho = document.getElementById('fwd-chk-litho')?.checked !== false;
+        const showKin = document.getElementById('fwd-chk-kin')?.checked !== false;
+        const showStrain = document.getElementById('fwd-chk-strain')?.checked === true;
+        const showNodes = document.getElementById('fwd-chk-nodes')?.checked !== false;
+
+        (st.deformedLayers || []).forEach(ly => {
+            const fillStyle = showLitho ? getLithoPattern(ctx, ly.litho, ly.hex) : ly.hex;
+            ctx.fillStyle = fillStyle;
+            ctx.strokeStyle = ly.hex;
+            ctx.lineWidth = 0.6;
+            ly.cells.forEach(poly => {
+                if (poly.length < 3) return;
+                ctx.beginPath();
+                ctx.moveTo(tr.toSx(poly[0].x), tr.toSz(poly[0].z));
+                for (let k = 1; k < poly.length; k++) ctx.lineTo(tr.toSx(poly[k].x), tr.toSz(poly[k].z));
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+            });
+        });
+
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.72)';
+        ctx.lineWidth = 1.25;
+        (st.deformedLayers || []).forEach(ly => {
+            ly.cells.forEach((poly, idx) => {
+                if (poly.length === 4 && (ly.isGrowth || idx % MESH_ROWS_PER_LAYER === MESH_ROWS_PER_LAYER - 1)) {
+                    ctx.beginPath();
+                    ctx.moveTo(tr.toSx(poly[3].x), tr.toSz(poly[3].z));
+                    ctx.lineTo(tr.toSx(poly[2].x), tr.toSz(poly[2].z));
+                    ctx.stroke();
+                }
+            });
+        });
+
+        if (showStrain && st.deformedStrainMarkers) {
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.20)';
+            ctx.lineWidth = 1.1;
+            st.deformedStrainMarkers.forEach(m => {
+                if (!m.pts || m.pts.length < 3) return;
+                ctx.beginPath();
+                ctx.moveTo(tr.toSx(m.pts[0].x), tr.toSz(m.pts[0].z));
+                for (let k = 1; k < m.pts.length; k++) ctx.lineTo(tr.toSx(m.pts[k].x), tr.toSz(m.pts[k].z));
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+            });
+        }
+
+        if (showKin) {
+            if (st._visBisectors && st._visBisectors.length > 0) {
+                ctx.save();
+                ctx.setLineDash([6, 4]);
+                ctx.strokeStyle = 'rgba(34, 211, 238, 0.85)';
+                ctx.lineWidth = 1.6;
+                st._visBisectors.forEach(b => {
+                    ctx.beginPath();
+                    ctx.moveTo(tr.toSx(b.px), tr.toSz(b.pz));
+                    ctx.lineTo(tr.toSx(b.px + b.bx * 9), tr.toSz(b.pz + b.bz * 9));
+                    ctx.stroke();
+                });
+                ctx.restore();
+            }
+            if (st._visTrishear) {
+                const tc = st._visTrishear;
+                const L = 5.5;
+                const pTip = tc.tip;
+                const pUp = { x: pTip.x + L * (tc.tx + tc.mCone * tc.nx), z: pTip.z + L * (tc.tz + tc.mCone * tc.nz) };
+                const pDn = { x: pTip.x + L * (tc.tx - tc.mCone * tc.nx), z: pTip.z + L * (tc.tz - tc.mCone * tc.nz) };
+                ctx.save();
+                ctx.fillStyle = 'rgba(245, 158, 11, 0.16)';
+                ctx.strokeStyle = 'rgba(251, 191, 36, 0.90)';
+                ctx.setLineDash([5, 3]);
+                ctx.lineWidth = 1.6;
+                ctx.beginPath();
+                ctx.moveTo(tr.toSx(pTip.x), tr.toSz(pTip.z));
+                ctx.lineTo(tr.toSx(pUp.x), tr.toSz(pUp.z));
+                ctx.lineTo(tr.toSx(pDn.x), tr.toSz(pDn.z));
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        (st._deformedCommittedFaults || st.committedFaults || []).forEach(cf => {
+            if (!cf.pts || cf.pts.length < 2) return;
+            ctx.save();
+            ctx.setLineDash([6, 4]);
+            ctx.strokeStyle = '#9f1239';
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(tr.toSx(cf.pts[0].x), tr.toSz(cf.pts[0].z));
+            for (let i = 1; i < cf.pts.length; i++) ctx.lineTo(tr.toSx(cf.pts[i].x), tr.toSz(cf.pts[i].z));
+            ctx.stroke();
+            ctx.restore();
+        });
+
+        const drawFault = (st.deformedActiveFault && st.deformedActiveFault.length >= 2) ? st.deformedActiveFault : st.activeFault;
+        if (drawFault && drawFault.length >= 2) {
+            ctx.save();
+            ctx.strokeStyle = '#ef4444';
+            ctx.lineWidth = 3.0;
+            ctx.shadowColor = 'rgba(239, 68, 68, 0.55)';
+            ctx.shadowBlur = 6;
+            ctx.beginPath();
+            ctx.moveTo(tr.toSx(drawFault[0].x), tr.toSz(drawFault[0].z));
+            for (let i = 1; i < drawFault.length; i++) ctx.lineTo(tr.toSx(drawFault[i].x), tr.toSz(drawFault[i].z));
+            ctx.stroke();
+            ctx.restore();
+
+            if (st.algo !== 'detachment') {
+                const ord = getOrderedFault(drawFault);
+                let bestI = 0, bestSlope = -1;
+                for (let i = 0; i < ord.length - 1; i++) {
+                    const slp = Math.abs(ord[i + 1].z - ord[i].z) / Math.max(0.01, Math.abs(ord[i + 1].x - ord[i].x));
+                    if (slp > bestSlope) { bestSlope = slp; bestI = i; }
+                }
+                const a = ord[bestI], b = ord[bestI + 1];
+                const mx = 0.5 * (a.x + b.x), mz = 0.5 * (a.z + b.z);
+                const dx = b.x - a.x, dz = b.z - a.z, len = Math.hypot(dx, dz) || 1;
+                const dirX = getSlipDirX(ord, st.sense);
+                const ux = (dx / len) * dirX, uz = (dz / len) * dirX;
+                let nx = -uz, nz = ux;
+                if (nz < 0) { nx = -nx; nz = -nz; }
+                const ax = mx + nx * 0.32, az = mz + nz * 0.32;
+                const sx1 = tr.toSx(ax - ux * 0.6), sz1 = tr.toSz(az - uz * 0.6);
+                const sx2 = tr.toSx(ax + ux * 0.6), sz2 = tr.toSz(az + uz * 0.6);
+                ctx.save();
+                ctx.strokeStyle = '#fde047';
+                ctx.fillStyle = '#fde047';
+                ctx.lineWidth = 2.2;
+                ctx.beginPath(); ctx.moveTo(sx1, sz1); ctx.lineTo(sx2, sz2); ctx.stroke();
+                const ang = Math.atan2(sz2 - sz1, sx2 - sx1);
+                ctx.beginPath();
+                ctx.moveTo(sx2, sz2);
+                ctx.lineTo(sx2 - 8 * Math.cos(ang - 0.45), sz2 - 8 * Math.sin(ang - 0.45));
+                ctx.lineTo(sx2 - 8 * Math.cos(ang + 0.45), sz2 - 8 * Math.sin(ang + 0.45));
+                ctx.closePath(); ctx.fill();
+                ctx.restore();
+            }
+
+            if (showNodes && st.algo !== 'detachment') {
+                st.activeFault.forEach((p, idx) => {
+                    const sx = tr.toSx(p.x), sz = tr.toSz(p.z);
+                    const isActive = (idx === st.draggingNodeIdx || idx === st.hoverNodeIdx);
+                    ctx.beginPath();
+                    ctx.arc(sx, sz, isActive ? 7.5 : 5.5, 0, Math.PI * 2);
+                    ctx.fillStyle = isActive ? '#fde047' : '#f97316';
+                    ctx.fill();
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = 1.8;
+                    ctx.stroke();
+                });
+            }
+        }
+
+        ctx.restore();
+
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(tr.padL, tr.padT, tr.plotW, tr.plotH);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10px monospace';
+        ctx.textAlign = 'center';
+        for (let gx = 0; gx <= 20; gx += 2) ctx.fillText(gx + ' km', tr.toSx(gx), tr.padT + tr.plotH + 15);
+        ctx.textAlign = 'right';
+        for (let gz = -6; gz <= 3; gz += 1) ctx.fillText(gz + ' km', tr.padL - 6, tr.toSz(gz) + 3);
+
+        const slipEl = document.getElementById('fwd-hud-slip');
+        if (slipEl) slipEl.textContent = st.slip.toFixed(2) + ' km';
+        const areaEl = document.getElementById('fwd-hud-area');
+        if (areaEl && st.initialTotalArea > 0) {
+            const pct = ((st.currentTotalArea - st.initialTotalArea) / st.initialTotalArea) * 100;
+            areaEl.textContent = (pct >= 0 ? '+' : '') + pct.toFixed(1) + '%';
+            areaEl.className = Math.abs(pct) < 3.5 ? 'font-mono font-bold text-emerald-400' : 'font-mono font-bold text-amber-400';
+        }
+        const stepEl = document.getElementById('fwd-hud-step');
+        if (stepEl) stepEl.textContent = (isRoLang() ? 'Pas #' : 'Step #') + (st.history.length + 1);
+
+        ctx.restore();
+    };
+
+    function attachCanvasInteractions() {
+        const canvas = document.getElementById('fwd-canvas');
+        if (!canvas || canvas.dataset.fwdBound === '1') return;
+        canvas.dataset.fwdBound = '1';
+
+        const getEvtPos = (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const pt = e.touches ? e.touches[0] : e;
+            return { sx: pt.clientX - rect.left, sy: pt.clientY - rect.top };
+        };
+
+        const findHitNode = (sx, sy) => {
+            const st = window.fwdState;
+            if (st.algo === 'detachment') return -1;
+            const tr = getCanvasTransform(canvas);
+            for (let i = 0; i < st.activeFault.length; i++) {
+                const p = st.activeFault[i];
+                if (Math.hypot(tr.toSx(p.x) - sx, tr.toSz(p.z) - sy) <= 13) return i;
+            }
+            return -1;
+        };
+
+        const onDown = (e) => {
+            const { sx, sy } = getEvtPos(e);
+            const hit = findHitNode(sx, sy);
+            if (hit >= 0) {
+                window.fwdState.draggingNodeIdx = hit;
+                e.preventDefault();
+                fwdRender();
+            }
+        };
+
+        const onMove = (e) => {
+            const { sx, sy } = getEvtPos(e);
+            const tr = getCanvasTransform(canvas);
+            const wx = tr.toWx(sx), wz = tr.toWz(sy);
+            const hud = document.getElementById('fwd-cursor-hud');
+            if (hud) hud.textContent = `X: ${wx.toFixed(2)} km | Z: ${wz.toFixed(2)} km`;
+
+            const st = window.fwdState;
+            if (st.draggingNodeIdx >= 0) {
+                e.preventDefault();
+                const node = st.activeFault[st.draggingNodeIdx];
+                node.x = Math.max(0.2, Math.min(19.8, wx));
+                node.z = Math.max(-5.8, Math.min(2.8, wz));
+                solveKinematicStep();
+                fwdRender();
+            } else {
+                const hit = findHitNode(sx, sy);
+                if (hit !== st.hoverNodeIdx) {
+                    st.hoverNodeIdx = hit;
+                    canvas.style.cursor = hit >= 0 ? 'grab' : 'crosshair';
+                    fwdRender();
+                }
+            }
+        };
+
+        const onUp = () => {
+            if (window.fwdState.draggingNodeIdx >= 0) {
+                window.fwdState.draggingNodeIdx = -1;
+                fwdRender();
+            }
+        };
+
+        canvas.addEventListener('mousedown', onDown);
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+        canvas.addEventListener('touchstart', onDown, { passive: false });
+        window.addEventListener('touchmove', onMove, { passive: false });
+        window.addEventListener('touchend', onUp);
+    }
+
+    window.fwdToggleSection = function(secId) {
+        const el = document.getElementById(secId);
+        if (!el) return;
+        const chevId = secId.replace('fwd-sec-', 'fwd-chev-');
+        const chev = document.getElementById(chevId);
+        const nowHidden = !el.classList.contains('hidden');
+        el.classList.toggle('hidden', nowHidden);
+        if (chev) {
+            chev.className = nowHidden
+                ? 'fa-solid fa-chevron-right text-slate-400 text-[10px] transition-transform'
+                : 'fa-solid fa-chevron-down text-slate-400 text-[10px] transition-transform';
+        }
+    };
+
+    window.fwdOnSlipInput = function(val) {
+        window.fwdState.slip = parseFloat(val) || 0;
+        const el = document.getElementById('fwd-val-slip');
+        if (el) el.textContent = window.fwdState.slip.toFixed(2) + ' km';
+        solveKinematicStep();
+        fwdRender();
+    };
+
+    window.fwdStepSlip = function(delta) {
+        const st = window.fwdState;
+        st.slip = Math.max(0, Math.min(st.maxSlip, +(st.slip + delta).toFixed(2)));
+        const sl = document.getElementById('fwd-slider-slip');
+        if (sl) sl.value = st.slip;
+        fwdOnSlipInput(st.slip);
+    };
+
+    window.fwdSetSpeed = function(spd) {
+        window.fwdState.speed = spd;
+        [0.5, 1, 2].forEach(s => {
+            const b = document.getElementById('fwd-spd-' + s);
+            if (b) b.className = (s === spd) ? 'px-2 py-1 rounded bg-rose-600 text-white' : 'px-2 py-1 rounded text-slate-400 hover:text-white';
+        });
+    };
+
+    function fwdStopPlay() {
+        const st = window.fwdState;
+        st.playing = false;
+        if (st.rafId) { cancelAnimationFrame(st.rafId); st.rafId = null; }
+        fwdSyncPlayButtons();
+    }
+
+    function fwdSyncPlayButtons() {
+        const st = window.fwdState;
+        const isRo = isRoLang();
+        const hdr = document.getElementById('fwd-btn-play-hdr');
+        const bot = document.getElementById('fwd-btn-play-bot');
+        if (hdr) {
+            hdr.className = st.playing
+                ? 'bg-amber-600 hover:bg-amber-500 text-white px-3 py-1 rounded-lg text-xs font-bold flex items-center space-x-1.5 shadow transition-all'
+                : 'bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1 rounded-lg text-xs font-bold flex items-center space-x-1.5 shadow transition-all';
+            hdr.innerHTML = st.playing
+                ? `<i class="fa-solid fa-pause text-[10px]"></i><span>${isRo ? 'Pauză' : 'Pause'}</span>`
+                : `<i class="fa-solid fa-play text-[10px]"></i><span>${isRo ? 'Pornește' : 'Play'}</span>`;
+        }
+        if (bot) {
+            bot.className = st.playing
+                ? 'bg-amber-600 hover:bg-amber-500 text-white px-3 py-1.5 rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow transition-all flex-shrink-0'
+                : 'bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow transition-all flex-shrink-0';
+            bot.innerHTML = st.playing
+                ? `<i class="fa-solid fa-pause text-[10px]"></i><span>${isRo ? 'Pauză' : 'Pause'}</span>`
+                : `<i class="fa-solid fa-play text-[10px]"></i><span>${isRo ? 'Pornește' : 'Play'}</span>`;
+        }
+    }
+
+    window.fwdTogglePlay = function() {
+        const st = window.fwdState;
+        if (st.playing) { fwdStopPlay(); return; }
+        if (st.slip >= st.maxSlip - 0.05) {
+            st.slip = 0;
+            st.lastAutoGrowthSlip = 0;
+        }
+        st.playing = true;
+        st.lastTs = performance.now();
+        fwdSyncPlayButtons();
+
+        const loop = (ts) => {
+            if (!st.playing) return;
+            const dt = Math.min(0.05, (ts - st.lastTs) / 1000);
+            st.lastTs = ts;
+            st.slip = Math.min(st.maxSlip, st.slip + dt * 0.65 * st.speed);
+            const sl = document.getElementById('fwd-slider-slip');
+            if (sl) sl.value = st.slip;
+            const valEl = document.getElementById('fwd-val-slip');
+            if (valEl) valEl.textContent = st.slip.toFixed(2) + ' km';
+
+            solveKinematicStep();
+
+            const autoG = document.getElementById('fwd-chk-autogrowth')?.checked;
+            if (autoG && st.slip - st.lastAutoGrowthSlip >= 1.1) {
+                st.lastAutoGrowthSlip = 0;
+                fwdAddGrowthStratum(true);
+            } else {
+                fwdRender();
+            }
+
+            if (st.slip >= st.maxSlip) { fwdStopPlay(); return; }
+            st.rafId = requestAnimationFrame(loop);
+        };
+        st.rafId = requestAnimationFrame(loop);
+    };
+
+    window.fwdOnAlgoChange = function(algo) {
+        window.fwdState.algo = algo;
+        if (algo === 'trishear' && window.fwdState.activeFault.length !== 3) fwdSetFaultTemplate('blind_ramp');
+        else if (algo === 'inclined_shear' && window.fwdState.activeFault.length < 4) fwdSetFaultTemplate('listric');
+        else if (algo === 'fault_parallel' && window.fwdState.activeFault.length < 3) fwdSetFaultTemplate('ramp_flat');
+        solveKinematicStep();
+        fwdSyncUI();
+        fwdRender();
+    };
+
+    window.fwdSetSense = function(sense) {
+        window.fwdState.sense = sense;
+        solveKinematicStep();
+        fwdSyncUI();
+        fwdRender();
+    };
+
+    window.fwdOnAlgoParam = function() {
+        const st = window.fwdState;
+        st.psRatio = parseFloat(document.getElementById('fwd-slider-ps')?.value || 2.0);
+        st.triAngleDeg = parseInt(document.getElementById('fwd-slider-triang')?.value || 60, 10);
+        st.shearAngleDeg = parseInt(document.getElementById('fwd-slider-shearang')?.value || 22, 10);
+        st.detWidthKm = parseFloat(document.getElementById('fwd-slider-detw')?.value || 11.0);
+        st.detFolds = parseInt(document.getElementById('fwd-slider-detn')?.value || 1, 10);
+        fwdSyncUI();
+        solveKinematicStep();
+        fwdRender();
+    };
+
+    window.fwdAddStratum = function(pos) {
+        const st = window.fwdState;
+        const pool = [
+            { nameRo: 'Nisipuri Cuaternare', nameEn: 'Quaternary Sands', age: 'Quaternary', hex: '#f9f97f', litho: 'sandstone', thick: 0.65 },
+            { nameRo: 'Calcare Recifale', nameEn: 'Reef Limestone', age: 'Jurassic', hex: '#80cfd8', litho: 'limestone', thick: 0.75 },
+            { nameRo: 'Gresii Permiene', nameEn: 'Permian Sandstone', age: 'Permian', hex: '#f04028', litho: 'sandstone', thick: 0.70 },
+            { nameRo: 'Argile Carbonifere', nameEn: 'Carboniferous Shale', age: 'Carboniferous', hex: '#67a599', litho: 'shale', thick: 0.65 }
+        ];
+        const pick = Object.assign({}, pool[st.strataSpec.length % pool.length]);
+        if (pos === 'top') st.strataSpec.push(pick);
+        else st.strataSpec.unshift(pick);
+        st.history = [];
+        st.slip = 0;
+        buildBaseMeshFromSpec();
+        solveKinematicStep();
+        renderStrataList();
+        renderHistoryList();
+        fwdSyncUI();
+        fwdRender();
+    };
+
+    window.fwdUpdateStratum = function(idx, key, val) {
+        const sp = window.fwdState.strataSpec[idx];
+        if (!sp) return;
+        sp[key] = (key === 'thick') ? parseFloat(val) : val;
+        window.fwdState.history = [];
+        buildBaseMeshFromSpec();
+        solveKinematicStep();
+        renderStrataList();
+        fwdRender();
+    };
+
+    window.fwdOpenStratumAgePicker = function(anchorEl, idx) {
+        const sp = window.fwdState.strataSpec[idx];
+        if (!sp || !window.ICSAgePicker) return;
+        const isRo = isRoLang();
+        window.ICSAgePicker.openPopover(anchorEl, {
+            selectedAge: sp.age,
+            isRo,
+            title: isRo ? 'Alege Vârsta Stratului (Scara ICS: Eon → Etaj)' : 'Choose Stratum Age (ICS Scale: Eon → Stage)',
+            onSelect: (unit) => {
+                if (!unit) return;
+                sp.age = unit.name_en || unit.id;
+                if (unit.hex) sp.hex = unit.hex;
+                const litDef = LITHO_DEFS[sp.litho];
+                const litRo = litDef ? litDef.ro : '';
+                const litEn = litDef ? litDef.en : '';
+                sp.nameRo = `${unit.name_ro || unit.name_en}${litRo ? ' (' + litRo + ')' : ''}`;
+                sp.nameEn = `${unit.name_en}${litEn ? ' (' + litEn + ')' : ''}`;
+                window.fwdState.history = [];
+                buildBaseMeshFromSpec();
+                solveKinematicStep();
+                renderStrataList();
+                fwdRender();
+            }
+        });
+    };
+
+    window.fwdRemoveStratum = function(idx) {
+        if (window.fwdState.strataSpec.length <= 2) return;
+        window.fwdState.strataSpec.splice(idx, 1);
+        window.fwdState.history = [];
+        buildBaseMeshFromSpec();
+        solveKinematicStep();
+        renderStrataList();
+        fwdRender();
+    };
+
+    function renderStrataList() {
+        const el = document.getElementById('fwd-strata-list');
+        if (!el) return;
+        const isRo = isRoLang();
+        const sortLbl = document.getElementById('fwd-lbl-sort-steno');
+        if (sortLbl) sortLbl.textContent = isRo ? 'Ordonează Superpoziție (GTS 2020)' : 'Sort by Superposition (GTS 2020)';
+        const spec = window.fwdState.strataSpec;
+        const rows = [];
+        for (let i = spec.length - 1; i >= 0; i--) {
+            const s = spec[i];
+            const gtsInfo = window.StratLib ? window.StratLib.getEnrichedInfo(s.age) : null;
+            const ageDisplay = gtsInfo ? (isRo ? (gtsInfo.name_ro || gtsInfo.name_en) : gtsInfo.name_en) : (s.age || '');
+            const ageSpan = gtsInfo ? gtsInfo.age_interval : '';
+            const gtsTip = gtsInfo
+                ? `${gtsInfo.name_en} (${gtsInfo.age_interval})${gtsInfo.characteristic_lithologies ? ' | ' + gtsInfo.characteristic_lithologies : ''}${gtsInfo.major_events ? ' | ★ ' + gtsInfo.major_events : ''}`.replace(/"/g, '&quot;')
+                : '';
+            const lithoOpts = Object.keys(LITHO_DEFS).map(k =>
+                `<option value="${k}" ${s.litho === k ? 'selected' : ''}>${isRo ? LITHO_DEFS[k].ro : LITHO_DEFS[k].en}</option>`
+            ).join('');
+            rows.push(`
+                <div class="bg-slate-900 border border-slate-800 rounded-lg p-1.5 flex items-center justify-between gap-1.5 text-[10px]" title="${gtsTip}">
+                    <input type="color" value="${s.hex}" onchange="fwdUpdateStratum(${i},'hex',this.value)" class="w-5 h-5 rounded border border-slate-700 bg-transparent cursor-pointer flex-shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="font-bold text-slate-200 truncate">${isRo ? s.nameRo : s.nameEn}</span>
+                            <button type="button" onclick="fwdOpenStratumAgePicker(this, ${i})" class="px-1.5 py-0.5 rounded bg-slate-950 hover:bg-indigo-950/80 border border-indigo-500/45 text-[9px] font-semibold text-indigo-300 flex items-center gap-1 flex-shrink-0 transition-all" title="${isRo ? 'Alege vârsta din arborele ICS (Eon → Etaj)' : 'Pick age from ICS hierarchy (Eon → Stage)'}">
+                                <span class="w-2 h-2 rounded-sm flex-shrink-0 border border-white/25" style="background-color:${gtsInfo ? gtsInfo.hex : s.hex}"></span>
+                                <span class="max-w-[74px] truncate">${ageDisplay || 'ICS'}</span>
+                                <span class="text-[8px] opacity-75">▾</span>
+                            </button>
+                        </div>
+                        <div class="flex items-center space-x-1 mt-0.5">
+                            <select onchange="fwdUpdateStratum(${i},'litho',this.value)" class="bg-slate-950 border border-slate-700 rounded px-1 py-0.5 text-[9.5px] text-slate-300">${lithoOpts}</select>
+                            <input type="range" min="0.35" max="1.4" step="0.05" value="${s.thick}" oninput="fwdUpdateStratum(${i},'thick',this.value)" class="w-14 accent-amber-500 h-1 cursor-pointer">
+                            <span class="font-mono text-amber-300 text-[9px]">${s.thick.toFixed(2)}km</span>
+                            ${ageSpan ? `<span class="text-[8px] font-mono text-slate-400 ml-auto truncate">${ageSpan}</span>` : ''}
+                        </div>
+                    </div>
+                    <button onclick="fwdRemoveStratum(${i})" class="text-slate-500 hover:text-rose-400 p-1"><i class="fa-solid fa-trash-can text-[10px]"></i></button>
+                </div>
+            `);
+        }
+        el.innerHTML = rows.join('');
+        renderFwdStructuralAdvisor();
+    }
+
+    function renderFwdStructuralAdvisor() {
+        const el = document.getElementById('fwd-structural-advisor');
+        if (!el || !window.StratLib) return;
+        const st = window.fwdState;
+        const isRo = isRoLang();
+        const adv = window.StratLib.analyzeStructure({
+            module: 'forward2d',
+            strataBottomToTop: (st.strataSpec || []).map(s => ({
+                name: isRo ? s.nameRo : s.nameEn,
+                age: s.age,
+                litho: s.litho
+            })),
+            structureType: st.preset || st.algo,
+            faultRegime: st.sense === 'normal' ? 'normal' : (st.algo === 'detachment' ? 'anticline' : 'reverse'),
+            slip: st.slip || 0,
+            isPreset: true,
+            foldShortening: st.algo === 'detachment' ? 30 : 0,
+            lang: isRo ? 'ro' : 'en'
+        });
+        el.innerHTML = `
+            <div class="flex items-center justify-between gap-1">
+                <span class="font-bold text-indigo-300 uppercase tracking-wider text-[9.5px] flex items-center space-x-1">
+                    <i class="fa-solid fa-compass-drafting"></i>
+                    <span>${isRo ? 'Consilier Structural AI (GTS 2020)' : 'AI Structural Advisor (GTS 2020)'}</span>
+                </span>
+                <span class="px-1.5 py-0.5 rounded text-[8.5px] font-bold ${adv.superpositionValid ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'}">
+                    ${adv.superpositionValid ? (isRo ? '✓ Superpoziție OK' : '✓ Superposition OK') : (isRo ? '⚠ Inversiune' : '⚠ Inversion')}
+                </span>
+            </div>
+            <div class="space-y-0.5 text-[9.5px] text-slate-300 leading-snug">
+                ${adv.diagnostics.slice(0, 2).map(d => `<div>• ${d}</div>`).join('')}
+                ${adv.lithoNotes.slice(0, 1).map(l => `<div class="text-teal-300/95">• ${l}</div>`).join('')}
+                ${adv.events.slice(0, 1).map(e => `<div class="text-purple-300/90 truncate" title="${e.replace(/"/g, '&quot;')}">★ ${e}</div>`).join('')}
+            </div>
+        `;
+    }
+
+    window.fwdSortStrataByAge = function() {
+        if (!window.StratLib || !window.fwdState || !window.fwdState.strataSpec) return;
+        window.fwdState.strataSpec = window.StratLib.sortStratigraphically(window.fwdState.strataSpec, s => s.age, false);
+        buildBaseMeshFromSpec();
+        solveKinematicStep();
+        renderStrataList();
+        fwdRender();
+    };
+
+    function renderHistoryList() {
+        const el = document.getElementById('fwd-history-list');
+        if (!el) return;
+        const isRo = isRoLang();
+        const hist = window.fwdState.history || [];
+        let html = `<div class="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-400 flex items-center justify-between">
+            <span>0. ${isRo ? 'Strate orizontale inițiale' : 'Initial horizontal strata'}</span>
+            <span class="font-mono text-[9px] text-emerald-400">OK</span>
+        </div>`;
+        hist.forEach((h, idx) => {
+            html += `<div class="px-2 py-1 rounded bg-indigo-950/40 border border-indigo-500/30 text-indigo-200 flex items-center justify-between">
+                <span class="truncate">${idx + 1}. ${isRo ? h.labelRo : h.labelEn}</span>
+                <span class="font-mono text-[9px] text-indigo-300">${isRo ? 'Fixat' : 'Committed'}</span>
+            </div>`;
+        });
+        el.innerHTML = html;
+    }
+
+    function fwdSyncUI() {
+        const st = window.fwdState;
+        const isRo = isRoLang();
+        const algoSel = document.getElementById('fwd-select-algo');
+        if (algoSel) algoSel.value = st.algo;
+
+        const algoLabels = isRo ? {
+            fault_parallel: 'CURGERE PARALELĂ',
+            trishear: 'TRISHEAR (P/S)',
+            inclined_shear: 'FORFECARE ÎNCLINATĂ',
+            detachment: 'CUTĂ DE DEZLIPIRE'
+        } : {
+            fault_parallel: 'FAULT-PARALLEL FLOW',
+            trishear: 'TRISHEAR (P/S)',
+            inclined_shear: 'INCLINED SHEAR',
+            detachment: 'DETACHMENT FOLD'
+        };
+        const badge = document.getElementById('sbx-algo-badge');
+        if (badge) badge.textContent = algoLabels[st.algo] || st.algo.toUpperCase();
+
+        document.getElementById('fwd-params-trishear')?.classList.toggle('hidden', st.algo !== 'trishear');
+        document.getElementById('fwd-params-shear')?.classList.toggle('hidden', st.algo !== 'inclined_shear');
+        document.getElementById('fwd-params-detachment')?.classList.toggle('hidden', st.algo !== 'detachment');
+        if (typeof renderFwdStructuralAdvisor === 'function') renderFwdStructuralAdvisor();
+        document.getElementById('fwd-fault-templates-wrap')?.classList.toggle('hidden', st.algo === 'detachment');
+
+        const bRev = document.getElementById('fwd-btn-sense-rev');
+        const bNorm = document.getElementById('fwd-btn-sense-norm');
+        if (bRev && bNorm) {
+            bRev.className = (st.sense === 'reverse')
+                ? 'py-1.5 px-2 rounded-lg border border-rose-500 bg-rose-600/25 text-white font-bold text-[11px] flex items-center justify-center space-x-1 transition-all'
+                : 'py-1.5 px-2 rounded-lg border border-slate-800 bg-slate-900 text-slate-400 hover:text-white font-bold text-[11px] flex items-center justify-center space-x-1 transition-all';
+            bNorm.className = (st.sense === 'normal')
+                ? 'py-1.5 px-2 rounded-lg border border-sky-500 bg-sky-600/25 text-white font-bold text-[11px] flex items-center justify-center space-x-1 transition-all'
+                : 'py-1.5 px-2 rounded-lg border border-slate-800 bg-slate-900 text-slate-400 hover:text-white font-bold text-[11px] flex items-center justify-center space-x-1 transition-all';
+        }
+
+        const setT = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+        setT('fwd-val-slip', st.slip.toFixed(2) + ' km');
+        setT('fwd-val-ps', st.psRatio.toFixed(1));
+        setT('fwd-val-triang', st.triAngleDeg + '°');
+        const shLbl = st.shearAngleDeg === 0
+            ? '0° (Vertical)'
+            : ((st.shearAngleDeg > 0 ? '+' : '') + st.shearAngleDeg + '° ' + (st.shearAngleDeg > 0 ? (isRo ? '(Antitetic)' : '(Antithetic)') : (isRo ? '(Sintetic)' : '(Synthetic)')));
+        setT('fwd-val-shearang', shLbl);
+        setT('fwd-val-detw', st.detWidthKm.toFixed(1) + ' km');
+        setT('fwd-val-detn', String(st.detFolds));
+
+        const sPs = document.getElementById('fwd-slider-ps'); if (sPs) sPs.value = st.psRatio;
+        const sTa = document.getElementById('fwd-slider-triang'); if (sTa) sTa.value = st.triAngleDeg;
+        const sSa = document.getElementById('fwd-slider-shearang'); if (sSa) sSa.value = st.shearAngleDeg;
+        const sDw = document.getElementById('fwd-slider-detw'); if (sDw) sDw.value = st.detWidthKm;
+        const sDn = document.getElementById('fwd-slider-detn'); if (sDn) sDn.value = st.detFolds;
+
+        ['fault_bend', 'trishear', 'listric_rollover', 'inversion', 'detachment_fold', 'duplex'].forEach(pid => {
+            const btn = document.getElementById('fwd-pre-' + pid);
+            if (!btn) return;
+            btn.className = (pid === st.preset)
+                ? 'p-2 rounded-lg bg-rose-600/20 border border-rose-500 text-left hover:bg-rose-600/30 transition-all'
+                : 'p-2 rounded-lg bg-slate-900 border border-slate-800 text-left hover:border-slate-600 transition-all';
+        });
+        fwdSyncPlayButtons();
+    }
+
+    window.fwdExportPNG = function() {
+        const canvas = document.getElementById('fwd-canvas');
+        if (!canvas) return;
+        const a = document.createElement('a');
+        a.download = `Forward2D_${window.fwdState.algo}_${window.fwdState.slip.toFixed(2)}km.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+    };
+
+    window.syncSandboxLanguage = function() {
+        const isRo = isRoLang();
+        const setT = (id, ro, en) => { const e = document.getElementById(id); if (e) e.textContent = isRo ? ro : en; };
+        setT('sbx-modal-title', 'Modelare Kinematică 2D — Secțiuni Geologice', 'Forward 2D — Structural Kinematic Modelling');
+        setT('sbx-modal-subtitle',
+            'Algoritmi cinematici echilibrați pe arie (Rampă–Palier, Trishear, Forfecare Înclinată, Dezlipire) + Istoric Multi-Pas & Editare Falie',
+            'Area-balanced kinematic algorithms (Fault-Parallel, Trishear, Inclined Shear, Detachment) + Multi-Step History & Live Fault Editing');
+        setT('fwd-lbl-undo', 'Anulează', 'Undo');
+        setT('fwd-lbl-reset', 'Resetează', 'Reset');
+        setT('fwd-hud-slip-lbl', 'Deplasare falie:', 'Fault Slip:');
+        setT('fwd-hud-area-lbl', 'Bilanț Arie (ΔA):', 'Area Balance (ΔA):');
+        setT('fwd-hud-step-lbl', 'Istoric:', 'History:');
+        setT('fwd-lbl-chk-kin', 'Con Trishear / Plane Axiale', 'Trishear Cone / Axial Planes');
+        setT('fwd-lbl-chk-strain', 'Markeri & Elipse Deformare', 'Strain Ellipses');
+        setT('fwd-lbl-chk-litho', 'Hașuri Litologice', 'Lithology Patterns');
+        setT('fwd-lbl-chk-nodes', 'Noduri Falie (Trage)', 'Fault Nodes (Drag)');
+        setT('fwd-canvas-tip',
+            'Trage nodurile portocalii ale faliei direct pe secțiune pentru a modifica geometria rampei / palierului!',
+            'Drag the orange fault nodes directly on the cross-section to reshape ramp / flat geometry!');
+        setT('fwd-lbl-btn-growth', '+ Strat Creștere', '+ Growth Strata');
+        setT('fwd-lbl-btn-erode', 'Erodează', 'Erode');
+        setT('fwd-lbl-btn-commit', 'Fixează Pasul', 'Commit Step');
+        setT('fwd-sec1-title', '1. Scenarii Clasice', '1. Classic Forward Presets');
+        setT('fwd-pre-t-fb', '1. Cută Rampă–Palier', '1. Fault-Bend Fold');
+        setT('fwd-pre-d-fb', 'Palier–Rampă–Palier (Suppe)', 'Flat–Ramp–Flat (Suppe)');
+        setT('fwd-pre-t-tri', '2. Cută de Propagare', '2. Trishear (Propagation)');
+        setT('fwd-pre-d-tri', 'Falie oarbă + con forfecare', 'Blind fault + shear cone');
+        setT('fwd-pre-t-lis', '3. Falie Listrică & Rulare', '3. Listric Fault & Rollover');
+        setT('fwd-pre-d-lis', 'Forfecare înclinată + Strate creștere', 'Inclined Shear + Growth Strata');
+        setT('fwd-pre-t-inv', '4. Inversiune Tectonică', '4. Tectonic Inversion');
+        setT('fwd-pre-d-inv', 'Graben sin-rift → Compresiune', 'Syn-rift graben → Compression');
+        setT('fwd-pre-t-det', '5. Cută de Dezlipire (Sare)', '5. Detachment Fold (Salt)');
+        setT('fwd-pre-d-det', 'Cută de dezlipire echilibrată', 'Area-balanced salt fold');
+        setT('fwd-pre-t-dup', '6. Duplex / Imbricare', '6. Duplex / Imbricate');
+        setT('fwd-pre-d-dup', 'Multi-falie pe 2 pași', '2-step multi-fault stack');
+        setT('fwd-sec2-title', '2. Algoritm Kinematic & Falie', '2. Kinematic Algorithm & Fault');
+        setT('fwd-lbl-algo-sel', 'Algoritm Kinematic:', 'Kinematic Algorithm:');
+        setT('fwd-opt-fp', 'Curgere Paralelă cu Falia (Cută Rampă–Palier / Suppe)', 'Fault-Parallel Flow (Fault-Bend Fold / Suppe)');
+        setT('fwd-opt-tri', 'Trishear (Cută de Propagare / Erslev)', 'Trishear (Fault-Propagation Fold / Erslev)');
+        setT('fwd-opt-shear', 'Forfecare Înclinată (Falie Listrică / Verrall)', 'Simple / Inclined Shear (Listric Rollover / Verrall)');
+        setT('fwd-opt-detachment', 'Cută de Dezlipire pe Sare (Epard)', 'Detachment Fold (Salt Detachment / Epard)');
+        setT('fwd-lbl-sense-rev', 'Compresiune (Inversă)', 'Compression (Reverse)');
+        setT('fwd-lbl-sense-norm', 'Distensiune (Normală)', 'Extension (Normal)');
+        setT('fwd-lbl-ps', 'Raport Propagare / Alunecare (P/S):', 'Propagation / Slip Ratio (P/S):');
+        setT('fwd-lbl-triang', 'Unghi Apical Con Trishear (2φ):', 'Trishear Apical Angle (2φ):');
+        setT('fwd-lbl-shearang', 'Unghi Forfecare (α, 0° = Vertical):', 'Shear Angle (α, 0° = Vertical):');
+        setT('fwd-lbl-detw', 'Lățime Zonă Cutată (km):', 'Folded Zone Width (km):');
+        setT('fwd-lbl-detn', 'Număr Anticlinale:', 'Number of Anticlines:');
+        setT('fwd-lbl-ftpl', 'Geometrie Falie Activă (editează nodurile pe secțiune):', 'Active Fault Geometry (drag nodes on canvas):');
+        setT('fwd-tpl-ramp', 'Rampă–Palier', 'Ramp–Flat');
+        setT('fwd-tpl-blind', 'Falie Oarbă', 'Blind Fault');
+        setT('fwd-tpl-listric', 'Listrică', 'Listric');
+        setT('fwd-tpl-planar', 'Plană 60°', 'Planar 60°');
+        setT('fwd-tpl-shift-w', '← Mută V', '← Shift W');
+        setT('fwd-tpl-shift-e', 'Mută E →', 'Shift E →');
+        const closeBtn = document.getElementById('fwd-btn-close');
+        if (closeBtn) closeBtn.title = isRo ? 'Închide fereastra de Modelare 2D' : 'Close Forward 2D modal';
+        setT('fwd-lbl-symbols', 'Semne Convenționale', 'Map Symbols');
+        setT('fwd-lbl-guide', 'Ghid Modul', 'Module Guide');
+        setT('fwd-lbl-mirror', 'Oglindește Vergența Faliei (Stânga ↔ Dreapta)', 'Mirror Fault Vergence (Left ↔ Right)');
+
+        // Tooltip-uri bilingve RO / EN pentru fiecare control din Forward 2D
+        const setTip = (id, ro, en) => { const e = document.getElementById(id); if (e) e.title = isRo ? ro : en; };
+        setTip('fwd-btn-symbols', 'Deschide catalogul complet de Semne Convenționale (SR 3414 / IGR ↔ Internațional FGDC / ISO)', 'Open complete Map Symbols catalog (SR 3414 / IGR ↔ International FGDC / ISO)');
+        setTip('fwd-btn-guide', 'Deschide ghidul rapid al algoritmilor cinematici Forward 2D', 'Open the Forward 2D kinematic modelling quick guide');
+        setTip('fwd-btn-step', 'Avansează alunecarea pe falie cu +0.25 km', 'Advance fault slip incrementally by +0.25 km');
+        setTip('fwd-btn-undo', 'Revine la pasul fixat anterior (păstrează geometria și slip-ul)', 'Restore the previous committed step (geometry & slip)');
+        setTip('fwd-btn-png', 'Exportă secțiunea geologică curentă ca imagine PNG', 'Export the current geological cross-section as PNG');
+        setTip('fwd-btn-reset', 'Resetează întreg modelul la preset-ul curent neformat', 'Reset the model back to the initial undeformed state');
+        setTip('fwd-btn-play-bot', 'Pornește sau pune pe pauză animația continuă de alunecare', 'Play or pause continuous fault-slip animation');
+        setTip('fwd-spd-0.5', 'Viteză animație 0.5× (lent, pentru analiza detaliată)', 'Animation speed 0.5× (slow, for detailed inspection)');
+        setTip('fwd-spd-1', 'Viteză animație 1× (standard)', 'Animation speed 1× (standard)');
+        setTip('fwd-spd-2', 'Viteză animație 2× (rapid)', 'Animation speed 2× (fast)');
+        setTip('fwd-slider-slip', 'Controlează manual deplasarea (slip) pe falia activă în km', 'Manually control active fault slip displacement in km');
+        setTip('fwd-btn-growth', 'Depune un strat sin-tectonic (Growth Strata) în zonele coborâte', 'Deposit a syn-tectonic growth stratum in subsided basins');
+        setTip('fwd-btn-erode', 'Erodează culmile deasupra nivelului de bază (discordanță unghiulară)', 'Erode uplifted crests above base level (angular unconformity)');
+        setTip('fwd-btn-commit', 'Fixează deformarea curentă în istoric pentru un nou pas sau inversiune', 'Commit current deformation to history for multi-step or inversion');
+        setTip('fwd-chk-kin', 'Afișează sau ascunde conul Trishear și planele axiale de cutare', 'Show or hide Trishear cone and fold axial planes');
+        setTip('fwd-chk-strain', 'Afișează elipsele și markerii de deformare finită (strain)', 'Show finite strain ellipses and deformation markers');
+        setTip('fwd-chk-litho', 'Comută hașurile petrografice convenționale pe strate', 'Toggle conventional lithologic hatch patterns on layers');
+        setTip('fwd-chk-nodes', 'Afișează nodurile portocalii editabile ale faliei direct pe secțiune', 'Show draggable orange fault control nodes on the canvas');
+        setTip('fwd-pre-fault_bend', 'Încarcă scenariul Suppe: Fault-Parallel Flow pe rampă–palier', 'Load Suppe scenario: Fault-Parallel Flow on flat–ramp–flat');
+        setTip('fwd-pre-trishear', 'Încarcă scenariul Erslev: falie oarbă cu con Trishear (P/S)', 'Load Erslev scenario: blind thrust with Trishear shear cone (P/S)');
+        setTip('fwd-pre-listric_rollover', 'Încarcă falie normală listrică cu rollover și strate de creștere', 'Load listric normal fault with rollover anticline & growth strata');
+        setTip('fwd-pre-inversion', 'Încarcă scenariu în 2 faze: distensiune sin-rift urmată de compresiune', 'Load 2-phase scenario: syn-rift extension followed by compression');
+        setTip('fwd-pre-detachment_fold', 'Încarcă cută de dezlipire pe sare echilibrată pe arie (Epard)', 'Load area-balanced salt detachment fold (Epard & Groshong)');
+        setTip('fwd-pre-duplex', 'Încarcă duplex imbricat pe 2 falii succesive de șariaj', 'Load 2-step imbricate thrust duplex');
+        setTip('fwd-select-algo', 'Selectează algoritmul cinematic echilibrat pe arie', 'Select the area-balanced kinematic deformation algorithm');
+        setTip('fwd-btn-sense-rev', 'Regim de compresiune (falie inversă / șariaj)', 'Compression regime (reverse / thrust faulting)');
+        setTip('fwd-btn-sense-norm', 'Regim de distensiune (falie normală / extensie)', 'Extension regime (normal faulting)');
+        setTip('fwd-slider-ps', 'Raportul Propagare/Alunecare (P/S) al vârfului faliei Trishear', 'Trishear fault-tip Propagation-to-Slip (P/S) ratio');
+        setTip('fwd-slider-triang', 'Unghiul apical total (2φ) al zonei triunghiulare de forfecare', 'Total apical angle (2φ) of the triangular shear zone');
+        setTip('fwd-slider-shearang', 'Unghiul vectorilor de forfecare simplă în acoperiș (0° = vertical)', 'Inclined simple-shear vector angle in hanging wall (0° = vertical)');
+        setTip('fwd-slider-detw', 'Lățimea inițială a zonei cutate deasupra nivelului ductil de sare', 'Initial width of folded overburden above the ductile salt layer');
+        setTip('fwd-slider-detn', 'Numărul de anticlinale formate în zona de dezlipire', 'Number of detachment anticlines formed across the fold zone');
+        setTip('fwd-tpl-ramp', 'Aplică profilul clasic de șariaj palier–rampă–palier', 'Apply classic flat–ramp–flat thrust geometry');
+        setTip('fwd-tpl-blind', 'Aplică o falie oarbă cu vârf propagativ în adâncime', 'Apply a blind thrust fault terminating inside the strata');
+        setTip('fwd-tpl-listric', 'Aplică o falie curbată listrică care se aplatizează în adâncime', 'Apply a curved listric fault flattening with depth');
+        setTip('fwd-tpl-planar', 'Aplică o falie plană simplă înclinată la 60°', 'Apply a simple planar fault dipping at 60°');
+        setTip('fwd-tpl-shift-w', 'Deplasează întreaga falie activă spre Vest (−2.5 km)', 'Shift the active fault trajectory West (−2.5 km)');
+        setTip('fwd-tpl-shift-e', 'Deplasează întreaga falie activă spre Est (+2.5 km)', 'Shift the active fault trajectory East (+2.5 km)');
+        setTip('fwd-btn-mirror', 'Oglindește vergența și sensul de înclinare al faliei active', 'Mirror the dip direction and vergence of the active fault');
+        setTip('fwd-chk-autogrowth', 'Depune automat strate sin-tectonice progresive în timpul animației Play', 'Automatically deposit progressive growth strata during Play');
+        setTip('fwd-btn-add-top', 'Adaugă un strat sedimentar nou la partea superioară a coloanei', 'Add a new younger sedimentary layer at the top of the column');
+        setTip('fwd-btn-add-bot', 'Adaugă un strat mai vechi la baza coloanei stratigrafice', 'Add an older stratigraphic layer at the base of the column');
+        renderFwdGuideContent();
+        setT('fwd-sec3-title', '3. Istoric Geologic (Multi-Pas)', '3. Geological History (Multi-Step)');
+        setT('fwd-sec4-title', '4. Coloană Stratigrafică (IUGS / ICS)', '4. Stratigraphic Column (IUGS / ICS)');
+        setT('fwd-lbl-add-top', '+ Strat Sus (Nou)', '+ Layer Top (New)');
+        setT('fwd-lbl-add-bot', '+ Strat Bază', '+ Layer Base');
+        const slipLbl = document.getElementById('fwd-slip-slider-lbl');
+        if (slipLbl) slipLbl.innerHTML = `<i class="fa-solid fa-arrows-left-right text-rose-400 mr-1"></i>${isRo ? 'Alunecare Falie:' : 'Fault Slip:'}`;
+        const ag = document.getElementById('fwd-lbl-autogrowth');
+        if (ag) ag.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles text-amber-400 mr-1"></i>${isRo ? 'Depunere Automată Strate de Creștere' : 'Auto-Deposit Growth Strata (during Play)'}`;
+
+        renderStrataList();
+        renderHistoryList();
+        fwdSyncUI();
+        fwdRender();
+    };
+
+    function renderFwdGuideContent() {
+        const isRo = isRoLang();
+        const tEl = document.getElementById('fwd-guide-title');
+        const bEl = document.getElementById('fwd-guide-body');
+        const okEl = document.getElementById('fwd-guide-ok');
+        const xEl = document.getElementById('fwd-guide-close-x');
+        if (tEl) tEl.textContent = isRo ? 'Ghid Rapid — Modelare Kinematică 2D' : 'Quick Guide — Forward 2D (Kinematic Modelling)';
+        if (okEl) okEl.textContent = isRo ? 'Am înțeles' : 'Got it';
+        if (xEl) xEl.title = isRo ? 'Închide ghidul' : 'Close guide';
+        if (!bEl) return;
+        bEl.innerHTML = isRo ? `
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-1.5">
+                <div class="font-bold text-rose-300"><i class="fa-solid fa-diagram-project mr-1.5"></i>1. Cei 4 Algoritmi Cinematici Echilibrați pe Arie</div>
+                <ul class="list-disc pl-4 space-y-1 text-slate-300">
+                    <li><b>Curgere Paralelă cu Falia (Suppe):</b> Cută de rampă–palier cu conservarea lungimii și grosimii stratelor peste un șariaj în trepte.</li>
+                    <li><b>Trishear (Erslev):</b> Cută de propagare cu zonă triunghiulară de forfecare controlată de raportul <b>P/S</b> și unghiul apical <b>2φ</b>.</li>
+                    <li><b>Forfecare Înclinată (Verrall):</b> Deformare pe falii normale listrice cu anticlinal de rulare și unghi de forfecare <b>α</b> reglabil.</li>
+                    <li><b>Cută de Dezlipire (Epard):</b> Cută de dezlipire deasupra unui nivel ductil de sare, echilibrată pe arie și lungime de arc.</li>
+                </ul>
+            </div>
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-1.5">
+                <div class="font-bold text-amber-300"><i class="fa-solid fa-hand-pointer mr-1.5"></i>2. Editare Interactivă pe Secțiune &amp; Istoric Multi-Pas</div>
+                <ul class="list-disc pl-4 space-y-1 text-slate-300">
+                    <li><b>Trage nodurile portocalii</b> ale faliei direct pe secțiune pentru a modifica unghiul rampei, palierul sau vârful faliei oarbe în timp real.</li>
+                    <li>Folosește <b>Fixează Pasul</b> pentru a salva deformarea curentă în istoric, apoi schimbă sensul (<b>Distensiune → Compresiune</b>) pentru a simula <b>inversiune tectonică</b> sau un <b>duplex</b>. <b>Anulează</b> revine exact la pasul anterior fixat.</li>
+                </ul>
+            </div>
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-1.5">
+                <div class="font-bold text-emerald-300"><i class="fa-solid fa-scale-balanced mr-1.5"></i>3. Strate de Creștere, Litologii SR 3414 &amp; Bilanț Arie (ΔA%)</div>
+                <ul class="list-disc pl-4 space-y-1 text-slate-300">
+                    <li><b>+ Strat Creștere</b> și <b>Erodează</b> modelează sedimentarea sin-tectonică în bazine și discordanțele unghiulare de pe culmi.</li>
+                    <li><b>27 Litologii &amp; Semne Convenționale:</b> În Secțiunea 4 poți alege hașuri standard <b>SR 3414 / IGR / FGDC</b> (<i>gresie, calcar, dolomit, gips, sare gemă, granit γ, diorit δ, gabbro ω, gnais, micașist, marmură, cuarțit</i>), butonul <b>Semne Convenționale</b> deschide catalogul comparativ, iar <b>Tooltips: ON / OFF</b> activează/dezactivează global indiciile de pe butoane.</li>
+                    <li><b>Bilanț Arie (ΔA%):</b> Măsoară conservarea ariei materiale totale (Green/Stokes). Fără eroziune sau depunere, un model cinematic valid rămâne aproape de <b>0.0%</b> (±0.5%–1.0%).</li>
+                </ul>
+            </div>
+        ` : `
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-1.5">
+                <div class="font-bold text-rose-300"><i class="fa-solid fa-diagram-project mr-1.5"></i>1. Four Area-Balanced Kinematic Algorithms</div>
+                <ul class="list-disc pl-4 space-y-1 text-slate-300">
+                    <li><b>Fault-Parallel Flow (Suppe):</b> Step-wise <i>Fault-Bend Fold</i> over flat–ramp–flat thrusts conserving bed length and thickness.</li>
+                    <li><b>Trishear (Erslev):</b> <i>Fault-Propagation Fold</i> with a triangular shear zone controlled by <b>P/S</b> ratio and apical angle <b>2φ</b>.</li>
+                    <li><b>Simple / Inclined Shear (Verrall):</b> Hanging-wall deformation along listric faults producing a <b>rollover anticline</b> with tunable shear angle <b>α</b>.</li>
+                    <li><b>Detachment Fold (Epard):</b> Concentric cover folding above a ductile basal salt layer balanced for arc length and salt area.</li>
+                </ul>
+            </div>
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-1.5">
+                <div class="font-bold text-amber-300"><i class="fa-solid fa-hand-pointer mr-1.5"></i>2. Live Fault-Node Editing &amp; Multi-Step History</div>
+                <ul class="list-disc pl-4 space-y-1 text-slate-300">
+                    <li><b>Drag the orange fault nodes</b> directly on the cross-section to reshape ramp dip, flat depth, or blind-fault tip live.</li>
+                    <li>Use <b>Commit Step</b> to bake current deformation into history, then invert slip sense (<b>Extension → Compression</b>) to model <b>tectonic inversion</b> or a <b>duplex</b>. <b>Undo</b> restores the exact previous committed step.</li>
+                </ul>
+            </div>
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-1.5">
+                <div class="font-bold text-emerald-300"><i class="fa-solid fa-scale-balanced mr-1.5"></i>3. Growth Strata, Extended Lithologies &amp; Area Balance (ΔA%)</div>
+                <ul class="list-disc pl-4 space-y-1 text-slate-300">
+                    <li><b>+ Growth Strata</b> and <b>Erode</b> model syn-tectonic basin infill and angular unconformities across uplifted anticline crests.</li>
+                    <li><b>27 Standard Lithologies, Map Symbols &amp; Tooltips:</b> Section 4 includes <b>SR 3414 / IGR / FGDC</b> patterns (<i>sandstone, limestone, dolostone, gypsum, rock salt, granite γ, diorite δ, gabbro ω, gneiss, micaschist, marble, quartzite</i>); click <b>Map Symbols</b> for comparative reference and use <b>Tooltips: ON / OFF</b> in the header to enable or disable hover hints globally.</li>
+                    <li><b>Area Balance (ΔA%):</b> Tracks total Lagrangian material area conservation (Green/Stokes). Without erosion or deposition, a valid balanced model stays near <b>0.0%</b> (±0.5%–1.0%).</li>
+                </ul>
+            </div>
+        `;
+    }
+
+    window.fwdOpenGuide = function() {
+        renderFwdGuideContent();
+        const ov = document.getElementById('fwd-guide-overlay');
+        if (ov) ov.classList.remove('hidden');
+    };
+    window.fwdCloseGuide = function() {
+        const ov = document.getElementById('fwd-guide-overlay');
+        if (ov) ov.classList.add('hidden');
+    };
+
+    window.initSandboxExperiment = function() {
+        attachCanvasInteractions();
+        if (!window.fwdState.baseLayers || window.fwdState.baseLayers.length === 0) {
+            fwdLoadPreset('fault_bend');
+        } else {
+            solveKinematicStep();
+            fwdSyncUI();
+            fwdRender();
+        }
+        window.syncSandboxLanguage();
+    };
+
+    window.addEventListener('resize', () => {
+        const m = document.getElementById('sandbox-modal');
+        if (m && !m.classList.contains('hidden')) fwdRender();
+    });
+})();
+</script>

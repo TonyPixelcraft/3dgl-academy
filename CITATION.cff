@@ -1,0 +1,25 @@
+﻿cff-version: 1.2.0
+title: "3DGLAcademy: Interactive 3D Structural Geology, Kinematic Modelling, and Stratigraphic Virtual Laboratory"
+message: "3DGLAcademy is free for teaching and academic research. This is the current software citation (v4.1.0); the accompanying peer-reviewed journal article citation and DOI will be added as preferred-citation upon publication."
+type: software
+version: "4.1.0"
+date-released: "2026-12-09"
+license: MIT
+url: "https://www.3dgeologylab.com"
+authors:
+  - family-names: "Dumitriu"
+    given-names: "Tony - Cristian"
+    orcid: "https://orcid.org/0000-0001-6312-9221"
+    email: "tony.dumitriu@3dgeologylab.com"
+    affiliation: "\"Alexandru Ioan Cuza\" University of Iași, Faculty of Geography and Geology, Department of Geology"
+keywords:
+  - structural geology
+  - 3D geological modelling
+  - kinematic forward modelling
+  - geological mapping
+  - stratigraphy
+  - geoscience education
+  - conventional geological symbols
+  - SR 3414
+  - FGDC
+abstract: "3DGLAcademy (part of the 3D Geology Lab ecosystem) is an open-access, browser-native educational laboratory for structural geology, forward 2D area-balanced kinematic modelling, IUGS/ICS & regional stratigraphy, bilingual geological glossary, and comparative conventional map symbols (SR 3414 / IGR / FGDC / ISO 710)."

@@ -1,0 +1,254 @@
+{
+  "Mesozoic": {
+    "biosphere_en": "Age of Reptiles dominated by dinosaurs, pterosaurs, marine ichthyosaurs, plesiosaurs, and mosasaurs, alongside ammonites, belemnites, rudist bivalves, gymnosperm forests, and the origin of mammals, birds, and flowering plants (angiosperms).",
+    "biosphere_ro": "Era Reptilelor dominată de dinozauri, pterozauri și reptile marine (ihtiozauri, pleziozauri, mozauri), alături de amoniți, belemniți, bivalve rudiste, păduri de gimnosperme și apariția mamiferelor, păsărilor și plantelor cu flori (angiosperme).",
+    "paleoenvironment_en": "Breakup of the supercontinent Pangea into Laurasia and Gondwana, opening of the Atlantic and Tethys oceans, predominantly warm greenhouse climates with no polar ice caps, and high Cretaceous sea levels.",
+    "paleoenvironment_ro": "Fragmentarea supercontinentului Pangeea în Laurasia și Gondwana, deschiderea oceanelor Atlantic și Tethys, climat predominant cald de tip seră fără calote polare și niveluri eustatice foarte ridicate în Cretacic."
+  },
+  "Cretaceous": {
+    "biosphere_en": "Explosive radiation of flowering plants (angiosperms) and pollinating insects, peak diversity of sauropod, theropod, hadrosaur, and ceratopsian dinosaurs, giant rudist reef-builders, heteromorph ammonites, and planktonic foraminifera, ending in the K/Pg mass extinction.",
+    "biosphere_ro": "Radiația explozivă a plantelor cu flori (angiosperme) și a insectelor polenizatoare, diversitatea maximă a dinozaurilor sauropozi, teropozi, hadrozauri și ceratopsieni, recifii giganți cu rudiști, amoniții heteromorfi și foraminiferele planctonice, încheiată prin extincția în masă K/Pg.",
+    "paleoenvironment_en": "Extreme greenhouse warmth, extensive epicontinental chalk seas, major Oceanic Anoxic Events (OAEs) depositing organic-rich black shales, and Deccan Traps volcanism culminating in the Chicxulub impact at 66.0 Ma.",
+    "paleoenvironment_ro": "Climat de seră extrem de cald, mări epicontinentale întinse cu depuneri de cretă, Evenimente Anoxice Oceanice (OAE) majore cu șisturi negre bituminoase și vulcanismul Deccan Traps culminând cu impactul Chicxulub la 66,0 Ma."
+  },
+  "Upper Cretaceous": {
+    "biosphere_en": "Dominance of tyrannosaurids, hadrosaurs, ceratopsians, and titanosaurs on land, mosasaurs in epicontinental seas, inoceramid bivalves, rudist reefs, and keeled globotruncanid planktonic foraminifera.",
+    "biosphere_ro": "Dominanța tiranozauridelor, hadrozaurilor, ceratopsienilor și titanozaurilor pe uscat, a mozaurilor în mările epicontinentale, a bivalvelor inoceramide, recifilor cu rudiști și foraminiferelor planctonice globotruncanide carenate.",
+    "paleoenvironment_en": "Highest sea levels of the Phanerozoic flooding continental interiors (Western Interior Seaway, European chalk platforms), cooling gradually from the Cenomanian–Turonian thermal maximum toward the Maastrichtian.",
+    "paleoenvironment_ro": "Cele mai ridicate niveluri marine din Fanerozoic inundând interioarele continentale (Calea Marină Interioară de Vest, platformele de cretă europene), cu o răcire treptată de la maximul termic Cenomanian–Turonian spre Maastrichtian."
+  },
+  "Maastrichtian": {
+    "biosphere_en": "Final pre-extinction ecosystems featuring Tyrannosaurus, Triceratops, Edmontosaurus, giant pterosaurs (Quetzalcoatlus), mosasaurs, scaphitid/pachydiscid ammonites, and inoceramids right up to the K/Pg boundary crisis.",
+    "biosphere_ro": "Ultimele ecosisteme pre-extincție cu Tyrannosaurus, Triceratops, Edmontosaurus, pterozauri giganți (Quetzalcoatlus), mozauri, amoniți scafitizi/pahidiscizi și inoceramizi până la criza de la limita K/Pg.",
+    "paleoenvironment_en": "Late-Cretaceous sea-level regression and main Deccan Traps flood-basalt eruptions; GSSP defined at Tercis les Bains, France (72.2 Ma) using 12 biohorizons near the FAD of ammonite Pachydiscus neubergicus.",
+    "paleoenvironment_ro": "Regresiune marină în Cretacicul târziu și erupțiile principale ale bazaltelor de platou Deccan Traps; GSSP definit la Tercis les Bains, Franța (72,2 Ma) pe baza a 12 bioorizonturi aproape de apariția amonitului Pachydiscus neubergicus."
+  },
+  "Campanian": {
+    "biosphere_en": "Peak diversity of duck-billed hadrosaurs, horned ceratopsians, and tyrannosaurs in North America and Asia, alongside abundant planktonic foraminifera (Globotruncanita), belemnites, and inoceramids.",
+    "biosphere_ro": "Diversitate maximă a hadrozaurilor cu cioc de rață, a ceratopsienilor cu coarne și a tiranozaurilor în America de Nord și Asia, alături de foraminifere planctonice abundente (Globotruncanita), belemniți și inoceramizi.",
+    "paleoenvironment_en": "Broad epicontinental chalk seas and gradual late-Cretaceous oceanic cooling; provisional base (~83.6 Ma) placed near the extinction (LAD) of crinoid Marsupites testudinarius and base of Chron C33r.",
+    "paleoenvironment_ro": "Mări epicontinentale largi cu depuneri de cretă și răcire oceanică treptată; baza provizorie (~83,6 Ma) plasată aproape de dispariția (LAD) crinoidului Marsupites testudinarius și baza Cronului C33r."
+  },
+  "Santonian": {
+    "biosphere_en": "Diversification of early neoceratopsians and hadrosauroids, thriving Tethyan rudist–coral carbonate platforms, and widespread inoceramid bivalves (Platyceramus, Cladoceramus) and planktonic foraminifera.",
+    "biosphere_ro": "Diversificarea neoceratopsienilor și hadrozaurilor timpurii, platforme carbonatice tethysiene prospere cu rudiști și corali și bivalve inoceramide (Platyceramus, Cladoceramus) și foraminifere planctonice larg răspândite.",
+    "paleoenvironment_en": "End of the long Cretaceous Normal Polarity Superchron (C34n) near the Santonian–Campanian top; GSSP defined at Olazagutia, Spain (85.7 Ma) at the FAD of inoceramid bivalve Platyceramus undulatoplicatus.",
+    "paleoenvironment_ro": "Sfârșitul lungului Supercron Cretacic de Polaritate Normală (C34n) spre partea superioară a Santonianului; GSSP definit la Olazagutia, Spania (85,7 Ma) la prima apariție a bivalvei inoceramide Platyceramus undulatoplicatus."
+  },
+  "Coniacian": {
+    "biosphere_en": "Post-Turonian recovery of marine carbonate producers, rapid radiation of inoceramid bivalves (Cremnoceramus), early mosasaurs diversifying in shallow seaways, and angiosperm-dominated forests.",
+    "biosphere_ro": "Refacerea post-turoniană a producătorilor carbonatici marini, radiația rapidă a bivalvelor inoceramide (Cremnoceramus), diversificarea mozaurilor timpurii în mările epicontinentale și păduri dominate de angiosperme.",
+    "paleoenvironment_en": "Warm greenhouse conditions with high sea levels across European chalk basins and the Western Interior Seaway; provisional base (~89.8 Ma) defined by the FAD of inoceramid Cremnoceramus deformis erectus.",
+    "paleoenvironment_ro": "Condiții calde de seră cu niveluri marine ridicate în bazinele de cretă europene și Calea Marină Interioară de Vest; baza provizorie (~89,8 Ma) definită prin prima apariție a inoceramidului Cremnoceramus deformis erectus."
+  },
+  "Turonian": {
+    "biosphere_en": "Post-OAE2 recovery featuring collignoniceratid and mammitid ammonites, inoceramid bivalves (Mytiloides), burgeoning mosasaurs and plesiosaurs, and early radiation of modern eudicot flowering plants.",
+    "biosphere_ro": "Refacerea post-OAE2 cu amoniți colignoniceratizi și mamitizi, bivalve inoceramide (Mytiloides), expansiunea mozaurilor și pleziozaurilor și radiația timpurie a plantelor cu flori eudicotiledonate moderne.",
+    "paleoenvironment_en": "Peak Phanerozoic sea-surface temperatures and sea-level highstand following the Cenomanian–Turonian OAE2; GSSP defined at Pueblo, Colorado, USA (93.9 Ma) at the FAD of ammonite Watinoceras devonense.",
+    "paleoenvironment_ro": "Temperaturi oceanice de suprafață și nivel eustatic maxime în Fanerozoic după evenimentul anoxic OAE2; GSSP definit la Pueblo, Colorado, SUA (93,9 Ma) la prima apariție a amonitului Watinoceras devonense."
+  },
+  "Cenomanian": {
+    "biosphere_en": "Giant theropods (Spinosaurus, Carcharodontosaurus) and titanosaurs (Argentinosaurus), rapid spread of early angiosperms, rotaliporid planktonic foraminifera, and severe marine turnover at the terminal OAE2 Bonarelli Event.",
+    "biosphere_ro": "Teropozi giganți (Spinosaurus, Carcharodontosaurus) și titanozauri (Argentinosaurus), răspândirea rapidă a angiospermelor timpurii, foraminifere planctonice rotaliporide și criză marină majoră la Evenimentul Bonarelli (OAE2).",
+    "paleoenvironment_en": "Major marine transgression flooding continental shelves and intense submarine volcanism triggering OAE2 at the top; GSSP defined at Mont Risou, France (100.5 Ma) at the FAD of foraminifer Thalmanninella globotruncanoides.",
+    "paleoenvironment_ro": "Transgresiune marină majoră inundând platformele continentale și vulcanism submarin intens declanșând OAE2 la partea superioară; GSSP definit la Mont Risou, Franța (100,5 Ma) la apariția foraminiferului Thalmanninella globotruncanoides."
+  },
+  "Lower Cretaceous": {
+    "biosphere_en": "First appearance and early diversification of flowering plants (angiosperms), iguanodontian ornithopods, spinosaurids, feathered theropods and early birds (Jehol Biota), alongside Tethyan Urgonian rudist–coral reefs and calpionellids.",
+    "biosphere_ro": "Prima apariție și diversificarea timpurie a plantelor cu flori (angiosperme), ornitopode iguanodontiene, spinozauride, teropozi cu pene și păsări timpurii (Biota Jehol), alături de recifii urgonieni cu rudiști și corali și calpionele.",
+    "paleoenvironment_en": "Opening of the South Atlantic Ocean, massive Ontong Java and Paraná–Etendeka volcanic provinces, and major Oceanic Anoxic Events (OAE1a Selli Event and OAE1b).",
+    "paleoenvironment_ro": "Deschiderea Oceanului Atlantic de Sud, provinciile vulcanice masive Ontong Java și Paraná–Etendeka și Evenimente Anoxice Oceanice majore (OAE1a Evenimentul Selli și OAE1b)."
+  },
+  "Albian": {
+    "biosphere_en": "Radiation of modern-type planktonic foraminifera (hedbergellids, ticinellids), hoplitid and mortoniceratid ammonites, early angiosperms becoming ecologically prominent on land, and diverse pterosaurs and sauropods.",
+    "biosphere_ro": "Radiația foraminiferelor planctonice de tip modern (hedbergellide, ticinellide), a amoniților hoplitizi și mortoniceratizi, ascensiunea ecologică a angiospermelor pe uscat și diversitatea pterozaurilor și sauropozilor.",
+    "paleoenvironment_en": "Warming climate punctuated by anoxic sub-events (Kilian, Paquier, Urbino levels) within the Cretaceous Normal Superchron; GSSP defined at Col de Pré-Guittard, France (113.2 Ma) at the FAD of Microhedbergella renilaevis.",
+    "paleoenvironment_ro": "Climat în încălzire punctat de sub-evenimente anoxice (nivelele Kilian, Paquier, Urbino) în cadrul Supercronului Normal Cretacic; GSSP definit la Col de Pré-Guittard, Franța (113,2 Ma) la apariția lui Microhedbergella renilaevis."
+  },
+  "Aptian": {
+    "biosphere_en": "Peak development of Tethyan Urgonian rudist–orbitolinid carbonate platforms, early true flowering plants (Archaefructus), feathered dinosaurs and birds in the Jehol Biota, and deshayesitid ammonites.",
+    "biosphere_ro": "Dezvoltarea maximă a platformelor carbonatice urgoniane tethysiene cu rudiști și orbitolinide, primele plante cu flori adevărate (Archaefructus), dinozauri cu pene și păsări în Biota Jehol și amoniți deshayesitizi.",
+    "paleoenvironment_en": "Ontong Java Plateau eruptions triggering global Oceanic Anoxic Event OAE1a (Selli Event) and carbonate platform drowning; provisional base (~121.4 Ma) at the base of Chron M0r near the FAD of Deshayesites oglanlensis.",
+    "paleoenvironment_ro": "Erupțiile Platoului Ontong Java declanșând Evenimentul Anoxic Oceanic global OAE1a (Evenimentul Selli) și înecarea platformelor carbonatice; baza provizorie (~121,4 Ma) la baza Cronului M0r lângă apariția lui Deshayesites oglanlensis."
+  },
+  "Barremian": {
+    "biosphere_en": "Diversification of iguanodontians (Iguanodon), baryonychine spinosaurids, early enantiornithine birds, early angiosperm pollen, and heteromorph ancyloceratid ammonites.",
+    "biosphere_ro": "Diversificarea iguanodontienilor (Iguanodon), spinozauridelor barionihine, păsărilor enantiornitine timpurii, polenului timpuriu de angiosperme și amoniților heteromorfi ancyloceratizi.",
+    "paleoenvironment_en": "Warming greenhouse trend with widespread Wealden terrestrial–deltaic basins in NW Europe and Tethyan pelagic marl–limestone cycles; provisional base (~126.5 Ma) near the FAD of ammonite Taveraidiscus hugii.",
+    "paleoenvironment_ro": "Tendință de încălzire cu bazine terestre–deltaice extinse de tip Wealden în NV Europei și cicluri pelagice marnă–calcar în Tethys; baza provizorie (~126,5 Ma) aproape de apariția amonitului Taveraidiscus hugii."
+  },
+  "Hauterivian": {
+    "biosphere_en": "Radiation of neocomitid and crioceratitid heteromorph ammonites, abundant belemnites, marine crocodylomorphs and ichthyosaurs, and conifer–bennettitalean–fern terrestrial floras.",
+    "biosphere_ro": "Radiația amoniților heteromorfi neocomitizi și crioceratitizi, belemniți abundenți, crocodilomorfi marini și ihtiozauri și flore terestre cu conifere, bennettitale și ferigi.",
+    "paleoenvironment_en": "Marine transgression across European shelves and the Faraoni anoxic episode; GSSP defined at La Charce, SE France (132.6 Ma) at Bed 189 marking the FAD of the ammonite genus Acanthodiscus.",
+    "paleoenvironment_ro": "Transgresiune marină pe platformele europene și episodul anoxic Faraoni; GSSP definit la La Charce, SE Franței (132,6 Ma) la stratul 189 marcând prima apariție a genului de amoniți Acanthodiscus."
+  },
+  "Valanginian": {
+    "biosphere_en": "Diversification of olcostephanid and neocomitid ammonites, calpionellid microplankton (Calpionellites darderi), early tyrannosauroids and stegosaurs, and early placental/marsupial-line mammals.",
+    "biosphere_ro": "Diversificarea amoniților olcostephanizi și neocomitizi, microplanctonul cu calpionele (Calpionellites darderi), tiranozauroizii și stegozaurii timpurii și mamiferele timpurii din liniile placentare/marsupiale.",
+    "paleoenvironment_en": "Paraná–Etendeka flood basalts and the Weissert positive carbon isotope excursion with brief high-latitude cooling; provisional base (~137.05 Ma) near the FAD of calpionellid Calpionellites darderi.",
+    "paleoenvironment_ro": "Bazaltele de platou Paraná–Etendeka și excursia izotopică pozitivă a carbonului Weissert cu o scurtă răcire la latitudini înalte; baza provizorie (~137,05 Ma) aproape de apariția calpionelei Calpionellites darderi."
+  },
+  "Berriasian": {
+    "biosphere_en": "Transition from Jurassic to Cretaceous marine microplankton marked by the turnover from large calpionellids (Crassicollaria) to small orbicular Calpionella alpina, alongside berriasellid ammonites and Purbeckian coastal reptiles.",
+    "biosphere_ro": "Tranziția microplanctonului marin din Jurasic în Cretacic marcată de trecerea de la calpionele mari (Crassicollaria) la forme mici orbiculare Calpionella alpina, alături de amoniți berriasellizi și reptile costiere purbeckiene.",
+    "paleoenvironment_en": "Relatively low eustatic sea level with widespread Purbeck–Wealden lagoonal/lacustrine facies in NW Europe and pelagic limestones in Tethys; provisional base (143.1 Ma) at the FAD of Calpionella alpina.",
+    "paleoenvironment_ro": "Nivel eustatic relativ scăzut cu faciesuri lagunare/lacustre Purbeck–Wealden în NV Europei și calcare pelagice în Tethys; baza provizorie (143,1 Ma) la apariția lui Calpionella alpina."
+  },
+  "Jurassic": {
+    "biosphere_en": "Golden age of giant sauropod dinosaurs (Brachiosaurus, Diplodocus), stegosaurs, allosaurs, the earliest bird (Archaeopteryx), pterosaurs, ichthyosaurs, plesiosaurs, and rapid ammonite and coccolithophore radiation.",
+    "biosphere_ro": "Epoca de aur a dinozaurilor sauropozi giganți (Brachiosaurus, Diplodocus), stegozaurilor, alozaurilor, a primei păsări (Archaeopteryx), pterozaurilor, ihtiozaurilor, pleziozaurilor și radiația rapidă a amoniților și coccolitoforidelor.",
+    "paleoenvironment_en": "Rifting of Pangea opening the Central Atlantic and Tethys oceans, warm humid greenhouse climates, widespread shallow epicontinental seas, and major pelagic carbonate and black-shale deposition.",
+    "paleoenvironment_ro": "Riftuirea Pangeei deschizând Atlanticul Central și Oceanul Tethys, climat cald și umed de tip seră, mări epicontinentale întinse și depuneri majore de carbonate pelagice și șisturi negre."
+  },
+  "Upper Jurassic": {
+    "biosphere_en": "Peak giant sauropods, stegosaurs, and theropods (Morrison and Tendaguru faunas), Archaeopteryx in Solnhofen lagoons, diverse perisphinctid and oppeliid ammonites, sponge–microbial reefs, and early calpionellids.",
+    "biosphere_ro": "Apogeul sauropozilor giganți, stegozaurilor și teropozilor (faunele Morrison și Tendaguru), Archaeopteryx în lagunele Solnhofen, amoniți perisphinctizi și opeliizi diverși, recifi cu spongieri și primele calpionele.",
+    "paleoenvironment_en": "High global sea levels flooding Europe into an archipelago of carbonate platforms and pelagic basins, with marked Tethyan vs. Boreal faunal provincialism.",
+    "paleoenvironment_ro": "Niveluri marine globale ridicate transformând Europa într-un arhipelag de platforme carbonatice și bazine pelagice, cu un provincialism faunistic pronunțat între domeniile Tethysian și Boreal."
+  },
+  "Tithonian": {
+    "biosphere_en": "Iconic Solnhofen lagoon fauna (Archaeopteryx lithographica, Compsognathus, Rhamphorhynchus), giant marine pliosaurs, Tethyan ammonites (Hybonoticeras), and early planktonic calpionellids (Crassicollaria).",
+    "biosphere_ro": "Fauna celebră a lagunei Solnhofen (Archaeopteryx lithographica, Compsognathus, Rhamphorhynchus), pliozauri marini giganți, amoniți tethysieni (Hybonoticeras) și primele calpionele planctonice (Crassicollaria).",
+    "paleoenvironment_en": "Aridification and late-Jurassic regression creating hypersaline lagoons (Purbeck/Solnhofen) and pelagic Rosso Ammonitico/Maiolica limestones; provisional base (~149.2 Ma) near the FAD of ammonite Hybonoticeras hybonotum.",
+    "paleoenvironment_ro": "Aridizare și regresiune în Jurasicul târziu generând lagune hipersaline (Purbeck/Solnhofen) și calcare pelagice Rosso Ammonitico/Maiolica; baza provizorie (~149,2 Ma) aproape de apariția amonitului Hybonoticeras hybonotum."
+  },
+  "Kimmeridgian": {
+    "biosphere_en": "Thriving giant sauropods (Diplodocus, Camarasaurus, Brachiosaurus), Stegosaurus, Allosaurus, abundant marine ichthyosaurs and plesiosaurs, and pictoniid/aulacostephanid ammonites.",
+    "biosphere_ro": "Sauropozi giganți prosperi (Diplodocus, Camarasaurus, Brachiosaurus), Stegosaurus, Allosaurus, ihtiozauri și pleziozauri marini abundenți și amoniți pictoniizi/aulacostephanizi.",
+    "paleoenvironment_en": "High sea levels and organic-rich marine clay deposition (Kimmeridge Clay source rocks) across NW Europe; provisional base (~154.8 Ma) at Flodigarry, Scotland, marked by the FAD of Sub-Boreal ammonite Pictonia flodigarriensis.",
+    "paleoenvironment_ro": "Niveluri marine ridicate și depunerea argilelor marine bogate în materie organică (roci-mamă Kimmeridge Clay) în NV Europei; baza provizorie (~154,8 Ma) la Flodigarry, Scoția, marcată de apariția amonitului Pictonia flodigarriensis."
+  },
+  "Oxfordian": {
+    "biosphere_en": "Expansion of siliceous sponge and coral reefs across the northern Tethyan shelf, diverse cardioceratid and perisphinctid ammonites, belemnites, and early stegosaurs and ankylosaurs.",
+    "biosphere_ro": "Expansiunea recifilor cu spongieri silicioși și corali pe șelful nord-tethysian, amoniți cardioceratizi și perisphinctizi diverși, belemniți și stegozauri și anchilozauri timpurii.",
+    "paleoenvironment_en": "Major marine transgression and mid-Oxfordian carbon isotope excursion; provisional base (~161.5 Ma) in SE France near the FAD of ammonite Brightia thuouxensis (base of Quenstedtoceras mariae Zone).",
+    "paleoenvironment_ro": "Transgresiune marină majoră și excursie izotopică a carbonului în Oxfordianul mediu; baza provizorie (~161,5 Ma) în SE Franței aproape de apariția amonitului Brightia thuouxensis (baza Zonei Quenstedtoceras mariae)."
+  },
+  "Middle Jurassic": {
+    "biosphere_en": "Rapid diversification of giant eusauropod dinosaurs, megalosaurid theropods, early stegosaurs, docodont and dryolestid mammals, and rock-forming calcareous nannoplankton (coccolithophores).",
+    "biosphere_ro": "Diversificarea rapidă a dinozaurilor eusauropozi giganți, a teropozilor megalozaurizi, a stegozaurilor timpurii, a mamiferelor docodonte și driolestide și a nannoplanctonului calcaros (coccolitoforide).",
+    "paleoenvironment_en": "Continued rifting of the Central Atlantic and opening of the Hispanic Corridor linking Tethys and the Pacific, with extensive oolitic carbonate platforms.",
+    "paleoenvironment_ro": "Continuarea riftuirii Atlanticului Central și deschiderea Coridorului Hispanic între Tethys și Pacific, cu platforme carbonatice oolitice extinse."
+  },
+  "Callovian": {
+    "biosphere_en": "Abundant kosmoceratid, macrocephalitid, and hecticoceratid ammonites, giant marine pliosaurs (Liopleurodon), ichthyosaurs (Ophthalmosaurus), and diverse Middle Jurassic theropods and sauropods.",
+    "biosphere_ro": "Amoniți kosmoceratizi, macrocefalitizi și hecticoceratizi abundenți, pliozauri marini giganți (Liopleurodon), ihtiozauri (Ophthalmosaurus) și teropozi și sauropozi diverși.",
+    "paleoenvironment_en": "Widespread marine transgression (Oxford Clay) and brief late-Callovian cooling; provisional base (~165.3 Ma) near the FAD of kosmoceratid ammonite Kepplerites (base of Macrocephalites herveyi Zone).",
+    "paleoenvironment_ro": "Transgresiune marină extinsă (Argila de Oxford) și scurtă răcire în Callovianul târziu; baza provizorie (~165,3 Ma) aproape de apariția amonitului kosmoceratid Kepplerites (baza Zonei Macrocephalites herveyi)."
+  },
+  "Bathonian": {
+    "biosphere_en": "Diversification of early tyrannosauroids (Proceratosaurus), megalosaurs, cetiosaurid sauropods, early mammals, and parkinsoniid/zigzagiceratid ammonites.",
+    "biosphere_ro": "Diversificarea tiranozauroizilor timpurii (Proceratosaurus), megalozaurilor, sauropozilor cetiozaurizi, mamiferelor timpurii și a amoniților parkinsoniizi/zigzagiceratizi.",
+    "paleoenvironment_en": "Shallow tropical carbonate lagoons and oolitic shoals across NW Europe (Great Oolite); GSSP defined at Ravin du Bès, SE France (168.2 Ma) at the FAD of ammonite Gonolkites convergens.",
+    "paleoenvironment_ro": "Lagune carbonatice tropicale puțin adânci și bancuri oolitice în NV Europei (Great Oolite); GSSP definit la Ravin du Bès, SE Franței (168,2 Ma) la prima apariție a amonitului Gonolkites convergens."
+  },
+  "Bajocian": {
+    "biosphere_en": "Major radiation of stephanoceratid and sonniniid ammonites, scleractinian coral reefs, belemnites, and early eusauropods.",
+    "biosphere_ro": "Radiație majoră a amoniților stephanoceratizi și sonniniizi, a recifilor de corali scleractinieni, belemniților și eusauropozilor timpurii.",
+    "paleoenvironment_en": "Opening of the Viking Corridor linking Arctic and Tethyan seas and marine transgression; GSSP defined at Cabo Mondego, Portugal (170.9 Ma) at the FAD of ammonite Hyperlioceras mundum.",
+    "paleoenvironment_ro": "Deschiderea Coridorului Viking între mările arctice și Tethys și transgresiune marină; GSSP definit la Cabo Mondego, Portugalia (170,9 Ma) la prima apariție a amonitului Hyperlioceras mundum."
+  },
+  "Aalenian": {
+    "biosphere_en": "Post-Toarcian recovery of graphoceratid and leioceratid ammonites, bivalves, brachiopods, and early Middle Jurassic sauropods and theropods.",
+    "biosphere_ro": "Refacerea post-toarciană a amoniților graphoceratizi și leioceratizi, a bivalvelor, brahiopodelor și a sauropozilor și teropozilor timpurii din Jurasicul Mediu.",
+    "paleoenvironment_en": "Stabilizing marine oxygenation and shallowing carbonate ramps across Europe; GSSP defined at Fuentelsaz, Spain (174.7 Ma) at Bed FZ 107 marking the FAD of ammonite Leioceras opalinum.",
+    "paleoenvironment_ro": "Stabilizarea oxigenării marine și a rampelor carbonatice în Europa; GSSP definit la Fuentelsaz, Spania (174,7 Ma) la stratul FZ 107 marcând prima apariție a amonitului Leioceras opalinum."
+  },
+  "Lower Jurassic": {
+    "biosphere_en": "Post-Triassic ecological recovery and radiation of ammonites, belemnites, modern scleractinian corals, ichthyosaurs, plesiosaurs, early thyreophoran and sauropodomorph dinosaurs, and early mammaliaforms.",
+    "biosphere_ro": "Refacerea ecologică post-triasică și radiația amoniților, belemniților, coralilor scleractinieni moderni, ihtiozaurilor, pleziozaurilor, dinozaurilor tireofori și sauropodomorfi timpurii și a mamaliaformelor.",
+    "paleoenvironment_en": "Flooding of European epicontinental basins (Blue Lias, Posidonia Shale), Karoo–Ferrar flood basalts, and the severe Toarcian Oceanic Anoxic Event (T-OAE).",
+    "paleoenvironment_ro": "Inundarea bazinelor epicontinentale europene (Blue Lias, Șisturile cu Posidonia), bazaltele de platou Karoo–Ferrar și severul Eveniment Anoxic Oceanic Toarcian (T-OAE)."
+  },
+  "Toarcian": {
+    "biosphere_en": "Abundant dactylioceratid and hildoceratid ammonites, Posidonia paper-clams, marine ichthyosaurs and crocodiles (Stenopelix/Steneosaurus), interrupted by a sharp marine extinction during the T-OAE.",
+    "biosphere_ro": "Amoniți dactylioceratizi și hildoceratizi abundenți, bivalve Posidonia, ihtiozauri și crocodili marini (Steneosaurus), întrerupți de o extincție marină pronunțată în timpul T-OAE.",
+    "paleoenvironment_en": "Karoo–Ferrar volcanism triggering intense global warming (+5–7 °C) and widespread black-shale anoxia (T-OAE); GSSP defined at Peniche, Portugal (184.2 Ma) at the FAD of ammonite Dactylioceras simplex.",
+    "paleoenvironment_ro": "Vulcanismul Karoo–Ferrar declanșând încălzire globală intensă (+5–7 °C) și anoxie extinsă cu șisturi negre (T-OAE); GSSP definit la Peniche, Portugalia (184,2 Ma) la apariția amonitului Dactylioceras simplex."
+  },
+  "Pliensbachian": {
+    "biosphere_en": "Diverse eoderoceratid, amaltheid, and liparoceratid ammonites, abundant belemnites, brachiopods, crinoids, and early armored dinosaurs (Scelidosaurus).",
+    "biosphere_ro": "Amoniți eoderoceratizi, amaltheizi și liparoceratizi diverși, belemniți abundenți, brahiopode, crinoide și dinozauri cu armură timpurii (Scelidosaurus).",
+    "paleoenvironment_en": "Cooler late-Pliensbachian interval preceding the Toarcian warming; GSSP defined at Wine Haven, Robin Hood's Bay, UK (192.9 Ma) at Bed 73b marking the FAD of ammonite Bifericeras donovani.",
+    "paleoenvironment_ro": "Interval mai rece în Pliensbachianul târziu premergător încălzirii toarciene; GSSP definit la Wine Haven, Robin Hood's Bay, Marea Britanie (192,9 Ma) la stratul 73b marcând apariția amonitului Bifericeras donovani."
+  },
+  "Sinemurian": {
+    "biosphere_en": "Radiation of arietitid and echioceratid ammonites, classic Lyme Regis marine reptiles (Ichthyosaurus, Plesiosaurus), and early theropod dinosaurs (Dilophosaurus).",
+    "biosphere_ro": "Radiația amoniților arietitizi și echioceratizi, reptilele marine clasice de la Lyme Regis (Ichthyosaurus, Plesiosaurus) și dinozaurii teropozi timpurii (Dilophosaurus).",
+    "paleoenvironment_en": "Continued transgression of warm shallow seas across NW Europe depositing alternating limestone–shale sequences; GSSP defined at East Quantoxhead, UK (199.5 Ma) at the FAD of ammonite Vermiceras quantoxense.",
+    "paleoenvironment_ro": "Transgresiunea continuă a mărilor calde puțin adânci în NV Europei depunând alternanțe calcar–argilă; GSSP definit la East Quantoxhead, Marea Britanie (199,5 Ma) la apariția amonitului Vermiceras quantoxense."
+  },
+  "Hettangian": {
+    "biosphere_en": "Immediate post-Triassic recovery led by smooth psiloceratid ammonites (Psiloceras spelae), surviving bivalves, crocodylomorphs (Protosuchus), and early dinosaurs rising to ecological dominance.",
+    "biosphere_ro": "Refacerea imediată post-triasică condusă de amoniții psiloceratizi netezi (Psiloceras spelae), bivalve supraviețuitoare, crocodilomorfi (Protosuchus) și dinozaurii timpurii ce preiau dominația ecologică.",
+    "paleoenvironment_en": "Recovery from end-Triassic CAMP volcanism, ocean acidification, and negative carbon isotope excursion; GSSP defined at Kuhjoch, Austria (201.4 Ma) at the FAD of ammonite Psiloceras spelae tirolicum.",
+    "paleoenvironment_ro": "Revenirea după vulcanismul CAMP de la sfârșitul Triasicului, acidificarea oceanică și excursia izotopică negativă a carbonului; GSSP definit la Kuhjoch, Austria (201,4 Ma) la apariția amonitului Psiloceras spelae tirolicum."
+  },
+  "Triassic": {
+    "biosphere_en": "Post-Permian biotic recovery and origin of dinosaurs, pterosaurs, true mammals, crocodylomorphs, ichthyosaurs, plesiosaurs, modern scleractinian corals, and ceratitid ammonoids, ending in the end-Triassic mass extinction.",
+    "biosphere_ro": "Refacerea biotică post-permiană și originea dinozaurilor, pterozaurilor, mamiferelor adevărate, crocodilomorfilor, ihtiozaurilor, pleziozaurilor, coralilor scleractinieni moderni și a amonoizilor ceratitizi, încheiată prin extincția de la sfârșitul Triasicului.",
+    "paleoenvironment_en": "Intact supercontinent Pangea with extreme continental seasonality, monsoonal megaclimate, arid red-bed interiors, and initial Central Atlantic rifting (CAMP) at the Triassic–Jurassic boundary.",
+    "paleoenvironment_ro": "Supercontinentul Pangeea intact cu sezonalitate continentală extremă, megaclimat musonic, interioare aride cu strate roșii și riftuirea inițială a Atlanticului Central (CAMP) la limita Triasic–Jurasic."
+  },
+  "Upper Triassic": {
+    "biosphere_en": "Emergence and early diversification of dinosaurs (Coelophysis, Plateosaurus), pterosaurs, mammaliaforms (Morganucodon), giant ichthyosaurs (Shonisaurus), and Tethyan Dachstein megalodontid–coral reefs.",
+    "biosphere_ro": "Apariția și diversificarea timpurie a dinozaurilor (Coelophysis, Plateosaurus), pterozaurilor, mamaliaformelor (Morganucodon), ihtiozaurilor giganți (Shonisaurus) și a recifilor tethysieni Dachstein cu megalodontide și corali.",
+    "paleoenvironment_en": "Punctuated by the Carnian Pluvial Episode (humid pulse and coal/amber formation) followed by aridification and massive CAMP flood volcanism in the late Rhaetian.",
+    "paleoenvironment_ro": "Punctat de Episodul Pluvial Carnian (puls umed cu formare de cărbuni și chihlimbar) urmat de aridizare și vulcanismul masiv CAMP în Rhaetianul târziu."
+  },
+  "Rhaetian": {
+    "biosphere_en": "Late-Triassic reefs, choristoceratid ammonites, Rhaetavicula contorta bivalves, early sauropodomorph and theropod dinosaurs, culminating in the severe end-Triassic extinction of conodonts and most ammonoids.",
+    "biosphere_ro": "Recifi din Triasicul târziu, amoniți choristoceratizi, bivalve Rhaetavicula contorta, dinozauri sauropodomorfi și teropozi timpurii, culminând cu extincția severă de la sfârșitul Triasicului a conodontelor și majorității amonoizilor.",
+    "paleoenvironment_en": "Marine transgression across European basins followed by Central Atlantic Magmatic Province (CAMP) eruptions; provisional base (~205.7 Ma) near the FAD of conodont Misikella posthernsteini.",
+    "paleoenvironment_ro": "Transgresiune marină în bazinele europene urmată de erupțiile Provinciei Magmatice Central-Atlantice (CAMP); baza provizorie (~205,7 Ma) aproape de apariția conodontului Misikella posthernsteini."
+  },
+  "Norian": {
+    "biosphere_en": "Rise of large prosauropod dinosaurs (Plateosaurus), phytosaurs, aetosaurs, early turtles (Proganochelys), and extensive Tethyan carbonate platforms with Halobia bivalves and megalodontids.",
+    "biosphere_ro": "Ascensiunea dinozaurilor prosauropozi mari (Plateosaurus), fitozaurilor, aetozaurilor, primelor broaște țestoase (Proganochelys) și a platformelor carbonatice tethysiene extinse cu bivalve Halobia și megalodontide.",
+    "paleoenvironment_en": "Longest stage of the Triassic (~21.6 Myr) with widespread Dolomia Principale / Dachstein peritidal carbonates; provisional base (~227.3 Ma) near the FAD of conodont Metapolygnathus parvus and bivalve Halobia austriaca.",
+    "paleoenvironment_ro": "Cel mai lung etaj al Triasicului (~21,6 Ma) cu carbonate peritidale extinse de tip Dolomia Principale / Dachstein; baza provizorie (~227,3 Ma) aproape de apariția conodontului Metapolygnathus parvus și a bivalvei Halobia austriaca."
+  },
+  "Carnian": {
+    "biosphere_en": "Earliest dinosaurs (Eoraptor, Herrerasaurus), early rhynchocephalians, modern conifers, and rapid radiation of scleractinian reefs and trachyceratid ammonoids.",
+    "biosphere_ro": "Primii dinozauri (Eoraptor, Herrerasaurus), rincocefalii timpurii, coniferele moderne și radiația rapidă a recifilor scleractinieni și a amonoizilor trachyceratizi.",
+    "paleoenvironment_en": "Wrangellia flood basalts triggering the Carnian Pluvial Episode (~234–232 Ma) of intense rainfall and terrestrial runoff; GSSP defined at Prati di Stuores, Dolomites, Italy (237.0 Ma; FAD of ammonite Daxatina canadensis).",
+    "paleoenvironment_ro": "Bazaltele de platou Wrangellia declanșând Episodul Pluvial Carnian (~234–232 Ma) cu precipitații intense; GSSP definit la Prati di Stuores, Dolomiți, Italia (237,0 Ma; apariția amonitului Daxatina canadensis)."
+  },
+  "Middle Triassic": {
+    "biosphere_en": "Full restoration of complex marine reef ecosystems (Tubiphytes, dasycladalean algae, diploporid carbonates), diverse ichthyosaurs, nothosaurs, and placodonts, and archosaur diversification on land.",
+    "biosphere_ro": "Restaurarea completă a ecosistemelor recifale marine complexe (Tubiphytes, alge dasycladale, carbonate cu diplopore), ihtiozauri, notozauri și placodonți diverși și diversificarea arhozaurilor pe uscat.",
+    "paleoenvironment_en": "Warm Tethyan carbonate platforms (Wetterstein, Schlern, Muschelkalk epicontinental sea) and active volcanic-arc tuff deposition in the Alpine–Carpathian realm.",
+    "paleoenvironment_ro": "Platforme carbonatice calde tethysiene (Wetterstein, Schlern, marea epicontinentală Muschelkalk) și depuneri active de tufuri vulcanice în domeniul Alpino-Carpatic."
+  },
+  "Ladinian": {
+    "biosphere_en": "Thriving Tethyan algal–sponge–coral reefs, marine reptiles of Monte San Giorgio (Mixosaurus, Tanystropheus, Ceresiosaurus), Daonella paper-clams, and protrachyceratid ammonoids.",
+    "biosphere_ro": "Recifi tethysieni prosperi cu alge, spongieri și corali, reptilele marine de la Monte San Giorgio (Mixosaurus, Tanystropheus, Ceresiosaurus), bivalve Daonella și amonoizi protrachyceratizi.",
+    "paleoenvironment_en": "Peak Middle Triassic carbonate platform growth and Pietra Verde volcaniclastic tuffs; GSSP defined at Bagolino, northern Italy (241.5 Ma) at the FAD of ammonite Eoprotrachyceras curionii.",
+    "paleoenvironment_ro": "Dezvoltarea maximă a platformelor carbonatice din Triasicul Mediu și a tufurilor vulcanoclastice Pietra Verde; GSSP definit la Bagolino, nordul Italiei (241,5 Ma) la apariția amonitului Eoprotrachyceras curionii."
+  },
+  "Anisian": {
+    "biosphere_en": "Reappearance of metazoan reefs, diversification of ceratitid ammonoids, brachiopods (Coenothyris), crinoids (Encrinus), and archosauromorph reptiles.",
+    "biosphere_ro": "Reapariția recifilor cu metazoare, diversificarea amonoizilor ceratitizi, a brahiopodelor (Coenothyris), crinoidelor (Encrinus) și a reptilelor arhozauriene.",
+    "paleoenvironment_en": "Sea-surface cooling (~4 °C) and ecosystem stabilization following Early Triassic extremes; provisional base (~247.2 Ma, with Deșli Caira in North Dobrogea, Romania as a key GSSP candidate) near the FAD of conodont Chiosella timorensis.",
+    "paleoenvironment_ro": "Răcirea apelor de suprafață (~4 °C) și stabilizarea ecosistemelor după extremele Triasicului Inferior; baza provizorie (~247,2 Ma, având Dealul Deșli Caira din Dobrogea de Nord, România drept candidat GSSP) aproape de apariția conodontului Chiosella timorensis."
+  },
+  "Lower Triassic": {
+    "biosphere_en": "Low-diversity post-extinction disaster faunas dominated by Lystrosaurus on land and Claraia bivalves, microgastropods, microbialites, and rapidly evolving conodonts and ammonoids in the oceans.",
+    "biosphere_ro": "Faune de dezastru cu diversitate scăzută post-extincție dominate de Lystrosaurus pe uscat și bivalve Claraia, microgastropode, microbialite și conodonte și amonoizi cu evoluție rapidă în oceane.",
+    "paleoenvironment_en": "Extreme greenhouse hothouse temperatures, widespread marine anoxia, absence of coal and metazoan reefs ('coal gap' and 'reef gap'), and intense chemical weathering.",
+    "paleoenvironment_ro": "Temperaturi extreme de tip hothouse, anoxie marină extinsă, absența cărbunilor și a recifilor cu metazoare ('lacuna cărbunilor' și 'lacuna recifilor') și alterare chimică intensă."
+  },
+  "Olenekian": {
+    "biosphere_en": "Rapid diversification of Smithian ammonoids and conodonts interrupted by the severe Smithian–Spathian biotic crisis, followed by Spathian recovery of early ichthyopterygians and marine ecosystems.",
+    "biosphere_ro": "Diversificarea rapidă a amonoizilor și conodontelor smithiene întreruptă de criza biotică severă Smithian–Spathian, urmată de refacerea spathiană a ihtiopterygiilor timpurii și a ecosistemelor marine.",
+    "paleoenvironment_en": "Extreme equatorial heat peak in the Smithian followed by sharp Spathian cooling and positive δ13C excursion; provisional base (~250.8 Ma, candidates at Chaohu, China and Mud, India) at the FAD of conodont Novispathodus waageni.",
+    "paleoenvironment_ro": "Vârf termic ecuatorial extrem în Smithian urmat de răcire bruscă în Spathian și excursie pozitivă δ13C; baza provizorie (~250,8 Ma, candidați la Chaohu, China și Mud, India) la apariția conodontului Novispathodus waageni."
+  },
+  "Induan": {
+    "biosphere_en": "Immediate aftermath of the end-Permian 'Great Dying' (~90% marine species lost); dominated by opportunistic Lystrosaurus dicynodonts, lycopsid spore spikes, stromatolites, and Claraia bivalves.",
+    "biosphere_ro": "Urmările imediate ale 'Marii Extincții' de la sfârșitul Permianului (~90% din speciile marine dispărute); dominat de dicinodonții oportuniști Lystrosaurus, sporii de licopside, stromatolite și bivalve Claraia.",
+    "paleoenvironment_en": "Siberian Traps flood volcanism, extreme hypercapnia, ocean acidification, and a sharp negative δ13C excursion; GSSP defined at Meishan, South China (251.9 Ma) at Bed 27c marking the FAD of conodont Hindeodus parvus.",
+    "paleoenvironment_ro": "Vulcanismul de platou Siberian Traps, hipercapnie extremă, acidificarea oceanelor și o excursie negativă bruscă δ13C; GSSP definit la Meishan, China de Sud (251,9 Ma) la stratul 27c marcând apariția conodontului Hindeodus parvus."
+  }
+}

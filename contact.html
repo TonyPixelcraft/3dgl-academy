@@ -1,0 +1,398 @@
+﻿<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Despre, Citare &amp; Contact — PhD Eng. Lecturer Tony - Cristian Dumitriu | 3DGLAcademy</title>
+    <link rel="icon" type="image/jpeg" href="./3dgl-academy-logo.jpg">
+    <link rel="apple-touch-icon" href="./3dgl-academy-logo.jpg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Antet -->
+    <header class="bg-slate-900/95 border-b border-slate-800 px-4 py-3 flex justify-between items-center shadow-lg sticky top-0 z-40 backdrop-blur">
+        <div class="flex items-center space-x-3">
+            <a href="index.html" class="flex-shrink-0 hover:scale-105 transition-transform" title="3DGLAcademy">
+                <img src="./3dgl-academy-logo.jpg" onerror="this.onerror=null;this.src='./3dglacademy-logo.svg'" alt="3DGL Academy Logo" class="w-9 h-9 rounded-xl object-cover shadow-md">
+            </a>
+            <div>
+                <div class="flex items-center space-x-2">
+                    <h1 id="contact-page-title" class="text-sm sm:text-base font-extrabold tracking-wide text-white leading-tight">Despre, Citare &amp; Contact</h1>
+                    <span class="bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 text-[9px] font-mono px-1.5 py-0.5 rounded font-bold">3DGLAcademy v4.1.0</span>
+                </div>
+                <p id="contact-page-sub" class="text-[10px] text-slate-400">PhD Eng. Lecturer Tony - Cristian Dumitriu • 3D Geology Lab</p>
+            </div>
+        </div>
+
+        <div class="flex items-center space-x-2">
+            <div class="flex bg-slate-950 p-0.5 rounded-lg border border-slate-800 text-[10px] font-bold">
+                <button onclick="setContactLang('ro')" id="contact-lang-ro" class="px-2.5 py-1 rounded bg-indigo-600 text-white transition-all">RO</button>
+                <button onclick="setContactLang('en')" id="contact-lang-en" class="px-2.5 py-1 rounded text-slate-400 hover:text-white transition-all">EN</button>
+            </div>
+            <a href="index.html" class="bg-slate-800 hover:bg-indigo-600 text-slate-200 hover:text-white border border-slate-700 hover:border-indigo-500 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-1.5 transition-all">
+                <i class="fa-solid fa-arrow-left text-[11px]"></i>
+                <span id="contact-back-label">Înapoi la 3DGLAcademy</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Conținut Principal -->
+    <main class="flex-1 max-w-5xl w-full mx-auto p-4 sm:p-8 space-y-6">
+
+        <!-- 1. Hero Brand & Ecosystem Banner -->
+        <section class="rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900 via-slate-900/95 to-indigo-950/40 p-5 sm:p-6 shadow-xl flex flex-col md:flex-row items-center md:items-start gap-5">
+            <img src="./3dgl-academy-logo.jpg" onerror="this.onerror=null;this.src='./3dglacademy-logo.svg'" alt="3DGL Academy Logo" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover shadow-lg flex-shrink-0 border border-indigo-500/30">
+            <div class="flex-1 text-center md:text-left space-y-2">
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">3DGLAcademy</h2>
+                    <span id="hero-ecosystem-badge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">Ecosistemul 3D Geology Lab</span>
+                    <span id="hero-free-badge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">100% Gratuit &amp; Open-Access</span>
+                </div>
+                <p id="hero-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    Laborator virtual interactiv de geologie structurală, modelare kinematică 2D, stratigrafie și cartografie geologică — creat pentru studenți, cadre didactice și cercetători, fără instalare și fără cont.
+                </p>
+                <div class="pt-1 flex flex-wrap items-center justify-center md:justify-start gap-2">
+                    <a href="https://www.3dgeologylab.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-all shadow">
+                        <i class="fa-solid fa-globe text-[11px]"></i>
+                        <span>www.3dgeologylab.com</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[9px] opacity-80"></i>
+                    </a>
+                    <a href="#cite-section" class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 text-xs font-bold transition-all">
+                        <i class="fa-solid fa-quote-left text-[10px]"></i>
+                        <span id="btn-jump-cite">Cum să citezi 3DGLAcademy</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Author Credentials & Academic Profiles -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Stânga: Autor, Afiliere & Emailuri -->
+            <div class="lg:col-span-7 rounded-2xl border border-slate-800 bg-slate-900/80 p-5 space-y-4 shadow-lg">
+                <div class="flex items-center space-x-2 border-b border-slate-800 pb-3">
+                    <i class="fa-solid fa-user-graduate text-indigo-400 text-base"></i>
+                    <h3 id="sec-author-title" class="text-sm font-bold uppercase tracking-wider text-white">Autor &amp; Afiliere Academică</h3>
+                </div>
+
+                <div class="space-y-1.5">
+                    <div class="text-base sm:text-lg font-extrabold text-white">PhD Eng. Lecturer Tony - Cristian Dumitriu</div>
+                    <div class="text-xs sm:text-sm text-cyan-300 font-semibold">„Alexandru Ioan Cuza” University of Iași</div>
+                    <div id="author-affil-sub" class="text-xs text-slate-300">Facultatea de Geografie și Geologie • Departamentul de Geologie</div>
+                </div>
+
+                <!-- Emailuri de Contact -->
+                <div class="space-y-2 pt-1">
+                    <div id="sec-emails-label" class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Emailuri de Contact</div>
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2 bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2">
+                            <a href="mailto:tony.dumitriu@3dgeologylab.com" class="text-xs text-indigo-300 hover:text-indigo-200 font-mono truncate flex items-center gap-2">
+                                <i class="fa-regular fa-envelope text-indigo-400"></i>
+                                <span>tony.dumitriu@3dgeologylab.com</span>
+                            </a>
+                            <button type="button" onclick="copyText('tony.dumitriu@3dgeologylab.com', this)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-semibold flex-shrink-0 transition-colors">
+                                <i class="fa-regular fa-copy mr-1"></i><span class="js-copy-lbl">Copiază</span>
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2">
+                            <a href="mailto:tony.dumitriu@uaic.ro" class="text-xs text-cyan-300 hover:text-cyan-200 font-mono truncate flex items-center gap-2">
+                                <i class="fa-solid fa-building-columns text-cyan-400"></i>
+                                <span>tony.dumitriu@uaic.ro</span>
+                            </a>
+                            <button type="button" onclick="copyText('tony.dumitriu@uaic.ro', this)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-semibold flex-shrink-0 transition-colors">
+                                <i class="fa-regular fa-copy mr-1"></i><span class="js-copy-lbl">Copiază</span>
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2">
+                            <a href="mailto:dtonycristian@yahoo.com" class="text-xs text-slate-300 hover:text-white font-mono truncate flex items-center gap-2">
+                                <i class="fa-regular fa-envelope text-slate-400"></i>
+                                <span>dtonycristian@yahoo.com</span>
+                            </a>
+                            <button type="button" onclick="copyText('dtonycristian@yahoo.com', this)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-semibold flex-shrink-0 transition-colors">
+                                <i class="fa-regular fa-copy mr-1"></i><span class="js-copy-lbl">Copiază</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dreapta: Profiluri Academice & Cercetare -->
+            <div class="lg:col-span-5 rounded-2xl border border-slate-800 bg-slate-900/80 p-5 space-y-3.5 shadow-lg">
+                <div class="flex items-center space-x-2 border-b border-slate-800 pb-3">
+                    <i class="fa-solid fa-id-badge text-emerald-400 text-base"></i>
+                    <h3 id="sec-profiles-title" class="text-sm font-bold uppercase tracking-wider text-white">Profiluri Academice</h3>
+                </div>
+
+                <div class="grid grid-cols-1 gap-2">
+                    <a href="https://orcid.org/0000-0001-6312-9221" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-950/90 hover:bg-slate-800/90 border border-slate-800 hover:border-lime-500/50 transition-all group">
+                        <div class="flex items-center space-x-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-lime-500/15 text-lime-400 flex items-center justify-center font-extrabold text-xs">iD</span>
+                            <div>
+                                <div class="text-xs font-bold text-white group-hover:text-lime-300">ORCID</div>
+                                <div class="text-[10px] font-mono text-slate-400">0000-0001-6312-9221</div>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-500 group-hover:text-lime-300"></i>
+                    </a>
+
+                    <a href="https://scholar.google.ro/citations?user=CsS7Gj0AAAAJ" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-950/90 hover:bg-slate-800/90 border border-slate-800 hover:border-sky-500/50 transition-all group">
+                        <div class="flex items-center space-x-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center"><i class="fa-solid fa-graduation-cap text-xs"></i></span>
+                            <div>
+                                <div class="text-xs font-bold text-white group-hover:text-sky-300">Google Scholar</div>
+                                <div class="text-[10px] font-mono text-slate-400">user=CsS7Gj0AAAAJ</div>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-500 group-hover:text-sky-300"></i>
+                    </a>
+
+                    <a href="https://www.scopus.com/authid/detail.uri?authorId=56922010800" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-950/90 hover:bg-slate-800/90 border border-slate-800 hover:border-orange-500/50 transition-all group">
+                        <div class="flex items-center space-x-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-orange-500/15 text-orange-400 flex items-center justify-center font-extrabold text-xs">SC</span>
+                            <div>
+                                <div class="text-xs font-bold text-white group-hover:text-orange-300">Scopus</div>
+                                <div class="text-[10px] font-mono text-slate-400">Author ID: 56922010800</div>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-500 group-hover:text-orange-300"></i>
+                    </a>
+
+                    <a href="https://www.webofscience.com/wos/author/record/AAP-4673-2021" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-950/90 hover:bg-slate-800/90 border border-slate-800 hover:border-purple-500/50 transition-all group">
+                        <div class="flex items-center space-x-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-purple-500/15 text-purple-400 flex items-center justify-center font-extrabold text-[10px]">WoS</span>
+                            <div>
+                                <div class="text-xs font-bold text-white group-hover:text-purple-300">Web of Science</div>
+                                <div class="text-[10px] font-mono text-slate-400">ResearcherID: AAP-4673-2021</div>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-500 group-hover:text-purple-300"></i>
+                    </a>
+
+                    <a href="https://www.researchgate.net/profile/Tony-Dumitriu?ev=hdr_xprf" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-950/90 hover:bg-slate-800/90 border border-slate-800 hover:border-teal-500/50 transition-all group">
+                        <div class="flex items-center space-x-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-teal-500/15 text-teal-400 flex items-center justify-center font-extrabold text-xs">RG</span>
+                            <div>
+                                <div class="text-xs font-bold text-white group-hover:text-teal-300">ResearchGate</div>
+                                <div class="text-[10px] font-mono text-slate-400">Tony-Dumitriu</div>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-500 group-hover:text-teal-300"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. How to Cite 3DGLAcademy (APA / BibTeX / RIS) -->
+        <section id="cite-section" class="rounded-2xl border border-amber-500/35 bg-slate-900/90 p-5 space-y-4 shadow-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-quote-left text-amber-400 text-base"></i>
+                    <h3 id="sec-cite-title" class="text-sm font-bold uppercase tracking-wider text-white">Cum să Citezi 3DGLAcademy (APA / BibTeX / RIS)</h3>
+                </div>
+                <div class="inline-flex bg-slate-950 p-1 rounded-lg border border-slate-800 text-[11px] font-bold self-start">
+                    <button type="button" onclick="setCiteFmt('apa')" id="cite-tab-apa" class="px-2.5 py-1 rounded-md bg-amber-500 text-slate-950 transition-all">APA 7th</button>
+                    <button type="button" onclick="setCiteFmt('bibtex')" id="cite-tab-bibtex" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition-all">BibTeX</button>
+                    <button type="button" onclick="setCiteFmt('ris')" id="cite-tab-ris" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition-all">RIS</button>
+                </div>
+            </div>
+
+            <p id="cite-notice" class="text-xs text-slate-300 leading-relaxed">
+                <b>3DGLAcademy</b> este oferit gratuit pentru educație universitară, lucrări practice și cercetare științifică. Dacă utilizezi aplicația sau hărțile geologice, secțiunile, coloanele stratigrafice ori legendele exportate într-un articol, teză, curs sau poster, te rugăm să citezi sursa de mai jos:
+            </p>
+
+            <div class="relative">
+                <pre id="cite-code-box" class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-[11.5px] font-mono text-amber-100 whitespace-pre-wrap break-words leading-relaxed pr-24"></pre>
+                <button type="button" id="btn-copy-cite" onclick="copyCurrentCitation(this)" class="absolute top-2.5 right-2.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-bold transition-all shadow">
+                    <i class="fa-regular fa-copy mr-1"></i><span id="btn-copy-cite-lbl">Copiază</span>
+                </button>
+            </div>
+
+            <div class="flex items-start space-x-2 text-[11px] text-amber-200/90 bg-amber-500/10 border border-amber-500/25 rounded-xl px-3 py-2">
+                <i class="fa-solid fa-book-journal-whills text-amber-400 mt-0.5 flex-shrink-0"></i>
+                <span id="cite-paper-note"><b>Notă:</b> Aceasta este citarea provizorie a aplicației software (v4.1.0). Citarea oficială și codul DOI ale articolului științific peer-reviewed asociat vor fi adăugate aici imediat după publicare.</span>
+            </div>
+        </section>
+
+        <!-- 4. License, Standards & Roadmap -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Licență & Standarde -->
+            <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 space-y-3 shadow-lg">
+                <div class="flex items-center space-x-2 border-b border-slate-800 pb-2.5">
+                    <i class="fa-solid fa-scale-balanced text-cyan-400 text-sm"></i>
+                    <h3 id="sec-lic-title" class="text-xs sm:text-sm font-bold uppercase tracking-wider text-white">Licență Open-Source &amp; Standarde</h3>
+                </div>
+                <ul id="sec-lic-list" class="text-xs text-slate-300 space-y-2 leading-relaxed list-disc pl-4"></ul>
+            </div>
+
+            <!-- Module Active & Roadmap Viitor -->
+            <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 space-y-3 shadow-lg">
+                <div class="flex items-center space-x-2 border-b border-slate-800 pb-2.5">
+                    <i class="fa-solid fa-road text-rose-400 text-sm"></i>
+                    <h3 id="sec-road-title" class="text-xs sm:text-sm font-bold uppercase tracking-wider text-white">Module Active &amp; Dezvoltări Viitoare</h3>
+                </div>
+                <ul id="sec-road-list" class="text-xs text-slate-300 space-y-2 leading-relaxed list-disc pl-4"></ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Autor -->
+    <footer class="px-4 py-2 border-t border-slate-900 bg-slate-950/90 flex flex-wrap justify-between items-center gap-2 flex-shrink-0">
+        <span class="text-[10px] text-slate-500">3DGLAcademy v4.1.0 • MIT License &amp; CC BY 4.0 • <a href="https://www.3dgeologylab.com" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline">www.3dgeologylab.com</a></span>
+        <span class="text-[10px] text-slate-500 tracking-wide font-medium">PhD Eng. Lecturer Tony - Cristian Dumitriu</span>
+    </footer>
+
+    <script>
+        let currentCiteFmt = 'apa';
+        let currentContactLang = 'ro';
+
+        const CITATIONS = {
+            apa: `Dumitriu, T.-C. (2026). 3DGLAcademy: Interactive 3D Structural Geology, Kinematic Modelling, and Stratigraphic Virtual Laboratory (Version 4.1.0) [Computer software]. 3D Geology Lab, Department of Geology, "Alexandru Ioan Cuza" University of Iași. https://www.3dgeologylab.com (ORCID: https://orcid.org/0000-0001-6312-9221)`,
+            bibtex: `@software{dumitriu2026_3dglacademy,
+  author       = {Dumitriu, Tony - Cristian},
+  title        = {{3DGLAcademy: Interactive 3D Structural Geology, Kinematic Modelling, and Stratigraphic Virtual Laboratory}},
+  year         = {2026},
+  version      = {4.1.0},
+  publisher    = {3D Geology Lab, "Alexandru Ioan Cuza" University of Iași},
+  url          = {https://www.3dgeologylab.com},
+  note         = {ORCID: 0000-0001-6312-9221}
+}`,
+            ris: `TY  - COMP
+AU  - Dumitriu, Tony - Cristian
+TI  - 3DGLAcademy: Interactive 3D Structural Geology, Kinematic Modelling, and Stratigraphic Virtual Laboratory
+PY  - 2026
+ET  - 4.1.0
+PB  - 3D Geology Lab, Department of Geology, "Alexandru Ioan Cuza" University of Iași
+UR  - https://www.3dgeologylab.com
+N1  - ORCID: https://orcid.org/0000-0001-6312-9221
+ER  - `
+        };
+
+        function setCiteFmt(fmt) {
+            currentCiteFmt = fmt;
+            const box = document.getElementById('cite-code-box');
+            if (box) box.textContent = CITATIONS[fmt] || CITATIONS.apa;
+            ['apa', 'bibtex', 'ris'].forEach(k => {
+                const btn = document.getElementById('cite-tab-' + k);
+                if (!btn) return;
+                btn.className = (k === fmt)
+                    ? 'px-2.5 py-1 rounded-md bg-amber-500 text-slate-950 transition-all'
+                    : 'px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition-all';
+            });
+        }
+
+        function copyText(str, btnEl) {
+            const done = () => {
+                if (!btnEl) return;
+                const orig = btnEl.innerHTML;
+                const okTxt = (currentContactLang === 'en') ? 'Copied!' : 'Copiat!';
+                btnEl.innerHTML = `<i class="fa-solid fa-check text-emerald-400 mr-1"></i>${okTxt}`;
+                setTimeout(() => { btnEl.innerHTML = orig; }, 1600);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(str).then(done).catch(() => fallbackCopy(str, done));
+            } else {
+                fallbackCopy(str, done);
+            }
+        }
+
+        function fallbackCopy(str, cb) {
+            const ta = document.createElement('textarea');
+            ta.value = str;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            if (cb) cb();
+        }
+
+        function copyCurrentCitation(btn) {
+            copyText(CITATIONS[currentCiteFmt] || CITATIONS.apa, btn);
+        }
+
+        function setContactLang(lang) {
+            const l = (lang === 'en') ? 'en' : 'ro';
+            currentContactLang = l;
+            const isRo = (l === 'ro');
+            try { localStorage.setItem('tectonolab_lang', l); } catch (e) {}
+            document.documentElement.lang = l;
+            document.title = isRo
+                ? 'Despre, Citare & Contact — PhD Eng. Lecturer Tony - Cristian Dumitriu | 3DGLAcademy'
+                : 'About, Citation & Contact — PhD Eng. Lecturer Tony - Cristian Dumitriu | 3DGLAcademy';
+
+            const setTxt = (id, ro, en) => { const el = document.getElementById(id); if (el) el.textContent = isRo ? ro : en; };
+            const setHtml = (id, ro, en) => { const el = document.getElementById(id); if (el) el.innerHTML = isRo ? ro : en; };
+
+            setTxt('contact-page-title', 'Despre, Citare & Contact', 'About, Citation & Contact');
+            setTxt('contact-back-label', 'Înapoi la 3DGLAcademy', 'Back to 3DGLAcademy');
+            setTxt('hero-ecosystem-badge', 'Ecosistemul 3D Geology Lab', '3D Geology Lab Ecosystem');
+            setTxt('hero-free-badge', '100% Gratuit & Open-Access', '100% Free & Open-Access');
+            setTxt('hero-desc',
+                'Laborator virtual interactiv de geologie structurală, modelare kinematică 2D, stratigrafie și cartografie geologică — creat pentru studenți, cadre didactice și cercetători, fără instalare și fără cont.',
+                'Interactive virtual laboratory for structural geology, 2D kinematic modelling, stratigraphy, and geological cartography — built for university students, lecturers, and researchers with zero install and no login.');
+            setTxt('btn-jump-cite', 'Cum să citezi 3DGLAcademy', 'How to Cite 3DGLAcademy');
+            setTxt('sec-author-title', 'Autor & Afiliere Academică', 'Author & Academic Affiliation');
+            setTxt('author-affil-sub',
+                'Facultatea de Geografie și Geologie • Departamentul de Geologie',
+                'Faculty of Geography and Geology • Department of Geology');
+            setTxt('sec-emails-label', 'Emailuri de Contact', 'Contact Emails');
+            setTxt('sec-profiles-title', 'Profiluri Academice & Cercetare', 'Academic & Research Profiles');
+            setTxt('sec-cite-title', 'Cum să Citezi 3DGLAcademy (APA / BibTeX / RIS)', 'How to Cite 3DGLAcademy (APA / BibTeX / RIS)');
+            setHtml('cite-notice',
+                '<b>3DGLAcademy</b> este oferit gratuit pentru educație universitară, lucrări practice și cercetare științifică. Dacă utilizezi aplicația sau hărțile geologice, secțiunile, coloanele stratigrafice ori legendele exportate într-un articol, teză, curs sau poster, te rugăm să citezi sursa de mai jos:',
+                '<b>3DGLAcademy</b> is completely free for university teaching, lab coursework, and scientific research. If you use this software or its exported geological maps, cross-sections, stratigraphic columns, or symbol legends in a publication, thesis, lecture, or poster, please cite:');
+            setHtml('cite-paper-note',
+                '<b>Notă:</b> Aceasta este citarea provizorie a aplicației software (v4.1.0). Citarea oficială și codul DOI ale articolului științific peer-reviewed asociat vor fi adăugate aici imediat după publicare.',
+                '<b>Note:</b> This is the software citation (v4.1.0). The accompanying peer-reviewed journal article citation and DOI will be added here upon publication.');
+            setTxt('btn-copy-cite-lbl', 'Copiază', 'Copy');
+            document.querySelectorAll('.js-copy-lbl').forEach(el => { el.textContent = isRo ? 'Copiază' : 'Copy'; });
+
+            setTxt('sec-lic-title', 'Licență Open-Source & Standarde', 'Open-Source License & Standards');
+            setHtml('sec-lic-list',
+                `<li><b>Cod sursă:</b> Licență <b>MIT</b> (compatibilă OSI / reviste științifice internaționale).</li>
+                 <li><b>Conținut educațional &amp; grafică SVG:</b> <b>CC BY 4.0</b> (Atribuire).</li>
+                 <li><b>Stratigrafie:</b> Scara Cronostratigrafică Internațională <b>IUGS / ICS</b> corelată cu etaje regionale Paratethys &amp; Alpine.</li>
+                 <li><b>Semne convenționale:</b> <b>SR 3414 (ed. 3 / 1994, IGR)</b>, Hărți Geologice <b>IGR 1:50.000 &amp; 1:200.000</b>, <b>FGDC-STD-013-2006 (USGS)</b> și <b>ISO 710 (1–7)</b>.</li>`,
+                `<li><b>Source code:</b> <b>MIT License</b> (OSI-approved for scientific software journals).</li>
+                 <li><b>Educational content &amp; vector graphics:</b> <b>CC BY 4.0</b> (Attribution).</li>
+                 <li><b>Stratigraphy:</b> Official <b>IUGS / ICS</b> International Chronostratigraphic Chart correlated with regional Paratethys &amp; Alpine stages.</li>
+                 <li><b>Conventional map symbols:</b> <b>SR 3414 (1994, IGR Romania)</b>, <b>IGR 1:50,000 &amp; 1:200,000 Maps</b>, <b>FGDC-STD-013-2006 (USGS)</b>, and <b>ISO 710 (1–7)</b>.</li>`);
+
+            setTxt('sec-road-title', 'Module Active & Dezvoltări Viitoare', 'Active Modules & Future Roadmap');
+            setHtml('sec-road-list',
+                `<li><span class="text-emerald-400 font-bold">Activ:</span> <b>Simulator Tectonic 3D &amp; Studio Export 2D</b> (preset-uri, auto-generator, 30 litologii, hărți, secțiuni A–A', coloană stratigrafică &amp; foraj virtual B).</li>
+                 <li><span class="text-emerald-400 font-bold">Activ:</span> <b>Modelare Kinematică 2D</b> (Suppe, Trishear, Verrall, Epard, bilanț arie ΔA% și 27 litologii).</li>
+                 <li><span class="text-emerald-400 font-bold">Activ:</span> <b>Atlas Geologic, Glosar A–Z &amp; 126 Semne Convenționale</b> (comparație RO ↔ Intl + export legendă PNG / Print PDF A4).</li>
+                 <li><span class="text-amber-300 font-bold">În plan:</span> <b>Operațiuni de Foraj</b> (componentele instalației de foraj, tubaj, carotaj) &amp; <b>Modul de Teren / Cartografiere cu Busola</b>.</li>`,
+                `<li><span class="text-emerald-400 font-bold">Active:</span> <b>3D Tectonic Simulator &amp; 2D Export Studio</b> (presets, auto-generator, 30 lithologies, maps, A–A' sections, stratigraphic column &amp; virtual borehole B).</li>
+                 <li><span class="text-emerald-400 font-bold">Active:</span> <b>Forward 2D Kinematic Modelling</b> (Suppe, Trishear, Verrall, Epard, ΔA% area balance &amp; 27 lithologies).</li>
+                 <li><span class="text-emerald-400 font-bold">Active:</span> <b>Geological Atlas, A–Z Glossary &amp; 126 Map Symbols</b> (RO ↔ Intl comparison + custom PNG / A4 PDF legend export).</li>
+                 <li><span class="text-amber-300 font-bold">Planned:</span> <b>Drilling Operations</b> (drilling rig components, casing, coring) &amp; <b>Interactive Field Work &amp; Compass Mapping</b>.</li>`);
+
+            const bRo = document.getElementById('contact-lang-ro');
+            const bEn = document.getElementById('contact-lang-en');
+            if (bRo && bEn) {
+                bRo.className = isRo ? 'px-2.5 py-1 rounded bg-indigo-600 text-white transition-all' : 'px-2.5 py-1 rounded text-slate-400 hover:text-white transition-all';
+                bEn.className = !isRo ? 'px-2.5 py-1 rounded bg-indigo-600 text-white transition-all' : 'px-2.5 py-1 rounded text-slate-400 hover:text-white transition-all';
+            }
+        }
+
+        (function () {
+            setCiteFmt('apa');
+            let initLang = 'ro';
+            try {
+                const u = new URLSearchParams(window.location.search).get('lang');
+                if (u === 'en' || u === 'ro') initLang = u;
+                else if (localStorage.getItem('tectonolab_lang') === 'en') initLang = 'en';
+            } catch (e) {}
+            setContactLang(initLang);
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+{
+  "Permian": {
+    "biosphere_en": "Dominance of synapsid amniotes (pelycosaurs followed by therapsids such as gorgonopsians and dicynodonts), early diapsids, Glossopteris seed-fern floras in Gondwana, fusulinid foraminifera, and goniatitic/ceratitic ammonoids, ending in the catastrophic end-Permian mass extinction.",
+    "biosphere_ro": "Dominanța amniotelor sinapside (pelicozauri urmați de terapsizi precum gorgonopsienii și dicinodonții), a diapsidelor timpurii, a florei cu Glossopteris în Gondwana, a foraminiferelor fusulinide și a amonoizilor goniatitici/ceratitici, încheiată prin catastrofala extincție de la sfârșitul Permianului.",
+    "paleoenvironment_en": "Final assembly of the supercontinent Pangea, transition from the Late Paleozoic Ice Age to extreme continental aridity and evaporite basins (Zechstein), culminating in massive Siberian Traps volcanism at 251.9 Ma.",
+    "paleoenvironment_ro": "Asamblarea finală a supercontinentului Pangeea, tranziția de la Era Glaciară a Paleozoicului Târziu la ariditate continentală extremă și bazine evaporitice (Zechstein), culminând cu vulcanismul masiv Siberian Traps la 251,9 Ma."
+  },
+  "Lopingian": {
+    "biosphere_en": "Advanced therapsids (gorgonopsians, therocephalians, dicynodonts), pareiasaurs, diverse Clarkina conodonts, Palaeofusulina foraminifera, and sponge–algal–bryozoan reefs devastated by the Capitanian and end-Permian crises.",
+    "biosphere_ro": "Terapsizi avansați (gorgonopsieni, terocefali, dicinodonți), pareiazauri, conodonte diverse din genul Clarkina, foraminifere Palaeofusulina și recifi cu spongieri, alge și briozoare devastați de crizele din Capitanian și de la sfârșitul Permianului.",
+    "paleoenvironment_en": "Low eustatic sea levels across Pangea, widespread Emeishan and Siberian Traps flood-basalt eruptions, marine anoxia/euxinia, and severe negative carbon isotope excursions.",
+    "paleoenvironment_ro": "Niveluri marine eustatice scăzute pe Pangeea, erupții masive ale bazaltelor de platou Emeishan și Siberian Traps, anoxie/euxinie marină și excursii negative severe ale izotopilor de carbon."
+  },
+  "Changhsingian": {
+    "biosphere_en": "Final Paleozoic ecosystems featuring Dicynodon, gorgonopsians, Palaeofusulina sinensis, otoceratiid/pseudotirolitid ammonoids, and Clarkina conodonts right up to the end-Permian 'Great Dying' (~90% marine species extinction).",
+    "biosphere_ro": "Ultimele ecosisteme paleozoice cu Dicynodon, gorgonopsieni, Palaeofusulina sinensis, amonoizi otoceratizi/pseudotirolitizi și conodonte Clarkina până la 'Marea Extincție' de la sfârșitul Permianului (~90% din speciile marine).",
+    "paleoenvironment_en": "Siberian Traps flood volcanism driving extreme global warming, ocean acidification, and marine euxinia; GSSP defined at Meishan D Section, South China (254.1 Ma) at the FAD of conodont Clarkina wangi.",
+    "paleoenvironment_ro": "Vulcanismul de platou Siberian Traps provocând încălzire globală extremă, acidificarea oceanelor și euxinie marină; GSSP definit în secțiunea Meishan D, China de Sud (254,1 Ma) la apariția conodontului Clarkina wangi."
+  },
+  "Wuchiapingian": {
+    "biosphere_en": "Post-Capitanian recovery of Clarkina conodonts, fusulinids (Codonofusiella), tetracorals, brachiopods, and diverse Lopingian therapsid tetrapod faunas on Pangea.",
+    "biosphere_ro": "Refacerea post-capitaniană a conodontelor Clarkina, a fusulinidelor (Codonofusiella), tetracoralilor, brahiopodelor și a faunelor diverse de tetrapode terapsidice lopingiene pe Pangeea.",
+    "paleoenvironment_en": "Major marine regression across the Guadalupian–Lopingian boundary followed by Tethyan transgression; GSSP defined at Penglaitan, Guangxi, South China (259.5 Ma) at the FAD of conodont Clarkina postbitteri postbitteri.",
+    "paleoenvironment_ro": "Regresiune marină majoră la limita Guadalupian–Lopingian urmată de transgresiune tethysiană; GSSP definit la Penglaitan, Guangxi, China de Sud (259,5 Ma) la apariția conodontului Clarkina postbitteri postbitteri."
+  },
+  "Guadalupian": {
+    "biosphere_en": "Diversification of dinocephalian and early therapsid synapsids on land, giant neoschwagerinid and verbeekinid fusulinids, Jinogondolella conodonts, and massive Permian reefs (Capitan Reef), ending in the end-Capitanian extinction.",
+    "biosphere_ro": "Diversificarea sinapsidelor dinocefale și a terapsidelor timpurii pe uscat, a fusulinidelor gigante neoschwagerinide și verbeekinide, a conodontelor Jinogondolella și a recifilor permieni masivi (Reciful Capitan), încheiată prin extincția de la sfârșitul Capitanianului.",
+    "paleoenvironment_en": "Warming mid-Permian seas, extensive carbonate–evaporite platforms (Delaware Basin, Zechstein), and Emeishan flood-basalt volcanism at the end of the epoch.",
+    "paleoenvironment_ro": "Încălzirea mărilor din Permianul mediu, platforme carbonatice–evaporitice extinse (Bazinul Delaware, Zechstein) și vulcanismul bazaltelor de platou Emeishan la sfârșitul epocii."
+  },
+  "Capitanian": {
+    "biosphere_en": "Peak development of the giant Capitan sponge–algal reef complex, large fusulinids (Polydiexodina, Yabeina), and dinocephalian therapsids, terminated by the severe end-Guadalupian biotic crisis.",
+    "biosphere_ro": "Dezvoltarea maximă a complexului recifal gigant Capitan cu spongieri și alge, fusulinide mari (Polydiexodina, Yabeina) și terapsizi dinocefali, încheiată prin criza biotică severă de la sfârșitul Guadalupianului.",
+    "paleoenvironment_en": "Kamura cooling event and sharp sea-level fall followed by Emeishan volcanism; GSSP defined at Nipple Hill, Guadalupe Mountains, Texas, USA (264.3 Ma) at the FAD of conodont Jinogondolella postserrata.",
+    "paleoenvironment_ro": "Evenimentul de răcire Kamura și coborârea bruscă a nivelului mării urmate de vulcanismul Emeishan; GSSP definit la Nipple Hill, Munții Guadalupe, Texas, SUA (264,3 Ma) la apariția conodontului Jinogondolella postserrata."
+  },
+  "Wordian": {
+    "biosphere_en": "Radiation of dinocephalian therapsids (Estemmenosuchus, Titanophoneus) in Euramerica, thriving Tethyan fusulinids, productid brachiopods, bryozoans, and Jinogondolella conodonts.",
+    "biosphere_ro": "Radiația terapsidelor dinocefale (Estemmenosuchus, Titanophoneus) în Euramerica, fusulinide tethysiene prospere, brahiopode productide, briozoare și conodonte Jinogondolella.",
+    "paleoenvironment_en": "Warm tropical seaways and active reef growth around the margins of the Delaware and Tethys basins; GSSP defined at Guadalupe Pass, Texas, USA (266.9 Ma) at the FAD of conodont Jinogondolella aserrata.",
+    "paleoenvironment_ro": "Mări tropicale calde și creștere recifală activă pe marginile bazinelor Delaware și Tethys; GSSP definit la Guadalupe Pass, Texas, SUA (266,9 Ma) la apariția conodontului Jinogondolella aserrata."
+  },
+  "Roadian": {
+    "biosphere_en": "Early therapsid tetrapods replacing pelycosaur-dominated faunas (Olson's Extinction transition), alongside serrated gondolellid conodonts (Jinogondolella) and diverse ammonoids.",
+    "biosphere_ro": "Tetrapodele terapsidice timpurii înlocuind faunele dominate de pelicozauri (tranziția Extincției lui Olson), alături de conodonte gondolellide serate (Jinogondolella) și amonoizi diverși.",
+    "paleoenvironment_en": "Global marine transgression following Kungurian regression; GSSP defined at Stratotype Canyon, Guadalupe Mountains, Texas, USA (274.4 Ma) at the FAD of conodont Jinogondolella nankingensis.",
+    "paleoenvironment_ro": "Transgresiune marină globală după regresiunea kunguriană; GSSP definit la Stratotype Canyon, Munții Guadalupe, Texas, SUA (274,4 Ma) la apariția conodontului Jinogondolella nankingensis."
+  },
+  "Cisuralian": {
+    "biosphere_en": "Dominance of sail-backed pelycosaurs (Dimetrodon, Edaphosaurus) in equatorial Euramerica, Glossopteris floras across glaciated/deglaciated Gondwana, schwagerinid fusulinids, and tubular Tubiphytes reefs.",
+    "biosphere_ro": "Dominanța pelicozaurilor cu velă dorsală (Dimetrodon, Edaphosaurus) în Euramerica ecuatorială, florele cu Glossopteris în Gondwana, fusulinidele schwagerinide și recifii cu Tubiphytes.",
+    "paleoenvironment_en": "Waning and final collapse of the Late Paleozoic Gondwanan Ice Age, widespread continental red beds (Rotliegendes), and high-frequency glacio-eustatic cyclothems.",
+    "paleoenvironment_ro": "Declinul și colapsul final al Erei Glaciare Gondwaniene din Paleozoicul Târziu, strate roșii continentale extinse (Rotliegendes) și cicloteme glacio-eustatice de înaltă frecvență."
+  },
+  "Kungurian": {
+    "biosphere_en": "Radiation of caseid and sphenacodontid pelycosaurs, early conifers (Walchia), diverse productid brachiopods, and conodonts (Neostreptognathodus) adapted to evaporating epicontinental seas.",
+    "biosphere_ro": "Radiația pelicozaurilor caseizi și sfenacodontizi, a coniferelor timpurii (Walchia), a brahiopodelor productide și a conodontelor (Neostreptognathodus) adaptate mărilor epicontinentale evaporitice.",
+    "paleoenvironment_en": "End of Gondwanan continental glaciation, widespread aridification, and massive evaporite/potash deposition in the Urals and North America; provisional base (~283.3 Ma, candidate Mechetlino, Russia) at the FAD of Neostreptognathodus pnevi.",
+    "paleoenvironment_ro": "Sfârșitul glaciațiunii continentale gondwaniene, aridizare extinsă și depuneri masive de evaporite/săruri de potasiu în Urali și America de Nord; baza provizorie (~283,3 Ma, candidat Mechetlino, Rusia) la apariția lui Neostreptognathodus pnevi."
+  },
+  "Artinskian": {
+    "biosphere_en": "Abundant fusulinids (Parafusulina), diverse ammonoids, bryozoans, crinoids, early conifers, and terrestrial amphibians (Eryops) and pelycosaurs (Dimetrodon) in equatorial wetlands.",
+    "biosphere_ro": "Fusulinide abundente (Parafusulina), amonoizi diverși, briozoare, crinoide, conifere timpurii și amfibieni tereștri (Eryops) și pelicozauri (Dimetrodon) în zonele umede ecuatoriale.",
+    "paleoenvironment_en": "Major deglaciation pulse and warming oceans; provisional base (~290.1 Ma, candidate Dal'ny Tulkas section, southern Urals, Russia) at the FAD of conodont Sweetognathus asymmetrica.",
+    "paleoenvironment_ro": "Puls major de deglaciațiune și încălzirea oceanelor; baza provizorie (~290,1 Ma, candidat secțiunea Dal'ny Tulkas, Uralii de Sud, Rusia) la apariția conodontului Sweetognathus asymmetrica."
+  },
+  "Sakmarian": {
+    "biosphere_en": "Thriving Sphaeroschwagerina and Pseudofusulina foraminifera, colonial rugose corals, ammonoids, and Glossopteris seed ferns colonizing high-latitude Gondwana.",
+    "biosphere_ro": "Foraminifere Sphaeroschwagerina și Pseudofusulina prospere, corali rugoși coloniali, amonoizi și ferigi cu semințe Glossopteris colonizând latitudinile înalte ale Gondwanei.",
+    "paleoenvironment_en": "Peak Early Permian Gondwanan glaciation followed by rapid late-Sakmarian deglaciation; GSSP defined at Usolka section, southern Urals, Russia (293.5 Ma) at the FAD of conodont Mesogondolella monstra.",
+    "paleoenvironment_ro": "Apogeul glaciațiunii gondwaniene din Permianul Timpuriu urmat de deglaciațiune rapidă în Sakmarianul târziu; GSSP definit în secțiunea Usolka, Uralii de Sud, Rusia (293,5 Ma) la apariția conodontului Mesogondolella monstra."
+  },
+  "Asselian": {
+    "biosphere_en": "Explosive radiation of inflated schwagerinid fusulinids (Sphaeroschwagerina), Streptognathodus conodonts, early terrestrial amniotes (diadectids, pelycosaurs), and seed-bearing gymnosperms.",
+    "biosphere_ro": "Radiația explozivă a fusulinidelor schwagerinide globuloase (Sphaeroschwagerina), a conodontelor Streptognathodus, a amniotelor terestre timpurii (diadectide, pelicozauri) și a gimnospermelor.",
+    "paleoenvironment_en": "Strong high-frequency glacio-eustatic sea-level fluctuations driven by Gondwanan ice sheets; GSSP defined at Aidaralash Creek, Kazakhstan (298.9 Ma) at the FAD of conodont Streptognathodus isolatus.",
+    "paleoenvironment_ro": "Fluctuații glacio-eustatice puternice de înaltă frecvență generate de calotele glaciare gondwaniene; GSSP definit la Aidaralash Creek, Kazahstan (298,9 Ma) la apariția conodontului Streptognathodus isolatus."
+  },
+  "Carboniferous": {
+    "biosphere_en": "Vast equatorial coal-forming lycopsid and horsetail swamp forests, giant arthropods (Meganeura, Arthropleura) fueled by peak atmospheric O2 (~30–35%), radiation of amphibians, origin of the amniotic egg (earliest reptiles and synapsids), and crinoid–fusulinid seas.",
+    "biosphere_ro": "Păduri mlăștinoase ecuatoriale vaste de licopside și equisetale formatoare de cărbuni, artropode gigante (Meganeura, Arthropleura) favorizate de maximul atmosferic de O2 (~30–35%), radiația amfibienilor, apariția oului amniotic (primele reptile și sinapside) și mări cu crinoide și fusulinide.",
+    "paleoenvironment_en": "Collision of Laurussia and Gondwana forming Pangea and the Variscan–Alleghenian orogenies, massive organic carbon burial in coal basins, and onset of the Late Paleozoic Ice Age.",
+    "paleoenvironment_ro": "Coliziunea Laurussiei cu Gondwana formând Pangeea și orogenezele Variscă–Allegheniană, îngroparea masivă a carbonului organic în bazinele carbonifere și debutul Erei Glaciare a Paleozoicului Târziu."
+  },
+  "Pennsylvanian": {
+    "biosphere_en": "Peak Coal Measures swamp forests (Lepidodendron, Sigillaria, Calamites), earliest true reptiles (Hylonomus) and synapsids (Archaeothyris), winged insects, and diverse fusulinid foraminifera.",
+    "biosphere_ro": "Apogeul pădurilor mlăștinoase carbonifere (Lepidodendron, Sigillaria, Calamites), primele reptile adevărate (Hylonomus) și sinapside (Archaeothyris), insecte aripate și foraminifere fusulinide diverse.",
+    "paleoenvironment_en": "Cyclothemic coal–limestone sedimentation paced by Gondwanan glacial cycles, transitioning into late-Pennsylvanian rainforest collapse and aridification.",
+    "paleoenvironment_ro": "Sedimentare ciclotemică cărbune–calcar modulată de ciclurile glaciare gondwaniene, evoluând spre colapsul pădurilor tropicale și aridizare în Pensilvanianul târziu."
+  },
+  "Gzhelian": {
+    "biosphere_en": "Diversification of early synapsids (edaphosaurids, ophiacodontids) and diapsids (Petrolacosaurus), conifer-dominated dryland floras, and advanced fusulinids (Triticites, Daixina).",
+    "biosphere_ro": "Diversificarea sinapsidelor timpurii (edafosauride, ofiacodontide) și a diapsidelor (Petrolacosaurus), flore dominate de conifere în zonele uscate și fusulinide avansate (Triticites, Daixina).",
+    "paleoenvironment_en": "Major Gondwanan ice-sheet expansion and high-amplitude glacio-eustatic cyclothems; provisional base (~303.7 Ma, candidates in southern Urals and South China) near the FAD of conodont Idiognathodus simulator.",
+    "paleoenvironment_ro": "Expansiune majoră a calotelor glaciare gondwaniene și cicloteme glacio-eustatice de mare amplitudine; baza provizorie (~303,7 Ma, candidați în Uralii de Sud și China de Sud) aproape de apariția conodontului Idiognathodus simulator."
+  },
+  "Kasimovian": {
+    "biosphere_en": "Carboniferous Rainforest Collapse shifting terrestrial ecosystems from lycopsid swamps to tree-fern and seed-fern forests, accelerating early amniote (reptile and synapsid) diversification.",
+    "biosphere_ro": "Colapsul Pădurilor Tropicale Carbonifere ce transformă ecosistemele terestre din mlaștini cu licopside în păduri de ferigi arborescente și ferigi cu semințe, accelerând diversificarea amniotelor timpurii.",
+    "paleoenvironment_en": "Global aridification pulse and sea-level drop linked to Variscan mountain building; provisional base (~307.0 Ma, candidates at Usolka, Russia and Nashui, China) near the FAD of conodont Idiognathodus heckeli.",
+    "paleoenvironment_ro": "Puls global de aridizare și coborâre a nivelului mării legat de orogeneza variscă; baza provizorie (~307,0 Ma, candidați la Usolka, Rusia și Nashui, China) aproape de apariția conodontului Idiognathodus heckeli."
+  },
+  "Moscovian": {
+    "biosphere_en": "Peak equatorial coal-swamp biodiversity (Mazon Creek Lagerstätte), giant griffinflies (Meganeura), millipedes (Arthropleura), earliest amniotes, and abundant fusulinids (Fusulina, Fusulinella).",
+    "biosphere_ro": "Apogeul biodiversității mlaștinilor ecuatoriale cu cărbuni (Lagerstätte-ul Mazon Creek), libelule gigante (Meganeura), miriapode (Arthropleura), primele amniote și fusulinide abundente (Fusulina, Fusulinella).",
+    "paleoenvironment_en": "Warm humid equatorial peatlands with intense carbon burial and atmospheric O2 highs; provisional base (~315.2 Ma, candidates in southern Urals and South China) near the FAD of conodont Diplognathodus ellesmerensis.",
+    "paleoenvironment_ro": "Turbării ecuatoriale calde și umede cu îngropare intensă a carbonului și niveluri maxime de O2 atmosferic; baza provizorie (~315,2 Ma, candidați în Uralii de Sud și China de Sud) aproape de apariția conodontului Diplognathodus ellesmerensis."
+  },
+  "Bashkirian": {
+    "biosphere_en": "Origin of the earliest known amniotes (Hylonomus lyelli) and flying insects, expansion of coal-forming lycopsid forests, and radiation of Declinognathodus conodonts and early fusulinids.",
+    "biosphere_ro": "Originea celor mai vechi amniote cunoscute (Hylonomus lyelli) și a insectelor zburătoare, expansiunea pădurilor de licopside formatoare de cărbuni și radiația conodontelor Declinognathodus și a primelor fusulinide.",
+    "paleoenvironment_en": "Major mid-Carboniferous eustatic sea-level drop and onset of widespread Gondwanan glaciation; GSSP defined at Arrow Canyon, Nevada, USA (323.2 Ma) at the FAD of conodont Declinognathodus noduliferus.",
+    "paleoenvironment_ro": "Coborâre eustatică majoră în Carboniferul mediu și debutul glaciațiunii gondwaniene extinse; GSSP definit la Arrow Canyon, Nevada, SUA (323,2 Ma) la apariția conodontului Declinognathodus noduliferus."
+  },
+  "Mississippian": {
+    "biosphere_en": "Age of Crinoids—vast shallow carbonate seas carpeted by crinoids, blastoids, fenestrate bryozoans, rugose corals, and productid brachiopods, while early tetrapods diversified into terrestrial habitats.",
+    "biosphere_ro": "Epoca Crinoidelor — mări carbonatice puțin adânci acoperite de crinoide, blastoide, briozoare fenestrate, corali rugoși și brahiopode productide, în timp ce tetrapodele timpurii se diversificau în habitate terestre.",
+    "paleoenvironment_en": "Warm early-Mississippian greenhouse seas depositing thick crinoidal limestones (Carboniferous Limestone), cooling into late-Mississippian Gondwanan ice buildup.",
+    "paleoenvironment_ro": "Mări calde de tip seră în Misisipianul timpuriu depunând calcare crinoidale groase, cu o răcire spre acumularea gheții gondwaniene în Misisipianul târziu."
+  },
+  "Serpukhovian": {
+    "biosphere_en": "Decline of giant crinoid–blastoid carbonate meadows, Gondwanan cold-water Levipustula brachiopod faunas, and transition from Mississippian to Pennsylvanian ammonoid and conodont lineages.",
+    "biosphere_ro": "Declinul pajiștilor carbonatice gigante cu crinoide și blastoide, faunele gondwaniene de apă rece cu brahiopode Levipustula și tranziția liniilor de amonoizi și conodonte spre Pensilvanian.",
+    "paleoenvironment_en": "Major cooling step and onset of the Late Paleozoic Ice Age in Gondwana with sharp sea-level fall; provisional base (~330.9 Ma, candidates Verkhnyaya Kardailovka, Urals and Nashui, China) at the FAD of conodont Lochriea ziegleri.",
+    "paleoenvironment_ro": "Etapă majoră de răcire și debutul Erei Glaciare a Paleozoicului Târziu în Gondwana cu coborârea bruscă a nivelului mării; baza provizorie (~330,9 Ma, candidați Verkhnyaya Kardailovka, Urali și Nashui, China) la apariția conodontului Lochriea ziegleri."
+  },
+  "Visean": {
+    "biosphere_en": "Peak Mississippian marine biodiversity with thick crinoidal–coral–bryozoan carbonate banks, large endothyroid/eoparastaffellid foraminifera, and early terrestrial tetrapods (East Kirkton fauna).",
+    "biosphere_ro": "Apogeul biodiversității marine misisipiene cu bancuri carbonatice groase de crinoide, corali și briozoare, foraminifere mari endothyroide/eoparastaffellide și tetrapode terestre timpurii (fauna East Kirkton).",
+    "paleoenvironment_en": "Widespread epicontinental carbonate platforms across Euramerica and Tethys; GSSP defined at Pengchong, Guangxi, South China (346.7 Ma) at Bed 83 marking the FAD of benthic foraminifer Eoparastaffella simplex.",
+    "paleoenvironment_ro": "Platforme carbonatice epicontinentale extinse în Euramerica și Tethys; GSSP definit la Pengchong, Guangxi, China de Sud (346,7 Ma) la stratul 83 marcând apariția foraminiferului bentonic Eoparastaffella simplex."
+  },
+  "Tournaisian": {
+    "biosphere_en": "Post-Hangenberg recovery of crinoids, siphonodellid conodonts, goniatitic ammonoids, and early four-limbed tetrapods (Pederpes) bridging the 'Romer's Gap' onto land.",
+    "biosphere_ro": "Refacerea post-Hangenberg a crinoidelor, conodontelor sifonodellide, amonoizilor goniatitici și a primelor tetrapode patrupede (Pederpes) ce depășesc 'lacuna lui Romer' pe uscat.",
+    "paleoenvironment_en": "Recovery from end-Devonian glaciation and Hangenberg anoxia into warm epicontinental carbonate ramps; GSSP defined at La Serre, Montagne Noire, France (358.9 Ma) at the FAD of conodont Siphonodella sulcata.",
+    "paleoenvironment_ro": "Revenirea după glaciațiunea de la sfârșitul Devonianului și anoxia Hangenberg spre rampe carbonatice calde; GSSP definit la La Serre, Montagne Noire, Franța (358,9 Ma) la apariția conodontului Siphonodella sulcata."
+  },
+  "Devonian": {
+    "biosphere_en": "Age of Fishes (placoderms, sharks, ray-finned and lobe-finned fishes), first forests of rooted vascular trees (Archaeopteris), earliest seed plants, winged/hexapod arthropods, earliest four-limbed tetrapods (Tiktaalik, Acanthostega), and massive stromatoporoid–coral reefs.",
+    "biosphere_ro": "Epoca Peștilor (placodermi, rechini, pești cu înotătoare radiate și lobate), primele păduri de arbori vasculari cu rădăcini (Archaeopteris), primele plante cu semințe, primele tetrapode cu patru membre (Tiktaalik, Acanthostega) și recifi masivi cu stromatoporoide și corali.",
+    "paleoenvironment_en": "Assembly of the Old Red Sandstone continent (Euramerica), deep root-driven soil formation drawing down atmospheric CO2, and severe Late Devonian Kellwasser and Hangenberg extinction crises.",
+    "paleoenvironment_ro": "Asamblarea continentului Old Red Sandstone (Euramerica), formarea solurilor adânci de către rădăcini cu reducerea CO2 atmosferic și crizele severe de extincție Kellwasser și Hangenberg din Devonianul Târziu."
+  },
+  "Upper Devonian": {
+    "biosphere_en": "First true forests (Archaeopteris), earliest four-limbed vertebrates (Acanthostega, Ichthyostega), giant armored placoderms (Dunkleosteus), and goniatitic ammonoids decimated by the Frasnian–Famennian Kellwasser and terminal Hangenberg extinctions.",
+    "biosphere_ro": "Primele păduri adevărate (Archaeopteris), primele vertebrate cu patru membre (Acanthostega, Ichthyostega), placodermi cu armură giganți (Dunkleosteus) și amonoizi goniatitici decimați de extincțiile Kellwasser și Hangenberg.",
+    "paleoenvironment_en": "Repeated marine anoxic black-shale events, rapid CO2 drawdown from terrestrial afforestation, and a brief end-Devonian Gondwanan glaciation.",
+    "paleoenvironment_ro": "Evenimente repetate de anoxie marină cu șisturi negre, scăderea rapidă a CO2 prin împădurirea continentelor și o scurtă glaciațiune gondwaniană la sfârșitul Devonianului."
+  },
+  "Famennian": {
+    "biosphere_en": "Post-Kellwasser radiation of clymeniid and goniatitic ammonoids, Palmatolepis conodonts, earliest seed plants (Elkinsia), and early limbed tetrapods (Ichthyostega, Acanthostega), terminated by the Hangenberg Crisis.",
+    "biosphere_ro": "Radiația post-Kellwasser a amonoizilor clymeniizi și goniatitici, a conodontelor Palmatolepis, a primelor plante cu semințe (Elkinsia) și a tetrapodelor timpurii cu membre (Ichthyostega, Acanthostega), încheiată prin Criza Hangenberg.",
+    "paleoenvironment_en": "Collapse of metazoan reef ecosystems, cooling climate, and end-Famennian Hangenberg glaciation/anoxia; GSSP defined at Coumiac Quarry, Montagne Noire, France (372.2 Ma) at the FAD of conodont Palmatolepis subperlobata.",
+    "paleoenvironment_ro": "Colapsul ecosistemelor recifale cu metazoare, răcirea climatului și glaciațiunea/anoxia Hangenberg de la sfârșitul Famennianului; GSSP definit în cariera Coumiac, Montagne Noire, Franța (372,2 Ma) la apariția conodontului Palmatolepis subperlobata."
+  },
+  "Frasnian": {
+    "biosphere_en": "Peak Phanerozoic stromatoporoid–tabulate–rugose coral reef expansion, armored placoderms, lobe-finned fishes (Tiktaalik), and Archaeopteris forests, ending in the devastating Kellwasser mass extinction.",
+    "biosphere_ro": "Expansiunea maximă din Fanerozoic a recifilor cu stromatoporoide și corali tabulați/rugoși, placodermi cu armură, pești crosopterigieni (Tiktaalik) și păduri de Archaeopteris, încheiată prin devastoarea extincție în masă Kellwasser.",
+    "paleoenvironment_en": "High sea levels and warm greenhouse seas interrupted by the Lower and Upper Kellwasser hypoxic black-shale events; GSSP defined at Col du Puech de la Suque, France (382.7 Ma) at the FAD of conodont Ancyrodella rotundiloba pristina.",
+    "paleoenvironment_ro": "Niveluri marine ridicate și mări calde întrerupte de evenimentele anoxice Kellwasser Inferior și Superior; GSSP definit la Col du Puech de la Suque, Franța (382,7 Ma) la apariția conodontului Ancyrodella rotundiloba pristina."
+  },
+  "Middle Devonian": {
+    "biosphere_en": "Extensive Givetian–Eifelian coral–stromatoporoid reefs, rapid diversification of ammonoids, placoderms, and bony fishes, and emergence of the earliest tree-sized vascular plants (cladoxylopsids, progymnosperms).",
+    "biosphere_ro": "Recifi extinși cu corali și stromatoporoide, diversificarea rapidă a amonoizilor, placodermilor și peștilor osoși și apariția primelor plante vasculare arborescente (cladoxilopside, progimnosperme).",
+    "paleoenvironment_en": "High sea levels flooding Euramerica and Gondwana, warm tropical seas, and Kačák and Taghanic biotic/anoxic pulses.",
+    "paleoenvironment_ro": "Niveluri marine ridicate inundând Euramerica și Gondwana, mări tropicale calde și pulsurile biotice/anoxice Kačák și Taghanic."
+  },
+  "Givetian": {
+    "biosphere_en": "Giant stringocephalid brachiopods, thriving stromatoporoid–coral reefs, earliest forest ecosystems (Gilboa cladoxylopsid trees), and diverse Polygnathus conodonts and pharciceratid ammonoids.",
+    "biosphere_ro": "Brahiopode gigante stringocefalide, recifi prosperi cu stromatoporoide și corali, primele ecosisteme forestiere (arborii cladoxilopsizi de la Gilboa) și conodonte Polygnathus și amonoizi pharciceratizi diverși.",
+    "paleoenvironment_en": "Peak Middle Devonian marine transgression followed by the Taghanic Event; GSSP defined at Jebel Mech Irdane, Morocco (387.7 Ma) at Bed 123 marking the FAD of conodont Polygnathus hemiansatus.",
+    "paleoenvironment_ro": "Maximul transgresiunii marine din Devonianul Mediu urmat de Evenimentul Taghanic; GSSP definit la Jebel Mech Irdane, Maroc (387,7 Ma) la stratul 123 marcând apariția conodontului Polygnathus hemiansatus."
+  },
+  "Eifelian": {
+    "biosphere_en": "Radiation of coiled goniatitic ammonoids, calceolid rugose corals, spiriferid brachiopods, placoderms, and early terrestrial arachnids and myriapods.",
+    "biosphere_ro": "Radiația amonoizilor goniatitici spiralați, a coralilor rugoși calceolizi, a brahiopodelor spiriferide, a placodermilor și a arahnidelor și miriapodelor terestre timpurii.",
+    "paleoenvironment_en": "Warm greenhouse seas and carbonate reef growth punctuated by the late-Eifelian Kačák anoxic event; GSSP defined at Wetteldorf, Eifel Hills, Germany (393.3 Ma) at the FAD of conodont Polygnathus partitus.",
+    "paleoenvironment_ro": "Mări calde de tip seră și creștere recifală punctate de evenimentul anoxic Kačák din Eifelianul târziu; GSSP definit la Wetteldorf, Munții Eifel, Germania (393,3 Ma) la apariția conodontului Polygnathus partitus."
+  },
+  "Lower Devonian": {
+    "biosphere_en": "Rapid colonization of land by early vascular plants (Rhynie Chert flora: Rhynia, Cooksonia, Prototaxites) and terrestrial arthropods, alongside origin of ammonoids, jawed fishes, and decline of graptolites.",
+    "biosphere_ro": "Colonizarea rapidă a uscatului de către primele plante vasculare (flora din Rhynie Chert: Rhynia, Cooksonia, Prototaxites) și artropode terestre, alături de originea amonoizilor, a peștilor cu fălci și declinul graptoliților.",
+    "paleoenvironment_en": "Erosion of the newly uplifted Caledonian mountains depositing continental Old Red Sandstone molasse alongside warm marine carbonate–siliciclastic shelves.",
+    "paleoenvironment_ro": "Eroziunea munților Caledonieni nou înălțați depunând molasa continentală Old Red Sandstone alături de șelfuri marine calde carbonatice–siliciclastice."
+  },
+  "Emsian": {
+    "biosphere_en": "Origin and earliest radiation of coiled ammonoids (anarcestids), diverse trilobites (phacopids), spiriferid brachiopods, and increasingly complex vascular land plants with true leaves.",
+    "biosphere_ro": "Originea și prima radiație a amonoizilor spiralați (anarcestizi), trilobiți diverși (facopizi), brahiopode spiriferide și plante vasculare terestre cu frunze adevărate.",
+    "paleoenvironment_en": "Major marine transgression and the Daleje anoxic event; GSSP defined at Zinzil'ban Gorge, Uzbekistan (407.6 Ma) at Bed 9/5 marking the FAD of conodont Eocostapolygnathus kitabicus.",
+    "paleoenvironment_ro": "Transgresiune marină majoră și evenimentul anoxic Daleje; GSSP definit în defileul Zinzil'ban, Uzbekistan (407,6 Ma) la stratul 9/5 marcând apariția conodontului Eocostapolygnathus kitabicus."
+  },
+  "Pragian": {
+    "biosphere_en": "Iconic Rhynie Chert terrestrial ecosystem (early vascular plants, fungi, mites, springtails), disappearance of planktonic graptoloids, and diversification of jawed fishes and dacryoconarid tentaculitids.",
+    "biosphere_ro": "Ecosistemul terestru celebru din Rhynie Chert (plante vasculare timpurii, fungi, acarieni, colembole), dispariția graptoloizilor planctonici și diversificarea peștilor cu fălci și a tentaculitidelor.",
+    "paleoenvironment_en": "Widespread shallow carbonate platforms (Koněprusy reefs) and Old Red Sandstone alluvial plains; GSSP defined at Velká Chuchle, Prague, Czech Republic (410.8 Ma) near the FAD of conodont Eognathodus irregularis.",
+    "paleoenvironment_ro": "Platforme carbonatice puțin adânci extinse (recifii Koněprusy) și câmpii aluviale Old Red Sandstone; GSSP definit la Velká Chuchle, Praga, Cehia (410,8 Ma) aproape de apariția conodontului Eognathodus irregularis."
+  },
+  "Lochkovian": {
+    "biosphere_en": "Radiation of armored jawless and jawed fishes (osteostracans, acanthodians, early placoderms), giant eurypterids, early vascular land plants (Cooksonia), and monograptid graptolites (Uncinatograptus uniformis).",
+    "biosphere_ro": "Radiația peștilor cu armură agnați și cu fălci (osteostraci, acantodieni, placodermi timpurii), euripteride gigante, plante vasculare timpurii (Cooksonia) și graptoliți monograptizi (Uncinatograptus uniformis).",
+    "paleoenvironment_en": "Warm greenhouse conditions and rhythmic pelagic limestone–shale sedimentation; GSSP defined at Klonk, Czech Republic (419.2 Ma) at Bed 20 marking the FAD of graptolite Uncinatograptus uniformis.",
+    "paleoenvironment_ro": "Condiții calde de tip seră și sedimentare ritmică pelagica calcar–argilă; GSSP definit la Klonk, Cehia (419,2 Ma) la stratul 20 marcând apariția graptolitului Uncinatograptus uniformis."
+  }
+}

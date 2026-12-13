@@ -1,0 +1,230 @@
+{
+  "Silurian": {
+    "biosphere_en": "Rapid post-Ordovician recovery of tabulate–rugose coral and stromatoporoid reefs, radiation of jawed fishes (acanthodians, early placoderms, bony fishes) and giant eurypterid sea scorpions, diversification of monograptid graptolites, and the earliest vascular land plants (Cooksonia) and terrestrial arthropods.",
+    "biosphere_ro": "Refacerea rapidă post-ordoviciană a recifilor cu corali tabulați/rugoși și stromatoporoide, radiația peștilor cu fălci (acantodieni, placodermi timpurii, pești osoși) și a scorpionilor de mare giganți (euripteride), diversificarea graptoliților monograptizi și apariția primelor plante vasculare terestre (Cooksonia) și artropode terestre.",
+    "paleoenvironment_en": "Warming greenhouse climate following the Hirnantian glaciation, high sea levels flooding continental platforms (Baltica, Laurentia, Siberia), and assembly of Laurussia via the Caledonian Orogeny.",
+    "paleoenvironment_ro": "Climat cald de tip seră după glaciațiunea hirnantiană, niveluri marine ridicate inundând platformele continentale (Baltica, Laurentia, Siberia) și asamblarea Laurussiei prin Orogeneza Caledoniană."
+  },
+  "Pridoli": {
+    "biosphere_en": "Diversification of early vascular land plants (Cooksonia, Baragwanathia), millipedes and trigonotarbid arachnids on land, heterostracan and osteostracan jawless fishes, early jawed fishes, and straight monograptid graptolites (Neocolonograptus).",
+    "biosphere_ro": "Diversificarea plantelor vasculare terestre timpurii (Cooksonia, Baragwanathia), a miriapodelor și arahnidelor trigonotarbide pe uscat, a peștilor agnați heterostraci și osteostraci, a primilor pești cu fălci și a graptoliților monograptizi (Neocolonograptus).",
+    "paleoenvironment_en": "Widespread evaporitic and shallow-marine carbonate basins across Euramerica during late Caledonian collision; GSSP defined at Požáry Section, Prague, Czech Republic (423.0 Ma) at Bed 96 marking the FAD of graptolite Neocolonograptus parultimus.",
+    "paleoenvironment_ro": "Bazine evaporitice și carbonatice puțin adânci extinse în Euramerica în timpul coliziunii caledoniene târzii; GSSP definit la Požáry, Praga, Cehia (423,0 Ma) la stratul 96 marcând apariția graptolitului Neocolonograptus parultimus."
+  },
+  "Ludlow": {
+    "biosphere_en": "Peak Silurian reef-building by stromatoporoids and tabulate/rugose corals, diversification of bony fishes (osteichthyans) and acanthodians, giant eurypterids, and widespread vascular land plants.",
+    "biosphere_ro": "Apogeul dezvoltării recifilor silurieni cu stromatoporoide și corali tabulați/rugoși, diversificarea peștilor osoși (osteichthyeni) și acantodienilor, a euripteridelor gigante și răspândirea plantelor vasculare terestre.",
+    "paleoenvironment_en": "High sea levels across tropical carbonate shelves interrupted by the Lau positive carbon-isotope excursion and biotic turnover; base defined at Pitch Coppice, Ludlow, UK (427.4 Ma).",
+    "paleoenvironment_ro": "Niveluri marine ridicate pe platformele carbonatice tropicale întrerupte de excursia izotopică pozitivă a carbonului Lau și reînnoirea faunistică; baza definită la Pitch Coppice, Ludlow, Marea Britanie (427,4 Ma)."
+  },
+  "Ludfordian": {
+    "biosphere_en": "Abundant pentamerid and spiriferid brachiopods, trilobites, crinoids, early bony fishes (Andreolepis), and Saetograptus leintwardinensis graptolites affected by the mid-Ludfordian Lau extinction event.",
+    "biosphere_ro": "Brahiopode pentameride și spiriferide abundente, trilobiți, crinoide, pești osoși timpurii (Andreolepis) și graptoliți Saetograptus leintwardinensis afectați de evenimentul de extincție Lau din Ludfordianul mediu.",
+    "paleoenvironment_en": "Major positive δ13C excursion (Lau Event) and sea-level regression; GSSP defined at Sunnyhill Quarry, Ludlow, UK (425.6 Ma) at the base of the Leintwardine Formation near the FAD of graptolite Saetograptus leintwardinensis.",
+    "paleoenvironment_ro": "Excursie pozitivă majoră δ13C (Evenimentul Lau) și regresiune marină; GSSP definit în cariera Sunnyhill, Ludlow, Marea Britanie (425,6 Ma) la baza Formațiunii Leintwardine aproape de apariția graptolitului Saetograptus leintwardinensis."
+  },
+  "Gorstian": {
+    "biosphere_en": "Post-Mulde recovery of planktonic graptolites (Neodiversograptus nilssoni, Saetograptus), thriving Wenlock–Ludlow coral–stromatoporoid reefs, and early Cooksonia vascular flora.",
+    "biosphere_ro": "Refacerea post-Mulde a graptoliților planctonici (Neodiversograptus nilssoni, Saetograptus), recifi prosperi cu corali și stromatoporoide și flora vasculară timpurie cu Cooksonia.",
+    "paleoenvironment_en": "Marine transgression flooding the Much Wenlock Limestone carbonate platform; GSSP defined at Pitch Coppice Quarry, Ludlow, UK (427.4 Ma) at the base of the Lower Elton Formation.",
+    "paleoenvironment_ro": "Transgresiune marină inundând platforma carbonatică Much Wenlock Limestone; GSSP definit în cariera Pitch Coppice, Ludlow, Marea Britanie (427,4 Ma) la baza Formațiunii Lower Elton."
+  },
+  "Wenlock": {
+    "biosphere_en": "Flourishing tropical stromatoporoid–tabulate coral reefs (Gotland, Wenlock Edge), diverse trilobites (Calymene), brachiopods, crinoids, cyrtograptid graptolites, and earliest trilete spores of land plants.",
+    "biosphere_ro": "Recifi tropicali înfloritori cu stromatoporoide și corali tabulați (Gotland, Wenlock Edge), trilobiți diverși (Calymene), brahiopode, crinoide, graptoliți cyrtograptizi și cei mai vechi spori trileți ai plantelor terestre.",
+    "paleoenvironment_en": "Warm epicontinental carbonate seas punctuated by the early-Sheinwoodian Ireviken and late-Homerian Mulde oceanographic and carbon-isotope events.",
+    "paleoenvironment_ro": "Mări carbonatice epicontinentale calde punctate de evenimentele oceanografice și izotopice Ireviken (Sheinwoodian timpuriu) și Mulde (Homerian târziu)."
+  },
+  "Homerian": {
+    "biosphere_en": "Diverse cyrtograptid graptolites (Cyrtograptus lundgreni), rich reef brachiopod–coral–crinoid communities, and early land plants, interrupted by the late-Homerian Mulde graptolite crisis.",
+    "biosphere_ro": "Graptoliți cyrtograptizi diverși (Cyrtograptus lundgreni), comunități recifale bogate cu brahiopode, corali și crinoide și plante terestre timpurii, întrerupte de criza graptoliților Mulde din Homerianul târziu.",
+    "paleoenvironment_en": "Punctuated by the Mulde positive δ13C excursion and sea-level drop; GSSP defined at Sheinton Brook, Homer, UK (430.5 Ma) in the Coalbrookdale Formation at the FAD of graptolite Cyrtograptus lundgreni.",
+    "paleoenvironment_ro": "Punctat de excursia pozitivă δ13C Mulde și coborârea nivelului mării; GSSP definit la Sheinton Brook, Homer, Marea Britanie (430,5 Ma) în Formațiunea Coalbrookdale la apariția graptolitului Cyrtograptus lundgreni."
+  },
+  "Sheinwoodian": {
+    "biosphere_en": "Rapid reef expansion across Baltica and Laurentia, diverse Pterospathodus conodonts, acritarchs, and monograptid/cyrtograptid graptolites following the Ireviken extinction event.",
+    "biosphere_ro": "Expansiunea rapidă a recifilor pe Baltica și Laurentia, conodonte Pterospathodus diverse, acritarhe și graptoliți monograptizi/cyrtograptizi după evenimentul de extincție Ireviken.",
+    "paleoenvironment_en": "Warming tropical seas and carbonate platform development; GSSP defined at Hughley Brook, Shropshire, UK (433.4 Ma) at the base of the Buildwas Formation.",
+    "paleoenvironment_ro": "Încălzirea mărilor tropicale și dezvoltarea platformelor carbonatice; GSSP definit la Hughley Brook, Shropshire, Marea Britanie (433,4 Ma) la baza Formațiunii Buildwas."
+  },
+  "Llandovery": {
+    "biosphere_en": "Post-Hirnantian biotic recovery led by biserial and early monograptid graptolites, pentamerid brachiopods, rugose and tabulate corals, jawless fishes, and early cryptospore-producing land plants.",
+    "biosphere_ro": "Refacerea biotică post-hirnantiană condusă de graptoliții biseriali și monograptizii timpurii, brahiopodele pentameride, coralii rugoși și tabulați, peștii agnați și primele plante terestre producătoare de criptospori.",
+    "paleoenvironment_en": "Global post-glacial sea-level rise flooding continental interiors with black graptolitic shales and shallow-marine carbonates.",
+    "paleoenvironment_ro": "Creșterea globală postglaciară a nivelului mării inundând interioarele continentale cu șisturi negre graptolitice și carbonate de apă mică."
+  },
+  "Telychian": {
+    "biosphere_en": "Radiation of spiral and hooked monograptid graptolites (Spirograptus turriculatus), Eocoelia brachiopods, early coral–stromatoporoid bioherms, and diverse chitinozoans and conodonts.",
+    "biosphere_ro": "Radiația graptoliților monograptizi spiralați și curbați (Spirograptus turriculatus), a brahiopodelor Eocoelia, a biohermelor timpurii cu corali și stromatoporoide și a chitinozoarelor și conodontelor.",
+    "paleoenvironment_en": "High sea levels and oceanic circulation shifts; GSSP defined at Cefn-cerig Road Section, Wales, UK (438.5 Ma) between the LAD of brachiopod Eocoelia intermedia and FAD of Eocoelia curtisi.",
+    "paleoenvironment_ro": "Niveluri marine ridicate și schimbări ale circulației oceanice; GSSP definit la Cefn-cerig, Țara Galilor, Marea Britanie (438,5 Ma) între dispariția brahiopodului Eocoelia intermedia și apariția lui Eocoelia curtisi."
+  },
+  "Aeronian": {
+    "biosphere_en": "Diversification of triangulate monograptid graptolites (Demirastrites, Pernerograptus), pentamerid brachiopods (Stricklandia), trilobites, and early tabulate corals.",
+    "biosphere_ro": "Diversificarea graptoliților monograptizi triunghiulari (Demirastrites, Pernerograptus), a brahiopodelor pentameride (Stricklandia), a trilobiților și a coralilor tabulați timpurii.",
+    "paleoenvironment_en": "Warming marine shelves and widespread graptolitic shale deposition; GSSP defined at Trefawr Track Section, Wales, UK (440.8 Ma) just below the appearance of graptolite Pernerograptus sequens.",
+    "paleoenvironment_ro": "Șelfuri marine în încălzire și depunerea extinsă a șisturilor graptolitice; GSSP definit la Trefawr, Țara Galilor, Marea Britanie (440,8 Ma) imediat sub apariția graptolitului Pernerograptus sequens."
+  },
+  "Rhuddanian": {
+    "biosphere_en": "Immediate post-extinction recovery led by Akidograptus and Parakidograptus graptolites, surviving brachiopods, trilobites, and early jawless fishes.",
+    "biosphere_ro": "Refacerea imediată post-extincție condusă de graptoliții Akidograptus și Parakidograptus, brahiopode supraviețuitoare, trilobiți și pești agnați timpurii.",
+    "paleoenvironment_en": "Rapid deglacial transgression and anoxic black-shale deposition (Birkhill Shale); GSSP defined at Dob's Linn, Scotland, UK (443.1 Ma) 1.6 m above the base of the Birkhill Shale at the FAD of graptolite Akidograptus ascensus.",
+    "paleoenvironment_ro": "Transgresiune deglaciară rapidă și depunerea șisturilor negre anoxice (Birkhill Shale); GSSP definit la Dob's Linn, Scoția, Marea Britanie (443,1 Ma) la 1,6 m deasupra bazei Birkhill Shale la apariția graptolitului Akidograptus ascensus."
+  },
+  "Ordovician": {
+    "biosphere_en": "Great Ordovician Biodiversification Event (GOBE)—explosive radiation of articulate brachiopods, bryozoans, crinoids, rugose and tabulate corals, nautiloid cephalopods, planktonic graptolites, conodonts, and the earliest land plants (bryophyte-grade cryptospores), ending in the end-Ordovician mass extinction.",
+    "biosphere_ro": "Marele Eveniment de Biodiversificare Ordovician (GOBE) — radiația explozivă a brahiopodelor articulate, briozoarelor, crinoidelor, coralilor rugoși și tabulați, cefalopodelor nautiloide, graptoliților planctonici, conodontelor și a primelor plante terestre (criptospori), încheiată prin extincția de la sfârșitul Ordovicianului.",
+    "paleoenvironment_en": "Extensive continental flooding by warm epicontinental seas during the Early–Middle Ordovician, followed by Late Ordovician cooling and intense Hirnantian Gondwanan glaciation.",
+    "paleoenvironment_ro": "Inundarea continentală extinsă de către mări epicontinentale calde în Ordovicianul Timpuriu–Mediu, urmată de răcirea Ordovicianului Târziu și glaciațiunea intensă hirnantiană a Gondwanei."
+  },
+  "Upper Ordovician": {
+    "biosphere_en": "Peak Paleozoic marine suspension-feeder communities (brachiopods, bryozoans, crinoids, corals), giant endocerid nautiloids, biserial diplograptid graptolites, and early non-vascular land plants, devastated by the two-pulse Hirnantian mass extinction (~85% marine species lost).",
+    "biosphere_ro": "Apogeul comunităților marine paleozoice de filtratori (brahiopode, briozoare, crinoide, corali), nautiloide gigante endoceride, graptoliți diplograptizi biseriali și plante terestre nevasculare timpurii, devastate de extincția în masă hirnantiană (~85% din speciile marine).",
+    "paleoenvironment_en": "Taconic Orogeny, major positive carbon isotope excursions (GICE, HICE), and dramatic glacio-eustatic sea-level fall (~100 m) during the Hirnantian ice age.",
+    "paleoenvironment_ro": "Orogeneza Taconică, excursii izotopice pozitive majore ale carbonului (GICE, HICE) și coborârea dramatică glacio-eustatică a nivelului mării (~100 m) în timpul erei glaciare hirnantiene."
+  },
+  "Hirnantian": {
+    "biosphere_en": "Cold-water Hirnantia brachiopod fauna and Metabolograptus graptolites thriving briefly during glaciation, bracketed by two severe extinction pulses eliminating most graptolite, trilobite, brachiopod, and coral families.",
+    "biosphere_ro": "Fauna de apă rece cu brahiopode Hirnantia și graptoliți Metabolograptus prosperând scurt timp în timpul glaciațiunii, încadrată de două pulsuri severe de extincție ce elimină majoritatea familiilor de graptoliți, trilobiți, brahiopode și corali.",
+    "paleoenvironment_en": "Intense short-lived Gondwanan continental glaciation, major sea-level drawdown, and the prominent Hirnantian Isotope Carbon Excursion (HICE); GSSP defined at Wangjiawan North, Yichang, China (445.2 Ma) at the FAD of graptolite Metabolograptus extraordinarius.",
+    "paleoenvironment_ro": "Glaciațiune continentală gondwaniană intensă de scurtă durată, coborârea majoră a nivelului mării și Excursia Izotopică a Carbonului Hirnantiană (HICE); GSSP definit la Wangjiawan North, Yichang, China (445,2 Ma) la apariția graptolitului Metabolograptus extraordinarius."
+  },
+  "Katian": {
+    "biosphere_en": "Peak Ordovician reef ecosystems (stromatoporoids, tabulate and rugose corals, bryozoans), diverse diplograptid graptolites, trilobites, and early terrestrial cryptospore floras.",
+    "biosphere_ro": "Apogeul ecosistemelor recifale ordoviciene (stromatoporoide, corali tabulați și rugoși, briozoare), graptoliți diplograptizi diverși, trilobiți și flore terestre timpurii cu criptospori.",
+    "paleoenvironment_en": "High sea levels punctuated by the Guttenberg carbon isotope excursion (GICE) and early cooling steps; GSSP defined at Black Knob Ridge, Oklahoma, USA (453.0 Ma) at the FAD of graptolite Diplacanthograptus caudatus.",
+    "paleoenvironment_ro": "Niveluri marine ridicate punctate de excursia izotopică a carbonului Guttenberg (GICE) și primele etape de răcire; GSSP definit la Black Knob Ridge, Oklahoma, SUA (453,0 Ma) la apariția graptolitului Diplacanthograptus caudatus."
+  },
+  "Sandbian": {
+    "biosphere_en": "Radiation of biserial graptolites (Nemagraptus gracilis), early jawless armored fishes (ostracoderms), diverse bryozoans, brachiopods, and trilobites.",
+    "biosphere_ro": "Radiația graptoliților biseriali (Nemagraptus gracilis), a primilor pești agnați cu armură (ostracodermi), a briozoarelor, brahiopodelor și trilobiților diverși.",
+    "paleoenvironment_en": "Peak Ordovician eustatic sea-level highstand flooding Baltica and Laurentia; GSSP defined at Sularp Brook, Fågelsång, Sweden (458.4 Ma) 1.4 m below a phosphorite marker at the FAD of graptolite Nemagraptus gracilis.",
+    "paleoenvironment_ro": "Maximul eustatic al nivelului mării din Ordovician inundând Baltica și Laurentia; GSSP definit la Sularp Brook, Fågelsång, Suedia (458,4 Ma) la 1,4 m sub un strat de fosforit la apariția graptolitului Nemagraptus gracilis."
+  },
+  "Middle Ordovician": {
+    "biosphere_en": "Climax of the Great Ordovician Biodiversification Event (GOBE), replacing Cambrian-type trilobite faunas with complex multi-tiered benthic filter-feeder communities, early coral–bryozoan reefs, and biserial graptolites.",
+    "biosphere_ro": "Punctul culminant al Marelui Eveniment de Biodiversificare Ordovician (GOBE), înlocuind faunele de tip cambrian cu comunități bentonice complexe de filtratori, recifi timpurii cu corali și briozoare și graptoliți biseriali.",
+    "paleoenvironment_en": "Gradual cooling of tropical oceans to modern-like temperatures, intense arc volcanism, and widespread carbonate ramp development.",
+    "paleoenvironment_ro": "Răcirea treptată a oceanelor tropicale spre temperaturi similare celor moderne, vulcanism de arc intens și dezvoltarea rampelor carbonatice extinse."
+  },
+  "Darriwilian": {
+    "biosphere_en": "Surge in marine genus diversity during peak GOBE—earliest bryozoan–coral–stromatoporoid reefs, giant orthoconic nautiloids, diplograptid graptolites (Levisograptus), and diverse conodonts.",
+    "biosphere_ro": "Explozie a diversității genurilor marine în apogeul GOBE — primii recifi cu briozoare, corali și stromatoporoide, nautiloide ortoconice gigante, graptoliți diplograptizi (Levisograptus) și conodonte diverse.",
+    "paleoenvironment_en": "Mid-Darriwilian positive carbon isotope excursion (MDICE) and cooling sea-surface temperatures; GSSP defined at Huangnitang, Zhejiang, China (467.3 Ma) at Bed AEP 184 marking the FAD of graptolite Levisograptus austrodentatus.",
+    "paleoenvironment_ro": "Excursie pozitivă a izotopilor de carbon în Darriwilianul mediu (MDICE) și răcirea apelor de suprafață; GSSP definit la Huangnitang, Zhejiang, China (467,3 Ma) la stratul AEP 184 marcând apariția graptolitului Levisograptus austrodentatus."
+  },
+  "Dapingian": {
+    "biosphere_en": "Rapid diversification of dichograptid and isograptid planktonic graptolites, Baltoniodus conodonts, chitinozoans, articulate brachiopods, and early crinoids.",
+    "biosphere_ro": "Diversificarea rapidă a graptoliților planctonici dichograptizi și isograptizi, a conodontelor Baltoniodus, a chitinozoarelor, a brahiopodelor articulate și a crinoidelor timpurii.",
+    "paleoenvironment_en": "Transition from Early Ordovician hothouse to cooler Middle Ordovician seas; GSSP defined at Huanghuachang, Yichang, Hubei, China (470.0 Ma) in the Dawan Formation at the FAD of conodont Baltoniodus triangularis.",
+    "paleoenvironment_ro": "Tranziția de la climatul foarte cald din Ordovicianul Timpuriu la mări mai răcoroase în Ordovicianul Mediu; GSSP definit la Huanghuachang, Yichang, Hubei, China (470,0 Ma) în Formațiunea Dawan la apariția conodontului Baltoniodus triangularis."
+  },
+  "Lower Ordovician": {
+    "biosphere_en": "Radiation of planktonic graptolites (Rhabdinopora, Tetragraptus), conodonts, acritarchs, early cephalopods, gastropods, and trilobites (asaphids, bathyurids) initiating the GOBE.",
+    "biosphere_ro": "Radiația graptoliților planctonici (Rhabdinopora, Tetragraptus), a conodontelor, acritarhelor, cefalopodelor timpurii, gastropodelor și trilobiților (asafizi, batiurizi) inițiind GOBE.",
+    "paleoenvironment_en": "Very warm greenhouse oceans, high sea levels flooding continental cratons, and widespread microbial–sponge carbonate mounds.",
+    "paleoenvironment_ro": "Oceane foarte calde de tip seră, niveluri marine ridicate inundând cratoanele continentale și movile carbonatice extinse cu microbi și spongieri."
+  },
+  "Floian": {
+    "biosphere_en": "Exponential radiation of Dichograptidae and Sinograpta planktonic graptolites (Tetragraptus approximatus), diverse trilobites, brachiopods, and early echinoderms.",
+    "biosphere_ro": "Radiația exponențială a graptoliților planctonici Dichograptidae și Sinograpta (Tetragraptus approximatus), trilobiți diverși, brahiopode și echinoderme timpurii.",
+    "paleoenvironment_en": "High sea levels and warm epicontinental seas; GSSP defined at Diabasbrottet, Hunneberg, Sweden (477.7 Ma) 2.1 m above the Cambrian top in the lower Tøyen Shale at the FAD of graptolite Tetragraptus approximatus.",
+    "paleoenvironment_ro": "Niveluri marine ridicate și mări epicontinentale calde; GSSP definit la Diabasbrottet, Hunneberg, Suedia (477,7 Ma) la 2,1 m deasupra Cambrianului în Tøyen Shale la apariția graptolitului Tetragraptus approximatus."
+  },
+  "Tremadocian": {
+    "biosphere_en": "Appearance of the first planktonic graptolites (Rhabdinopora flabelliformis), radiation of euconodonts (Iapetognathus), early nautiloid cephalopods, and post-Cambrian trilobites.",
+    "biosphere_ro": "Apariția primilor graptoliți planctonici (Rhabdinopora flabelliformis), radiația euconodontelor (Iapetognathus), a cefalopodelor nautiloide timpurii și a trilobiților post-cambrieni.",
+    "paleoenvironment_en": "Warm greenhouse conditions and marine transgression across Laurentia and Baltica; GSSP defined at Green Point, western Newfoundland, Canada (486.9 Ma) at Bed 23 marking the FAD of conodont Iapetognathus fluctivagus.",
+    "paleoenvironment_ro": "Condiții calde de tip seră și transgresiune marină pe Laurentia și Baltica; GSSP definit la Green Point, vestul Newfoundland, Canada (486,9 Ma) la stratul 23 marcând apariția conodontului Iapetognathus fluctivagus."
+  },
+  "Cambrian": {
+    "biosphere_en": "The 'Cambrian Explosion'—rapid origin and diversification of virtually all modern animal phyla, mineralized skeletons and shells, trilobites, archaeocyathid sponge reefs, anomalocaridid apex predators (Burgess Shale & Chengjiang biotas), brachiopods, echinoderms, and early chordates.",
+    "biosphere_ro": "'Explozia Cambriană' — apariția și diversificarea rapidă a aproape tuturor încrengăturilor animale moderne, a scheletelor și cochiliilor mineralizate, a trilobiților, a recifilor cu arheociatide, a prădătorilor anomalocaridizi (biotele Burgess Shale și Chengjiang), a brahiopodelor, echinodermelor și primelor cordate.",
+    "paleoenvironment_en": "Breakup of Pannotia into Gondwana, Laurentia, Baltica, and Siberia, rising sea levels flooding continental shelves, increasing ocean oxygenation, and intensified seafloor bioturbation ('Cambrian substrate revolution').",
+    "paleoenvironment_ro": "Fragmentarea Pannotiei în Gondwana, Laurentia, Baltica și Siberia, creșterea nivelului mării inundând platformele continentale, creșterea oxigenării oceanice și intensificarea bioturbației fundului marin ('revoluția substratului cambrian')."
+  },
+  "Furongian": {
+    "biosphere_en": "Global dominance of cosmopolitan agnostoid trilobites (Glyptagnostus, Agnostotes, Lotagnostus), polymerid trilobites (olenids, dikelocephalids), early conodonts, and microbial stromatolite–thrombolite reefs.",
+    "biosphere_ro": "Dominanța globală a trilobiților agnostoizi cosmopoliți (Glyptagnostus, Agnostotes, Lotagnostus), a trilobiților polimerizi (olenide, dikelocefalide), a conodontelor timpurii și a recifilor microbieni cu stromatolite și trombolite.",
+    "paleoenvironment_en": "Warm seas punctuated by the Steptoean Positive Carbon Isotope Excursion (SPICE) and late-Cambrian regressions.",
+    "paleoenvironment_ro": "Mări calde punctate de Excursia Izotopică Pozitivă a Carbonului Steptoean (SPICE) și regresiunile din Cambrianul târziu."
+  },
+  "Stage 10": {
+    "biosphere_en": "Late-Cambrian dikelocephalid, saukiid, and olenid trilobites, cosmopolitan agnostoids (Lotagnostus), early protoconodonts/paraconodonts, and calcareous algae.",
+    "biosphere_ro": "Trilobiți dikelocefalizi, saukiizi și olenizi din Cambrianul târziu, agnostoizi cosmopoliți (Lotagnostus), protoconodonte/paraconodonte timpurii și alge calcaroase.",
+    "paleoenvironment_en": "Marine regression and the Hellnmaria–Red Tops negative carbon isotope excursion; provisional base (~489.5 Ma) near the FAD of agnostoid trilobite Lotagnostus americanus.",
+    "paleoenvironment_ro": "Regresiune marină și excursia izotopică negativă a carbonului Hellnmaria–Red Tops; baza provizorie (~489,5 Ma) aproape de apariția trilobitului agnostoid Lotagnostus americanus."
+  },
+  "Jiangshanian": {
+    "biosphere_en": "Diverse olenid, ptychopariid, and ceratopygid trilobites, cosmopolitan agnostoids (Agnostotes orientalis), linguliform brachiopods, and early hyoliths.",
+    "biosphere_ro": "Trilobiți olenizi, ptychopariizi și ceratopygizi diverși, agnostoizi cosmopoliți (Agnostotes orientalis), brahiopode linguliforme și hioliți timpurii.",
+    "paleoenvironment_en": "Post-SPICE stabilization of marine carbon cycling and carbonate–shale ramp deposition; GSSP defined at Duibian B Section, Zhejiang, South China (494.0 Ma) at the FAD of agnostoid trilobite Agnostotes orientalis.",
+    "paleoenvironment_ro": "Stabilizarea post-SPICE a ciclului marin al carbonului și depunerea rampelor carbonatice–argiloase; GSSP definit în secțiunea Duibian B, Zhejiang, China de Sud (494,0 Ma) la apariția trilobitului agnostoid Agnostotes orientalis."
+  },
+  "Paibian": {
+    "biosphere_en": "Post-Marjumiid trilobite turnover followed by rapid global dispersal of agnostoid trilobites (Glyptagnostus reticulatus), early conodonts, and benthic sponges.",
+    "biosphere_ro": "Reînnoirea trilobiților post-Marjumiid urmată de dispersia globală rapidă a trilobiților agnostoizi (Glyptagnostus reticulatus), a conodontelor timpurii și a spongierilor bentonici.",
+    "paleoenvironment_en": "Onset of the major Steptoean Positive Carbon Isotope Excursion (SPICE) and oceanic anoxia; GSSP defined at Paibi, Hunan, South China (497.0 Ma) at 396 m in the Huaqiao Formation at the FAD of Glyptagnostus reticulatus.",
+    "paleoenvironment_ro": "Debutul majorei Excursii Izotopice Pozitive a Carbonului Steptoean (SPICE) și anoxie oceanică; GSSP definit la Paibi, Hunan, China de Sud (497,0 Ma) la 396 m în Formațiunea Huaqiao la apariția lui Glyptagnostus reticulatus."
+  },
+  "Miaolingian": {
+    "biosphere_en": "Peak Middle Cambrian trilobite radiation (paradoxidids, ptychopariids, agnostoids), iconic Burgess Shale soft-bodied fauna (Anomalocaris, Hallucigenia, Opabinia, Pikaia), and widespread siliceous sponges.",
+    "biosphere_ro": "Apogeul radiației trilobiților din Cambrianul Mediu (paradoxidide, ptychopariide, agnostoizi), celebra faună cu corp moale din Burgess Shale (Anomalocaris, Hallucigenia, Opabinia, Pikaia) și spongieri silicioși extinși.",
+    "paleoenvironment_en": "Widespread marine transgression flooding continental interiors (Sauk megasequence) and warm tropical carbonate platforms.",
+    "paleoenvironment_ro": "Transgresiune marină extinsă inundând interioarele continentale (megasecvența Sauk) și platforme carbonatice tropicale calde."
+  },
+  "Guzhangian": {
+    "biosphere_en": "Cosmopolitan agnostoid trilobites (Lejopyge laevigata), anomocarid and damesellid polymerid trilobites, lingulate brachiopods, and diverse acritarchs.",
+    "biosphere_ro": "Trilobiți agnostoizi cosmopoliți (Lejopyge laevigata), trilobiți polimerizi anomocarizi și damesellizi, brahiopode lingulate și acritarhe diverse.",
+    "paleoenvironment_en": "Warm greenhouse seas preceding the end-Miaolingian damesellid extinction; GSSP defined at Luoyixi, Hunan, South China (500.5 Ma) at 121.3 m in the Huaqiao Formation at the FAD of trilobite Lejopyge laevigata.",
+    "paleoenvironment_ro": "Mări calde de tip seră premergătoare extincției damesellidelor de la sfârșitul Miaolingianului; GSSP definit la Luoyixi, Hunan, China de Sud (500,5 Ma) la 121,3 m în Formațiunea Huaqiao la apariția trilobitului Lejopyge laevigata."
+  },
+  "Drumian": {
+    "biosphere_en": "Rapid global radiation of ptychagnostid agnostoid trilobites (Ptychagnostus atavus), paradoxidid and elrathiid polymerids (Wheeler Shale), and diverse soft-bodied arthropods and priapulids.",
+    "biosphere_ro": "Radiația globală rapidă a trilobiților agnostoizi ptychagnostizi (Ptychagnostus atavus), a polimerizilor paradoxidizi și elrathiizi (Wheeler Shale) și a artropodelor și priapulidelor cu corp moale.",
+    "paleoenvironment_en": "Continued Sauk marine transgression across Laurentia and Gondwana; GSSP defined in the Drum Mountains, Utah, USA (504.5 Ma) at 62 m in the Wheeler Formation at the FAD of trilobite Ptychagnostus atavus.",
+    "paleoenvironment_ro": "Continuarea transgresiunii marine Sauk pe Laurentia și Gondwana; GSSP definit în Munții Drum, Utah, SUA (504,5 Ma) la 62 m în Formațiunea Wheeler la apariția trilobitului Ptychagnostus atavus."
+  },
+  "Wuliuan": {
+    "biosphere_en": "Post-Botomian–Toyonian recovery marked by oryctocephalid trilobites (Oryctocephalus indicus), earliest agnostoid trilobites, Kaili and Burgess Shale Lagerstätten, and early chordates.",
+    "biosphere_ro": "Refacerea post-Botomian–Toyonian marcată de trilobiții oryctocefalizi (Oryctocephalus indicus), primii trilobiți agnostoizi, Lagerstätten-urile Kaili și Burgess Shale și primele cordate.",
+    "paleoenvironment_en": "Redlichiid–Olenellid extinction boundary followed by marine transgression; GSSP defined at Balang, Guizhou, South China (506.5 Ma) at 52.8 m in the Kaili Formation at the FAD of trilobite Oryctocephalus indicus.",
+    "paleoenvironment_ro": "Limita de extincție a trilobiților redlichiizi–olenellizi urmată de transgresiune marină; GSSP definit la Balang, Guizhou, China de Sud (506,5 Ma) la 52,8 m în Formațiunea Kaili la apariția trilobitului Oryctocephalus indicus."
+  },
+  "Cambrian Series 2": {
+    "biosphere_en": "First appearance and explosive diversification of mineralized trilobites (Olenellus, Redlichia), first metazoan reefs built by calcified archaeocyathid sponges, and the Chengjiang soft-bodied Lagerstätte (early vertebrates Haikouichthys and Myllokunmingia).",
+    "biosphere_ro": "Prima apariție și diversificarea explozivă a trilobiților mineralizați (Olenellus, Redlichia), primii recifi cu metazoare construiți de spongieri arheociatizi calcifiați și Lagerstätte-ul cu corp moale de la Chengjiang (primele vertebrate Haikouichthys și Myllokunmingia).",
+    "paleoenvironment_en": "Major marine transgression flooding cratonic margins, warm carbonate platforms, and the late-Epoch 2 Sinsk anoxic extinction event.",
+    "paleoenvironment_ro": "Transgresiune marină majoră inundând marginile cratonice, platforme carbonatice calde și evenimentul anoxic de extincție Sinsk de la sfârșitul Epocii 2."
+  },
+  "Stage 4": {
+    "biosphere_en": "Peak diversity of olenellid and redlichiid trilobites, final flourishing and abrupt extinction of archaeocyathid sponge reefs, and diverse brachiopods and echinoderms.",
+    "biosphere_ro": "Diversitate maximă a trilobiților olenellizi și redlichiizi, apogeul final și extincția bruscă a recifilor cu spongieri arheociatizi și brahiopode și echinoderme diverse.",
+    "paleoenvironment_en": "Widespread carbonate–siliciclastic shelves ending in the Sinsk/Toyonian anoxic crisis and regressive pulse; provisional base (~514.0 Ma) near the FAD of trilobites Olenellus or Redlichia.",
+    "paleoenvironment_ro": "Șelfuri carbonatice–siliciclastice extinse încheiate prin criza anoxică Sinsk/Toyonian și un puls regresiv; baza provizorie (~514,0 Ma) aproape de apariția trilobiților Olenellus sau Redlichia."
+  },
+  "Stage 3": {
+    "biosphere_en": "First appearance of calcified trilobites across global continents, peak archaeocyathid reef building, and the Chengjiang Biota showcasing early jawless vertebrates, anomalocaridids, and lobopodians.",
+    "biosphere_ro": "Prima apariție a trilobiților calcifiați pe toate continentele, apogeul construcției recifilor cu arheociatide și Biota Chengjiang cu primele vertebrate agnate, anomalocaridide și lobopode.",
+    "paleoenvironment_en": "Rising oceanic oxygen levels and expanding shallow tropical seas; provisional base (~521.0 Ma) defined by the global First Appearance Datum of trilobites.",
+    "paleoenvironment_ro": "Creșterea nivelului de oxigen oceanic și expansiunea mărilor tropicale puțin adânci; baza provizorie (~521,0 Ma) definită prin prima apariție globală a trilobiților."
+  },
+  "Terreneuvian": {
+    "biosphere_en": "Dawn of bilaterian burrowing animals (Treptichnus pedum) and rapid diversification of 'Small Shelly Fossils' (SSFs—protoconodonts, hyoliths, mollusks, halkieriids, chancellorids) with mineralized tubes, spines, and shells.",
+    "biosphere_ro": "Zorii animalelor bilateriene săpătoare (Treptichnus pedum) și diversificarea rapidă a 'Micilor Fosile Cochiliere' (SSF — protoconodonte, hioliți, moluște, halkieriide, chancelloride) cu tuburi, spini și cochilii mineralizate.",
+    "paleoenvironment_en": "Transition from Ediacaran microbial-mat seafloors to bioturbated mixed-layer sediments ('Cambrian agronomic revolution') and rising seawater Ca/Mg ratios.",
+    "paleoenvironment_ro": "Tranziția de la fundurile marine ediacarane cu covoare microbiene la sedimente bioturbate ('revoluția agronomică cambriană') și creșterea raportului Ca/Mg din apa mării."
+  },
+  "Stage 2": {
+    "biosphere_en": "Explosion of diverse biomineralized Small Shelly Fossils (mollusks, hyoliths, tommotiids, early brachiopods) and earliest archaeocyathid sponges in Siberia.",
+    "biosphere_ro": "Explozia diverselor Mici Fosile Cochiliere biomineralizate (moluște, hioliți, tommotiide, brahiopode timpurii) și primii spongieri arheociatizi în Siberia.",
+    "paleoenvironment_en": "Major positive carbon isotope excursion (ZHUCE) and shallow-marine phosphogenesis; provisional base (~529.0 Ma) near the FAD of micromollusks Watsonella crosbyi or Aldanella attleborensis.",
+    "paleoenvironment_ro": "Excursie pozitivă majoră a izotopilor de carbon (ZHUCE) și fosfogeneză marină de apă mică; baza provizorie (~529,0 Ma) aproape de apariția micromoluștelor Watsonella crosbyi sau Aldanella attleborensis."
+  },
+  "Fortunian": {
+    "biosphere_en": "Disappearance of Ediacaran soft-bodied frondose organisms, proliferation of complex three-dimensional bilaterian trace fossils (Treptichnus pedum), and earliest tubular/skeletal Small Shelly Fossils (Anabarites, Cloudina aftermath).",
+    "biosphere_ro": "Dispariția organismelor ediacarane cu corp moale, proliferarea ichnofosilelor complexe tridimensionale de bilateriene (Treptichnus pedum) și cele mai timpurii Mici Fosile Cochiliere tubulare/scheletice.",
+    "paleoenvironment_en": "Basal Cambrian negative carbon isotope excursion (BACE) and marine transgression; GSSP defined at Fortune Head, Newfoundland, Canada (538.8 Ma) 2.4 m above Member 2 base of Chapel Island Formation at the FAD of trace fossil Treptichnus pedum.",
+    "paleoenvironment_ro": "Excursia izotopică negativă a carbonului din Cambrianul bazal (BACE) și transgresiune marină; GSSP definit la Fortune Head, Newfoundland, Canada (538,8 Ma) la 2,4 m deasupra bazei Membrului 2 al Formațiunii Chapel Island la apariția ichnofosilei Treptichnus pedum."
+  }
+}
